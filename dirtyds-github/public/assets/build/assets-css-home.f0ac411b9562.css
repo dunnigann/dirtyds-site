@@ -1,0 +1,151 @@
+/* The home shortcuts use the viewport beneath the existing header. */
+body:has(>#app>.home-hub) {
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+}
+body:has(>#app>.home-hub)>.site-header {flex:none}
+body:has(>#app>.home-hub)>:is(#feedStatus,.site-footer) {display:none}
+body:has(>#app>.home-hub)>#app {display:grid;flex:1 0 auto;min-height:0}
+
+.home-hub {
+  --home-ink:#fff;
+  --home-accent:#b97a78;
+  isolation:isolate;
+  position:relative;
+  overflow:clip;
+  display:grid;
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+  place-items:center;
+  min-height:0;
+  padding:clamp(.75rem,2.25vw,2rem);
+  background:#10151d;
+  color:var(--home-ink);
+}
+.home-hub__backdrop,.home-hub__field,.home-hub__highlights {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.home-hub__backdrop {z-index:-1}
+.home-hub__backdrop::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 48%,rgba(13,17,23,.1) 12%,rgba(13,17,23,.85) 100%);
+}
+.home-hub__field {stroke:#a1adbc;stroke-opacity:.12;stroke-width:1.2}
+.home-hub__hashmarks {stroke-dasharray:2 16.6;stroke-width:6}
+.home-hub__highlights {
+  object-fit:cover;
+  filter:grayscale(1) brightness(.48);
+  opacity:0;
+}
+.home-hub__highlights.is-playing {opacity:.58}
+.home-hub__backdrop:has(.is-playing)>.home-hub__field {visibility:hidden}
+.home-hub__stage {
+  position:relative;
+  width:min(100%,76rem);
+  height:min(100%,44rem);
+  container-type:size;
+}
+.home-hub__stage h1 {
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  margin:0;
+  color:var(--home-ink);
+  font-family:inherit;
+  font-size:clamp(3.25rem,min(11.7cqw,23cqh),9.25rem);
+  font-weight:850;
+  line-height:.96;
+  letter-spacing:-.068em;
+  white-space:nowrap;
+  text-shadow:0 4px 36px rgba(0,0,0,.45);
+}
+.home-hub__spokes,.home-hub__links {position:absolute;inset:0;width:100%;height:100%}
+.home-hub__spokes {pointer-events:none}
+.home-hub__spokes line {stroke:#e4e4e9;stroke-opacity:.62;stroke-width:1.5;stroke-linecap:round}
+.home-hub__link {
+  position:absolute;
+  top:var(--y,50%);
+  left:var(--x,50%);
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  inline-size:clamp(8.2rem,17.8cqw,13.4rem);
+  block-size:clamp(3.2rem,12.5cqh,5rem);
+  color:var(--home-ink);
+  font-size:clamp(.875rem,1.52cqw,1.15rem);
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.home-hub__link--players {--x:24%;--y:18%}
+.home-hub__link--history {--x:76%;--y:18%}
+.home-hub__link--standings {--x:11%}
+.home-hub__link--transactions {--x:89%}
+.home-hub__link--managers {--x:24%;--y:82%}
+.home-hub__link--archive {--x:76%;--y:82%}
+.home-hub__link svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.home-hub__ball {
+  fill:#201b22;
+  stroke:var(--home-accent);
+  stroke-width:1.6;
+  vector-effect:non-scaling-stroke;
+  transition:fill .16s ease,stroke .16s ease;
+}
+.home-hub__laces {fill:none;stroke:var(--home-accent);stroke-width:1;stroke-linecap:round}
+.home-hub__link span {position:relative;padding-block-start:.5rem}
+.home-hub__link:is(:hover,:focus-visible) {color:var(--home-ink)}
+.home-hub__link:is(:hover,:focus-visible) .home-hub__ball {fill:#41282e;stroke:#eed0c8}
+.home-hub__link:focus-visible {outline:2px solid #f5e4d9;outline-offset:4px;border-radius:50%}
+
+@media (min-width:760px) and (min-height:420px) {
+  body:has(>#app>.home-hub) {height:100vh;height:100dvh;overflow-y:hidden}
+  body:has(>#app>.home-hub)>#app {flex:1 1 0}
+}
+@media (max-width:759px), (max-height:419px) {
+  .home-hub {padding:1rem}
+  .home-hub__stage {
+    container-type:normal;
+    display:grid;
+    gap:clamp(1.75rem,8vw,3.25rem);
+    width:min(100%,28rem);
+    height:auto;
+    padding-block:clamp(1.5rem,7vh,4rem);
+  }
+  .home-hub__stage h1 {
+    position:static;
+    translate:none;
+    text-align:center;
+    font-size:clamp(2.9rem,15vw,6rem);
+  }
+  .home-hub__spokes {display:none}
+  .home-hub__links {
+    position:static;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.6rem .85rem;
+    height:auto;
+  }
+  .home-hub__link {
+    position:relative;
+    inset:auto;
+    translate:none;
+    inline-size:100%;
+    block-size:clamp(3.6rem,15vw,4.6rem);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-hub__highlights {display:none}
+  .home-hub__backdrop:has(.is-playing)>.home-hub__field {visibility:visible}
+  .home-hub__ball {transition:none}
+}

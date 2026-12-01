@@ -6,17 +6,10 @@ function matchProgress(row,week=liveWeek){
  return {total:missing?null:total,remaining,label:games.some(g=>g.state==='in')?'In progress':games.every(g=>g.completed)&&games.length?'Awaiting finalization':'Scheduled / in progress',approx};
 }
 function syncPlayerRoute(id){const q=new URLSearchParams(routeHash().split('?')[1]||'');q.set('player',id);history.replaceState(null,'','#'+currentPage+'?'+q);}
-async function loadHomeLeague(){
- const target=document.getElementById('homeLeaguePanel');if(!target)return;
- try{await SL.init();await Promise.allSettled([SL.getTransactions(SL.currentWeek()),SL.getNflGames(SL.currentWeek())]);if(currentPage!=='home')return;let selected;try{selected=localStorage.getItem('dirtyds-home-roster');}catch{}const roster=SL.roster(selected)||SL.data.rosters[0],week=SL.currentWeek(),row=matchupRowForRoster(roster.roster_id,week),opp=(SL.data.weeks[week]||[]).find(r=>r.matchup_id===row?.matchup_id&&r.roster_id!==row?.roster_id),tx=(SL.data.transactions[week]||[]).filter(t=>t.status==='complete').sort((a,b)=>num(b.created)-num(a.created))[0];
-  target.classList.remove('skeleton');target.innerHTML=`<div class="home-live-title"><div><span class="eyebrow">THIS WEEK</span><h2>Week ${week}, at a glance.</h2></div><label>Your matchup<select id="homeRoster">${liveTeams().map(t=>`<option value="${t.r.roster_id}" ${t.r.roster_id===roster.roster_id?'selected':''}>${e(t.team)}</option>`).join('')}</select></label></div><div class="home-summary-grid"><a href="#matchups?week=${week}&game=${Math.max(0,matchupGroups(week).findIndex(g=>g.some(x=>x.roster_id===roster.roster_id)))}"><small>${e(SL.teamName(roster))} · ${rosterRecord(roster)}</small><strong>${row?pts(row.points):'—'} <span>–</span> ${opp?pts(opp.points):'—'}</strong><span>vs. ${e(opp?SL.teamName(SL.roster(opp.roster_id)):'Awaiting matchup')} ↗</span></a><a href="#seasons?year=2026"><small>CURRENT LEADER</small><strong>${e(liveStandings()[0]?.manager||'—')}</strong><span>${e(liveStandings()[0]?.team||'')} · View standings ↗</span></a><a href="#transactions"><small>LATEST LEAGUE MOVE</small><strong>${tx?e(tx.type==='trade'?'Trade':tx.type==='waiver'?'Waiver claim':'Free-agent move'):'No moves this week'}</strong><span>${tx?e(transactionDate(tx)):'Open transaction history'} ↗</span></a></div>`;
-  document.getElementById('homeRoster').onchange=ev=>{try{localStorage.setItem('dirtyds-home-roster',ev.target.value);}catch{}loadHomeLeague();};
- }catch{if(currentPage==='home')target.innerHTML='<p class="data-note">League data is unavailable. <button class="dd-action" data-retry>Retry</button></p>';}
- updateFeedStatus();
-}
 function updateFeedStatus(){const target=document.getElementById('feedStatus');if(!target)return;const feeds=Object.values(SL.data.feeds||{}),stale=feeds.filter(x=>x.stale),times=feeds.map(x=>x.saved).filter(Boolean),latest=SL.data.updatedAt||Math.max(0,...times);target.innerHTML=`<span class="status-dot ${stale.length?'stale':''}"></span><span>${latest?`Checked ${new Date(latest).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:'Connecting to league'}${stale.length?` · ${stale.length} feed${stale.length>1?'s':''} using older/unavailable data`:''}</span><button id="refreshData" type="button">Refresh</button>`;target.classList.toggle('is-stale',stale.length>0);document.getElementById('refreshData').onclick=()=>refreshPage(true);}
 let refreshRunning=false;
 async function refreshPage(manual=false){
+ if(currentPage==='home')return;
  const playerHistory=openLivePlayerHistory();
  if(refreshRunning||(!manual&&(document.hidden||(!backdrop.hidden&&!playerHistory)||document.activeElement?.matches('input,select,textarea'))))return;refreshRunning=true;const page=currentPage,week=liveWeek,focus=document.activeElement,scroll=window.scrollY;
  try{
@@ -29,7 +22,6 @@ async function refreshPage(manual=false){
   }
   if(currentPage!==page||!backdrop.hidden)return;
   if(!location.hash.includes('week='))liveWeek=SL.currentWeek();else liveWeek=week;
-  if(page==='home')await loadHomeLeague();
   if(page==='matchups'){await SL.getWeek(liveWeek,manual);await SL.getNflGames(liveWeek,manual);if(currentPage===page)await drawLiveMatchups();}
   if(['history','superlatives','history-stats'].includes(page)){
    await SL.loadHistory();

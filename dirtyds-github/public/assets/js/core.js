@@ -280,6 +280,7 @@ function readRoute(){
 }
 async function go(page,{restore=false}={}){
  const routes={home:renderHome,season2026:renderSeason2026,power:renderPowerPage,playoffs:renderPlayoffs,transactions:renderTransactions,matchups:renderMatchups,seasons:renderSeasons,history:renderHistory,superlatives:renderSuperlatives,'history-stats':renderDetailedStatistics,players:renderPlayers,teams:renderTeams,draft:renderDraft};
+ if(currentPage==='home')unmountHome();
  if(!routes[page])page='home';const generation=++routeGeneration,requestedPlayer=restore?new URLSearchParams(location.hash.split('?')[1]||'').get('player'):null;currentPage=page;if(!backdrop.hidden)closeModal({clearRoute:!restore});
  updateNavActive();setMobileMenu(false);
  if(!restore){history.pushState(null,'',routeHash());if(typeof lastHandledHash!=='undefined')lastHandledHash=location.hash;}

@@ -15,11 +15,11 @@ write('data/history-statistics.js',buildHistoryStatistics(D,H));
 const generated=path.join(pub,'assets/build');fs.mkdirSync(generated,{recursive:true});
 // Existing generations are intentionally retained for open tabs during an upload.
 const assets={};
-const files=['assets/css/site.css','assets/css/league-history.css','assets/css/interface.css','data/rankings-2026.json',...fs.readdirSync(path.join(pub,'assets/js')).filter(f=>f.endsWith('.js')).map(f=>'assets/js/'+f),...['archive-base','archive-players','award-data','lineup-data','photo-data','keepers-2026','history-statistics'].map(f=>'data/'+f+'.js'),...Object.keys(H.matchups).map(y=>'data/seasons/'+y+'.js')];
+const files=['assets/css/site.css','assets/css/league-history.css','assets/css/interface.css','assets/css/home.css','data/rankings-2026.json',...fs.readdirSync(path.join(pub,'assets/js')).filter(f=>f.endsWith('.js')).map(f=>'assets/js/'+f),...['archive-base','archive-players','award-data','lineup-data','photo-data','keepers-2026','history-statistics'].map(f=>'data/'+f+'.js'),...Object.keys(H.matchups).map(y=>'data/seasons/'+y+'.js')];
 for(const file of files){const value=read(file),hash=crypto.createHash('sha256').update(value).digest('hex').slice(0,12),name=file.replaceAll('/','-').replace(/\.(js|css|json)$/,'.'+hash+'.$1'),target='assets/build/'+name;write(target,value);assets[file]=target;}
 const manifest='window.DIRTY_DS_ASSETS='+JSON.stringify(assets)+';\n',hash=crypto.createHash('sha256').update(manifest).digest('hex').slice(0,12),manifestPath='assets/build/manifest.'+hash+'.js';write(manifestPath,manifest);
 let html=fs.readFileSync(path.join(root,'source/index.template.html'),'utf8');
 html=html.replace(/(src|href)="([^"]+)"/g,(all,attr,file)=>assets[file]?`${attr}="${assets[file]}"`:file==='assets/manifest.js'?`${attr}="${manifestPath}"`:all);
 write('index.html',html);
-write('_headers','/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/assets/build/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+write('_headers','/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/assets/build/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/index.m3u8\n  Content-Type: application/vnd.apple.mpegurl\n');
 console.log(`Built ${files.length} fingerprinted assets; archive data loads on demand.`);

@@ -12,6 +12,7 @@ const scoreboard={events:[{competitions:[{competitors:[{team:{abbreviation:'ATL'
 const response=(value,status=200,stale=false)=>({ok:status===200,status,headers:{get:key=>key==='X-Data-Stale'?String(stale):null},json:async()=>structuredClone(value)});
 function fixtures(url){
  const u=new URL(url,'https://dirtyds.test'),p=u.pathname.replace(/^\/api\/sleeper\//,'').replace(/^\/v1\//,'')+u.search;
+ if(u.pathname==='/data/home-highlights.json')return {src:null};
  if(u.pathname==='/api/snapshots')return {weeks:{}};
  if(u.pathname==='/api/rankings')return {editions:Object.fromEntries([1,2,3,4,5].map(week=>[week,{week,teams:rosters.map((r,i)=>({roster_id:r.roster_id,manager:i?'Ben':'Jack',team:'Test Team '+(i+1),rank:i+1,record:{w:i?0:1,l:i?1:0,t:0},blurb:"Individual fixture review.",powerScore:50,ros:100,vor:5,depth:.3,strength:{pos:'QB'},weakness:{pos:'RB'}}))}]))};
  if(u.pathname==='/api/playoffs')return {season:'2026',spots:1,through:1,end:3,iterations:20000,cutoff:{seed:1,record:{w:2,l:1,t:0},probability:60,winRange:{low:2,high:3}},expertAsOf:Date.now(),generatedAt:Date.now(),teams:rosters.map((r,i)=>({roster_id:r.roster_id,team:'Test Team '+(i+1),manager:i?'Ben':'Jack',record:{w:i?0:1,l:i?1:0,t:0},odds:i?30:70}))};
@@ -49,9 +50,18 @@ async function pageChecks(mobile=false){
  const errors=[],requests=[],v=new VirtualConsole();v.on('jsdomError',err=>errors.push(err));
  const dom=new JSDOM(fs.readFileSync(path.join(pub,'index.html'),'utf8'),{url:'https://dirtyds.test/#home',resources:localResources,runScripts:'dangerously',virtualConsole:v,pretendToBeVisual:true,beforeParse(w){w.matchMedia=()=>({matches:mobile});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async url=>{requests.push(url);return response(fixtures(url));};}});
  const w=dom.window,ctx=dom.getInternalVMContext(),run=code=>vm.runInContext(code,ctx),d=w.document;
- await until(()=>d.getElementById('homeRoster'),'home league panel');
- assert.equal(run('canonicalManager(SL.roster(1))'),'Jack','identity survives renamed handles');
+ await until(()=>d.getElementById('home-title')?.textContent==='Dirty D','home shortcuts');
  assert.ok(!w.DIRTY_DS_HISTORY,'home does not eagerly load archive payloads');
+ assert.ok(!requests.some(url=>url.startsWith('/api/')),'home does not wait for live league data');
+ d.querySelector('.home-hub__link--archive').click();
+ await until(()=>d.getElementById('seasonDetail'),'home archive shortcut opens All Seasons');
+ assert.equal(run('seasonYear'),2025,'archive opens to the last completed season');
+ w.history.back();
+ await until(()=>d.getElementById('home-title'),'Back returns to the homepage');
+ d.querySelector('.home-hub__link--standings').click();
+ await until(()=>d.querySelector('#seasonDetail .z-standings'),'standings shortcut opens the live table');
+ assert.equal(run('seasonYear'),2026,'standings opens the current season');
+ assert.equal(run('canonicalManager(SL.roster(1))'),'Jack','identity survives renamed handles');
  await run("go('power')");await until(()=>d.querySelectorAll('.unified-rankings>li').length===2,'Analyst rankings');
  assert.doesNotMatch(d.getElementById('livePowerContent').textContent,/playoff odds|simulations/i);await w.DIRTY_DS_LIVE.loadRankings();
  const lineup=run('selectProjectedLineup(SL.roster(1),2)');assert.equal(lineup.mean,53);assert.equal(new Set(lineup.lineup.map(p=>p.id)).size,4);assert.equal(lineup.lineup.find(p=>p.slot==='SUPER_FLEX').id,'q2');

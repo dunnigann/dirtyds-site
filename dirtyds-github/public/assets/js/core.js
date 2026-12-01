@@ -269,7 +269,7 @@ function readRoute(){
  if(q.has('game'))matchIndex=Math.max(0,Number(q.get('game'))||0);
  matchMode=q.get('mode')==='nfl'?'nfl':'dirtyds';
  if(page==='matchups'){if(q.has('archiveYear'))archiveMatchYear=Math.min(2025,validYear(q.get('archiveYear')));if(q.has('archiveWeek'))archiveMatchWeek=Math.max(1,Math.min(18,Number(q.get('archiveWeek'))||17));}
- if(page==='power'){powerView=q.get('author')==='jack'?'jack':'analyst';powerWeek=Math.max(1,Math.min(5,Number(q.get('week'))||5));}
+ if(page==='power'){powerView=q.get('author')==='jack'?'jack':'analyst';powerWeek=normalizePowerWeek(powerView,q.get('week'));}
  if(page==='seasons')seasonYear=q.has('year')?validYear(q.get('year')):2026;
  if(page==='history')h2hScope=['regular','playoffs'].includes(q.get('scope'))?q.get('scope'):'all';
  if(page==='superlatives')recordYear=q.get('year')==='all'||!q.has('year')?'all':String(validYear(q.get('year')));

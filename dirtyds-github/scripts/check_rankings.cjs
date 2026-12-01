@@ -12,6 +12,15 @@ ctx.liveTeams=()=>archive.editions[1].teams.map(t=>({...t,r:input.rosters.find(r
 vm.runInContext(fs.readFileSync(path.join(root,'public/assets/js/rankings.js'),'utf8'),ctx);
 vm.runInContext('publishedAnalystEditions='+JSON.stringify(archive.editions),ctx);
 const jackOrders={1:['Brent','Vinny','Ben','Dan','Jack','Tyler','James','Jake','Fritz','Jeff','Nick','Bobby'],2:['Brent','James','Ben','Vinny','Jack','Jeff','Fritz','Dan','Nick','Tyler','Jake','Bobby'],3:['James','Ben','Brent','Vinny','Jack','Jeff','Fritz','Dan','Nick','Tyler','Jake','Bobby'],4:['Ben','James','Dan','Brent','Jack','Vinny','Tyler','Jeff','Nick','Jake','Fritz','Bobby'],5:['Ben','James','Jack','Dan','Brent','Vinny','Tyler','Jeff','Jake','Fritz','Nick','Bobby']};
+for(const [i,order] of [
+ 'James Ben Jack Dan Vinny Jeff Tyler Brent Nick Bobby Jake Fritz',
+ 'James Dan Jack Ben Vinny Brent Jeff Tyler Nick Bobby Jake Fritz',
+ 'Dan James Ben Jack Jeff Brent Tyler Vinny Bobby Nick Jake Fritz',
+ 'Dan James Ben Jack Vinny Bobby Nick Tyler Brent Jake Jeff Fritz',
+ 'James Jack Dan Vinny Ben Bobby Nick Brent Tyler Jeff Jake Fritz',
+ 'James Vinny Dan Jack Nick Brent Ben Tyler Bobby Jake Jeff Fritz',
+ 'James Dan Tyler Jack Vinny Ben Brent Nick Bobby Jake Jeff Fritz'
+].entries())jackOrders[i+6]=order.split(' ');
 for(const [week,order] of Object.entries(jackOrders)){
  assert.deepEqual(Array.from(vm.runInContext('jackEditions['+week+']',ctx),t=>t[0]),order);
  for(const [i,manager] of order.entries()){
@@ -24,7 +33,7 @@ for(const [week,order] of Object.entries(standingsOrders))assert.deepEqual(Array
 for(const manager of jackOrders[1])for(const author of ['jack','analyst']){
  const history=ctx.rankingTrendHistory(manager,author);
  for(const row of history){
-  assert.equal(row.standing,standingsOrders[row.week].indexOf(manager)+1);
+  assert.equal(row.standing,standingsOrders[row.week]?standingsOrders[row.week].indexOf(manager)+1:null);
   assert.equal(row.power,author==='jack'?jackOrders[row.week].indexOf(manager)+1:archive.editions[row.week].teams.find(t=>t.manager===manager).rank);
  }
 }
@@ -35,4 +44,4 @@ assert.deepEqual(Array.from(ctx.standingsForPowerWeek(5),t=>t.manager),standings
 vm.runInContext('delete publishedAnalystEditions[5]',ctx);
 assert.equal(ctx.rankingTrendHistory('Jack','jack')[4].standing,null);
 assert.equal(ctx.powerRankMovement('Jack',0,5,1,'jack'),null);
-console.log('PASS: Analyst editions preserved, Jack Weeks 1–5 orders and movements, all managers’ weekly standings / ranking trajectories and missing-data gaps');
+console.log('PASS: Analyst editions preserved, Jack Weeks 1–12 orders and movements, all managers’ weekly standings / ranking trajectories and missing-data gaps');

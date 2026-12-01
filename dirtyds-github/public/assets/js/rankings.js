@@ -29,7 +29,22 @@ const jackWeek4=[
  ['Bobby',"Injuries have decimated this team and I think they'll continue to have an impact, even if indirectly. Ja'Marr being out hurts Burrow and Brown, and DeVonta being out severely caps Hurts. I don't want to say it's a lost season, but at some point something big has to change when you're sitting at 1–3 with the least points for."]
 ];
 const jackWeek5=['Ben','James','Jack','Dan','Brent','Vinny','Tyler','Jeff','Jake','Fritz','Nick','Bobby'].map(manager=>[manager,'']);
-const jackEditions={1:jackWeek1,2:jackWeek2,3:jackWeek3,4:jackWeek4,5:jackWeek5};
+const jackNewOrders={
+ 6:['James','Ben','Jack','Dan','Vinny','Jeff','Tyler','Brent','Nick','Bobby','Jake','Fritz'],
+ 7:['James','Dan','Jack','Ben','Vinny','Brent','Jeff','Tyler','Nick','Bobby','Jake','Fritz'],
+ 8:['Dan','James','Ben','Jack','Jeff','Brent','Tyler','Vinny','Bobby','Nick','Jake','Fritz'],
+ 9:['Dan','James','Ben','Jack','Vinny','Bobby','Nick','Tyler','Brent','Jake','Jeff','Fritz'],
+ 10:['James','Jack','Dan','Vinny','Ben','Bobby','Nick','Brent','Tyler','Jeff','Jake','Fritz'],
+ 11:['James','Vinny','Dan','Jack','Nick','Brent','Ben','Tyler','Bobby','Jake','Jeff','Fritz'],
+ 12:['James','Dan','Tyler','Jack','Vinny','Ben','Brent','Nick','Bobby','Jake','Jeff','Fritz']
+};
+const jackEditions={1:jackWeek1,2:jackWeek2,3:jackWeek3,4:jackWeek4,5:jackWeek5,
+ ...Object.fromEntries(Object.entries(jackNewOrders).map(([week,order])=>[week,order.map(manager=>[manager,''])]))};
+const powerWeeksFor=author=>author==='jack'?Object.keys(jackEditions).map(Number).sort((a,b)=>a-b):PUBLISHED_POWER_WEEKS;
+function normalizePowerWeek(author,week){
+ const weeks=powerWeeksFor(author);
+ return weeks.includes(Number(week))?Number(week):weeks.at(-1);
+}
 function projectionEstimate(id,week=SL.currentWeek()){
  const p=SL.player(id),row=SL.data.projections?.[week]?.[id],games=SL.data.nflGames?.[week]||[],game=games.find(g=>g.a===p.team||g.b===p.team);
  if(games.length&&!game&&p.team)return {points:0,source:'Bye',available:false};
@@ -104,7 +119,7 @@ function standingsForPowerWeek(week){
 function rankingTrendHistory(manager,author=powerView){
  const team=liveTeams().find(t=>t.manager===manager);
  if(!team)return [];
- return PUBLISHED_POWER_WEEKS.map(week=>({week,
+ return powerWeeksFor(author).map(week=>({week,
   standing:standingsForPowerWeek(week).find(t=>Number(t.id)===Number(team.r.roster_id))?.rank??null,
   power:powerRankFor(manager,team.r.roster_id,week,author)
  }));
@@ -153,14 +168,20 @@ function renderPowerPage(){
  app.innerHTML=liveLoading('Power Rankings');
  ensureLive().then(async()=>{
   await loadPublishedRankings();if(currentPage!=='power')return;
-  app.innerHTML=`<div class="page z-page">${pageHeading('Power Rankings')}<section class="section"><div class="wrap"><div class="z-ranking-toolbar"><div class="z-toggle" role="group" aria-label="Ranking author"><button data-power-view="analyst">Analyst Rankings</button><button data-power-view="jack">Jack’s Rankings</button></div></div><div class="z-weekbar ranking-weeks" aria-label="Published power ranking weeks"><span>2026</span>${PUBLISHED_POWER_WEEKS.map(w=>`<button data-power-week="${w}" aria-pressed="${w===powerWeek}">Week ${w}</button>`).join('')}</div><div id="livePowerContent"></div></div></section></div>`;
-  document.querySelectorAll('[data-power-view]').forEach(b=>b.onclick=()=>{powerView=b.dataset.powerView;syncRoute();drawPowerRankings();});
-  document.querySelectorAll('[data-power-week]').forEach(b=>b.onclick=()=>{powerWeek=Number(b.dataset.powerWeek);syncRoute();drawPowerRankings();});drawPowerRankings();
+  app.innerHTML=`<div class="page z-page">${pageHeading('Power Rankings')}<section class="section"><div class="wrap"><div class="z-ranking-toolbar"><div class="z-toggle" role="group" aria-label="Ranking author"><button data-power-view="analyst">Analyst Rankings</button><button data-power-view="jack">Jack’s Rankings</button></div></div><div class="z-weekbar ranking-weeks" aria-label="Published power ranking weeks"></div><div id="livePowerContent"></div></div></section></div>`;
+  document.querySelectorAll('[data-power-view]').forEach(b=>b.onclick=()=>{if(powerView===b.dataset.powerView)return;powerView=b.dataset.powerView;powerWeek=normalizePowerWeek(powerView,null);syncRoute();drawPowerRankings();});
+  drawPowerRankings();
  }).catch(err=>{if(currentPage==='power')app.innerHTML=liveError(err);});
 }
 function drawPowerRankings(){
  const root=document.getElementById('livePowerContent');if(!root)return;
  document.querySelectorAll('[data-power-view]').forEach(b=>{const active=b.dataset.powerView===powerView;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ const bar=document.querySelector('.ranking-weeks'),weeks=powerWeeksFor(powerView),key=weeks.join(',');
+ if(bar&&bar.dataset.weeks!==key){
+  bar.dataset.weeks=key;
+  bar.innerHTML='<span>2026</span>'+weeks.map(w=>`<button type="button" data-power-week="${w}">Week ${w}</button>`).join('');
+  bar.querySelectorAll('[data-power-week]').forEach(b=>b.onclick=()=>{powerWeek=Number(b.dataset.powerWeek);syncRoute();drawPowerRankings();});
+ }
  document.querySelectorAll('[data-power-week]').forEach(b=>{const active=Number(b.dataset.powerWeek)===powerWeek;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  if(powerView==='jack'&&!jackEditions[powerWeek]){root.innerHTML=`<div class="ranking-empty">Jack’s Week ${powerWeek} rankings have not been submitted yet.</div>`;return;}
  const edition=publishedAnalystEditions[powerWeek];

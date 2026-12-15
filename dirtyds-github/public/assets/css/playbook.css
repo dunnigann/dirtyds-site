@@ -1,0 +1,138 @@
+@font-face{font-family:DM;src:url(../fonts/dm-sans.woff2) format("woff2");font-display:swap;font-weight:100 1000}
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-display:swap;font-weight:400}
+:root{color-scheme:dark;--pb-bg:#0d1520;--pb-panel:#162230;--pb-ink:#f7f9fd;--pb-sub:#b5c3d4;--pb-rule:#344355;--pb-red:#ff5966;--pb-gold:#ffda82;--pb-gutter:clamp(16px,4vw,80px)}
+:root[data-view=light]{color-scheme:light;--pb-bg:#f5f7fa;--pb-panel:#fff;--pb-ink:#111e31;--pb-sub:#45586e;--pb-rule:#c7d2df;--pb-red:#be2037;--pb-gold:#87530a}
+body[data-league]{font-family:DM,Arial,sans-serif;background:var(--pb-bg);color:var(--pb-ink);--pb-accent:var(--pb-red);overflow-x:clip}
+body[data-league=dirtyd]{--pb-accent:var(--pb-gold)}
+html{scroll-padding-top:82px}
+body:has(.pb-search[open]){overflow:hidden}
+body .site-header{background:var(--pb-bg);border-bottom:1px solid var(--pb-rule);backdrop-filter:none;color:var(--pb-ink);padding-inline:var(--pb-gutter);gap:clamp(6px,1vw,20px);justify-content:space-between;z-index:80}
+.site-header .brand{min-width:0;gap:.65rem;margin-right:auto;color:var(--pb-ink)}
+.site-header .brand-copy strong{font:900 1.06rem/1 DM,Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap;color:inherit}
+.site-header .brand-mark{width:38px;height:38px;flex:none}
+.site-header .main-nav{margin:0;gap:0}
+.site-header .main-nav .nav-link{font:650 .875rem/1.24 DM,Arial,sans-serif;letter-spacing:-.015em;color:var(--pb-sub);text-transform:none;padding-inline:clamp(7px,.8vw,16px);display:flex;align-items:center}
+.site-header .main-nav .nav-link:is(:hover,.active,[aria-expanded=true]){color:var(--pb-ink);background:none}
+.site-header .main-nav .nav-link.active:after{background:var(--pb-accent)}
+.site-header .nav-pill{display:none}
+.site-header .nav-submenu{background:var(--pb-panel);border-color:var(--pb-rule);color:var(--pb-ink);box-shadow:0 14px 22px #07112322}
+.site-header .nav-submenu .nav-link{min-height:44px}
+.pb-tools{display:flex;margin-left:6px;align-items:center;gap:1px}
+.pb-tools button,body .site-header #mobileMenu,.pb-bar button{height:44px;min-width:44px;padding:0;place-items:center;border:0;background:none;color:var(--pb-ink);border-radius:50%}
+.pb-tools button,.pb-bar button{display:grid}
+.pb-tools button:hover,.site-header #mobileMenu:hover{background:var(--pb-panel);color:var(--pb-accent)}
+body :is(button,a,select,input):focus-visible{outline:3px solid #589bfd;outline-offset:2px}
+.pb-siblings{display:flex;flex-wrap:wrap;justify-content:center;padding:.4rem var(--pb-gutter);background:var(--pb-panel);gap:0 1.5rem;border-bottom:1px solid var(--pb-rule)}
+.pb-siblings a{font-size:.9rem;color:var(--pb-sub);display:flex;align-items:center;min-height:42px;text-align:center;font-weight:600}
+.pb-siblings a:is(:hover,[aria-current]){color:var(--pb-accent);text-decoration:underline;text-underline-offset:5px}
+.pb-siblings[hidden],.pb-end [hidden]{display:none}
+body .site-footer{display:block;background:var(--pb-bg);color:var(--pb-ink);padding:clamp(36px,5vw,76px) var(--pb-gutter) 0;border-top:1px solid var(--pb-rule);text-align:left;letter-spacing:0;text-transform:none}
+.pb-end{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:1.8rem;max-width:1480px;margin:auto}
+.pb-end>div{min-width:0}
+.pb-end a,.pb-end button{display:flex;align-items:center;min-height:37px;font:550 .94rem/1.25 DM,sans-serif;background:none;border:0;color:var(--pb-sub);padding:0;text-align:left;overflow-wrap:anywhere}
+.pb-end a:hover,.pb-end button:hover{color:var(--pb-accent);text-decoration:underline;text-underline-offset:4px}
+.pb-end a.pb-word{font:400 clamp(2.3rem,5vw,5rem)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--pb-ink);margin-bottom:18px}
+.pb-end #footerMeta{color:var(--pb-sub);font-size:.81rem;line-height:1.5;margin:12px 0;white-space:normal}
+.pb-end strong,.site-footer .pb-end strong{display:block;font-size:1rem;font-weight:800;color:var(--pb-ink);margin-bottom:.8rem}
+.pb-field{display:flex;justify-content:space-evenly;align-items:end;border-top:2px solid var(--pb-rule);color:var(--pb-sub);margin-top:3rem;background:repeating-linear-gradient(90deg,var(--pb-rule) 0 1px,transparent 1px 2%) top/100% 10px no-repeat}
+.pb-field span{display:flex;align-items:center;gap:.5rem;font:400 clamp(.875rem,2vw,1.55rem) Anton,sans-serif;opacity:.65}
+.pb-field span:before{content:"";width:1px;height:58px;background:var(--pb-rule)}
+.pb-search{width:min(650px,94vw);max-height:85dvh;padding:0;background:var(--pb-panel);color:var(--pb-ink);border:1px solid var(--pb-rule);border-radius:14px;box-shadow:0 18px 65px #0005;overscroll-behavior:contain}
+.pb-search::backdrop{background:#030a16b8;backdrop-filter:blur(5px)}
+.pb-search .pb-end{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px;gap:20px}
+.pb-search .pb-end>div:first-child{grid-column:1/-1}
+.pb-search .pb-end>div:first-child strong{display:none}
+.pb-bar{position:sticky;top:0;display:flex;align-items:center;padding:9px 14px;gap:10px;background:var(--pb-panel);border-bottom:1px solid var(--pb-rule)}
+.pb-bar input{font:600 1.125rem DM,sans-serif;flex:1;border:none;min-width:0;color:var(--pb-ink);background:none}
+.pb-bar button{font-size:1.65rem}
+.pb-search p{padding:0 22px 22px}
+body .page-heading{background:var(--pb-bg);border-color:var(--pb-rule)}
+body .page-heading:not(.page-heading--hall) h1{font:400 clamp(2.4rem,5.3vw,5rem)/1.1 Anton,Impact,sans-serif;letter-spacing:-.012em;color:var(--pb-ink);text-transform:uppercase;overflow-wrap:anywhere}
+body .page-heading:not(.page-heading--hall) h1:before{display:none}
+body .page-heading:not(.page-heading--hall) .wrap{padding-block:clamp(1.4rem,3.3vw,3.25rem)}
+@media(min-width:1251px){body .site-header{height:72px;flex-wrap:nowrap}body .site-header .main-nav{display:flex}body .site-header #mobileMenu{display:none}}
+@media(max-width:1250px){
+ body .site-header{flex-wrap:wrap;min-height:62px;height:auto;padding-block:8px;gap:4px}
+ body .site-header #mobileMenu{display:grid}
+ body .site-header .main-nav:not(.open){display:none}
+ body .site-header .main-nav.open{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));max-height:65dvh;overflow-y:auto;order:4;gap:.25rem}
+ .site-header .main-nav.open .nav-submenu:not([hidden]){position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--pb-panel);min-width:0;max-width:100%;border-color:var(--pb-rule)}
+ .site-header .main-nav .nav-link{min-width:0;white-space:normal;min-height:44px}
+ .pb-end a,.pb-end button{min-height:44px}
+}
+@media(max-width:760px){
+ .pb-end{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem}
+ .pb-siblings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.5rem}
+ .pb-siblings:has(a:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pb-siblings a{font-size:.84rem;line-height:1.2;min-height:44px;justify-content:center}
+ .pb-siblings a[aria-current]{background:var(--pb-bg);border-radius:5px;text-decoration:none}
+ .pb-search .pb-end{padding:16px;gap:16px}
+ .pb-end a,.pb-end button{font-size:.875rem}
+ .pb-field span{gap:.25rem}
+ .site-header .brand-mark{width:32px;height:32px}
+ .site-header .brand-copy strong{font-size:1rem}
+ .pb-tools{gap:0;margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *,body *::before,body *::after{animation:none!important;transition:none!important}}
+/* The historical championship stage and photo covers keep their own spot lighting. */
+html[data-view]{background:var(--pb-bg)}
+:root[data-view=light]{
+ --ui-base:var(--pb-bg);--ui-panel:#fff;--ui-line:#c5d1de;--ui-nav:#ecf1f7;--ui-inset:#eef2f8;--ui-text:#101e31;--ui-muted:#40556d;--ui-accent:#af1631;--ui-accent-panel:#ffe5e8;--ui-focus:#224f9b;
+}
+[data-view=light] :is(.sp-page,.page-week-tools){--line:#c4cedc;--navy-2:#fff;--ink:var(--pb-ink);--gold:var(--pb-gold);--gold-2:var(--pb-gold);--red:var(--pb-red)}
+[data-view=light] .sp-page :is(.sp-rivals li,.sp-plan p,.sp-example p){color:var(--pb-ink)}
+[data-view=light] #app :is(.page,.z-page,.section,.player-top-section,.stats-strip,.history-details,.h2h-light-section,.page-hero,.z-loading,.z-error,.page-week-tools){background:var(--pb-bg);border-color:var(--pb-rule);color:var(--pb-ink)}
+[data-view=light] #app :is(.z-page,.section,.history-details){--z-ink:var(--pb-ink);--z-muted:var(--pb-sub);--z-line:var(--pb-rule);--z-green:var(--pb-gold)}
+[data-view=light] #app :is(.dd-card,.dd-player,.dd-team,.team-card,.season-card,.record-card,.z-recap,.z-ranking-list,.z-sidebar,.z-reserves,.z-standings-shell,.dd-table-wrap,.player-top-card,.z-week-highlights,.news-card,.dd-note,.history-stat-card,.dd-profile-grid div,.z-result,.z-detail-stats>div,.z-match-choice,.matrix,.mobile-matrix,.news-story,.series-stat,.story-card,.pulse-card,.leaderboard-card,.rivalry-game,.rivalry-icon-card,.belt-card,.shame-card,.player-career-grid>div,.record-category,.manager-card,.dd-archive-card,.z-weekbar,.z-toggle,.dd-season-bar,.z-match-main,.player-top-grid,.roster-card,.match-card,.record-grid,.z-lineup,.table-wrap,.stat-box,.z-recap-heading,.season-summary,.z-rank-placeholder){
+ background:var(--pb-panel);color:var(--pb-ink);border-color:var(--pb-rule);box-shadow:none
+}
+[data-view=light] #app :is(.section-heading,.z-section-head,.z-page-heading,.player-top-heading,.record-divider,.history-stat-card,.record-card,.team-card,.player-top-card,.dd-card,.dd-player,.dd-team,.season-card,.z-ranking-list,.z-match-choice,.z-recap,.z-week-highlights,.z-loading,.z-error,.z-sidebar,.z-reserves,.dd-note,.dd-controls,.dd-roster,.manager-season-row,.dd-history-row,.dd-profile-grid,.mobile-matrix,.z-standings,.dd-table,.matrix,.responsive-table,.record-category,.z-result,.news-story,.z-detail-stats,.series-stat,.rivalry-game,.rivalry-icon-card,.leaderboard-card,.story-card,.news-card,.player-career-grid) :is(h1,h2,h3,h4,small,strong,span,p,dt,dd,b,label,li,div,td,th,a,em):not(.dd-initial,.pos-badge,.position-badge,.player-pos,.tag,.dd-tag,.badge,.z-pos,.active,.selected,.banner *,.rank-badge,.belt-tag,.trophy-unit,.z-photo span,.dd-preview *,.owner-dna-card *){
+ color:var(--pb-ink);border-color:var(--pb-rule)
+}
+[data-view=light] #app :is(.record-subdetail,.dd-muted,.dd-lead,.z-muted,.history-coverage,.history-method,.history-game-defeats,.history-case-count,.history-empty,.player-top-note,.player-top-owner,.player-top-points,.team-franchise,.record-detail,.section-heading p,.history-stat-card small,.dd-player-info small,.z-recap p,.z-ranking-list p,.z-ranking-list small,.z-recap-heading small,.dd-player-value small){color:var(--pb-sub)}
+[data-view=light] #app :is(.kicker,.eyebrow,.dd-year-label,.record-divider span,.history-stat-card b,.z-week-highlights small,.record-value,.player-top-rank,.z-text-link,.z-rank,.dd-price){color:var(--pb-gold)}
+[data-view=light] #app .history-stat-list li:before{color:var(--pb-gold)}
+[data-view=light] #app :is(.dd-table,.z-standings,.matrix,.responsive-table) :is(td,th,tr,tbody,thead){background:#fff;color:var(--pb-ink);border-color:var(--pb-rule)}
+[data-view=light] #app :is(.dd-table,.z-standings,.matrix,.responsive-table) :is(th,tr:hover td){background:#e9eff6}
+[data-view=light] #app :is(.dd-controls,.z-sidebar,.z-weekbar,.dd-season-bar,.history-scopes,.z-toggle,.scope-group,.award-scope,.page-week-tools,.mobile-matrix,.player-controls,.filters,.player-top-section) :is(input,select,button,a),[data-view=light] #app :is(.scope-btn,.filter-field select,.filter-field input,.player-top-select,.dd-tag,.tag){color:var(--pb-ink);background:#fff;border-color:#99aec3}
+[data-view=light] #app :is(.dd-controls,.filter-field) input::placeholder{color:var(--pb-sub)}
+[data-view=light] #app :is(.z-weekbar,.dd-season-bar,.z-toggle,.history-scopes,.scope-group,.award-scope,.page-week-tools) button:is(.active,[aria-pressed=true]),[data-view=light] #app :is(.scope-btn.active,.dd-action){color:#fff;background:#b51936;border-color:#b51936}
+[data-view=light] #app .z-match-choice.selected{border-color:var(--pb-red);box-shadow:inset 4px 0 var(--pb-red);background:#fff1f2}
+[data-view=light] #app :is(.history-hall,.modal-hero,.hero,.z-season-hero){color:#fff}
+[data-view=light] #modalBackdrop{color-scheme:dark;color:#f5f7fb}
+[data-view=light] #feedStatus{background:var(--pb-panel);color:var(--pb-sub);border-color:var(--pb-rule)}
+body #app :is(.record-card,.history-stat-card,.team-card,.dd-card,.sp-block,.z-recap,.z-sidebar,.z-standings-shell){box-shadow:none;border-radius:7px}
+body :is(#app,#modalContent) :is(.history-game-score>span,.sp-outcomes li span){white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){
+ body :is(#app,#modalContent) :is(.wrap,.section-heading,.z-weekbar,.dd-season-bar,.scope-group,.award-scope,.dd-controls,.history-scopes,.page-week-tools,.z-toggle,.filter-field,.player-controls,.z-section-head){min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal;overflow:visible}
+ body :is(#app,#modalContent) :is(select,input,textarea,button){min-width:0;max-width:100%}
+ body :is(#app,#modalContent) :is(input,select,textarea){font-size:1rem}
+ body :is(#app,#modalContent) :is(.responsive-table,.history-stat-card,.z-match-choice,.record-card,.team-card,.z-recap,.dd-player,.dd-card,.section-heading,.page-week-tools,.dd-controls,.history-game-score,.z-ranking-list){overflow-wrap:anywhere;min-width:0}
+ body :is(#app,#modalContent) :is(.responsive-table td,.responsive-table th,.responsive-table tr,.responsive-table tbody){min-width:0;white-space:normal}
+ body :is(#app,#modalContent) :is(.dd-season-bar,.z-weekbar,.scope-group,.history-scopes) button{min-height:44px}
+}
+/* Small controls must not lose their tap targets to fluid forms. */
+body #app .zg-home :is(.zg-controls,.zg-turn) button{width:44px;min-width:44px;flex:none}
+.zg-home .zg-controls{flex-shrink:0}
+.zg-home .zg-map-footer{gap:8px}
+.zg-home .zg-portrait,.zg-home .zg-beacon{flex:none}
+[data-view=light] #feedStatus button{color:var(--pb-ink)}
+[data-view=light] #app :is(.z-field-note,.z-reserves summary,.z-recap summary,.z-method summary,.z-method p,.method-disclosure summary,.method-disclosure p,.dd-stat-row:not(.dd-preview *) strong,.dd-stat-row:not(.dd-preview *) small,.tx-week-label,.tx-empty,.alumni-label,.draft-source-note,.stat-label,.rivalry-claim,.belt-card p,.transaction-caption,.transaction-log summary,.transaction-row span,.transaction-row small,.transaction-price,.transaction-date,.super-note:not(.owner-dna-card *),.shame-year,.shame-card span,.award-group-title,.history-rule,.history-postseason-note){color:var(--pb-sub)}
+[data-view=light] #app :is(.dd-table,.responsive-table) td button:not(.dd-action,.active){color:var(--pb-ink);background:var(--pb-panel)}
+[data-view=light] #app :is(.matrix,.mobile-matrix) .positive{background:#dcefe7;color:#144d3a}
+[data-view=light] #app :is(.matrix,.mobile-matrix) .negative{background:#f7e4e7;color:#8a152e}
+[data-view=light] #app :is(.matrix,.mobile-matrix) .even{background:#e6edf4;color:var(--pb-ink)}
+[data-view=light] #app :is(.z-photo span,.dd-preview .dd-year-label,.ranking-trend .kicker,.ranking-trend h2,.team-card .trophy-unit,.belt-card .belt-tag,.rank-badge:not(.top,.gold,.silver,.bronze)){color:#fff}
+[data-view=light] #app .ranking-trend .kicker{color:#ffda82}
+[data-view=light] #app :is(.dd-preview,.ranking-trend){color:#fafafa}
+[data-view=light] #app .player-top-note{background:#eff3f8;color:var(--pb-sub)}
+[data-view=dark] #app .player-top-note{background:#1b2633;color:#dbe7f2}
+body #app .history-hall .page-heading--hall h1{text-transform:none}
+@media(max-width:420px){.zg-home .zg-person{padding-right:101px;overflow-wrap:anywhere}.zg-home .zg-person h2{font-size:1.28rem}}
+
+[data-view=light] #app .dd-preview .dd-stat-row :is(strong,small),[data-view=light] #app .owner-dna-card .super-note{color:#f7faff}
+
+/* Keep the original gold lettering against navy on both appearances. */
+[data-view] #app .history-hall{--ui-nav:#101924;color-scheme:dark}
+body .site-header #mobileMenu{margin-left:0}
+@media(max-width:350px){body .site-header{padding-inline:10px}.zg-turn{gap:4px}}

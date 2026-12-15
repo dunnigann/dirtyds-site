@@ -1,0 +1,73 @@
+/* Full-screen program cover. The archive collapses below the fold on phones. */
+body:has(>#app>.home-hub)>:is(#feedStatus,.site-footer){display:none}
+.home-hub{display:flex;flex-direction:column;min-height:calc(100svh - 72px);isolation:isolate}
+.home-hub a{text-decoration:none}
+.home-hub svg:not(.dd-grass){width:1.35rem;height:1.35rem;flex:none}
+.dd-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,27vw,445px);align-items:center;gap:6vw;padding:clamp(32px,6vh,92px) 7vw;flex:1;color:#fff}
+.home-hub__backdrop,.home-hub__highlights,.dd-grass,.home-hub__backdrop:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.home-hub__backdrop{z-index:-1;background:radial-gradient(ellipse at 40% 55%,#3f5466,#0b121d 70%);overflow:hidden}
+.dd-grass{opacity:.24}
+.home-hub__highlights{opacity:0;transition:opacity .6s;filter:grayscale(1) contrast(1.17)}
+.home-hub__highlights.is-playing{opacity:.85}
+.home-hub__backdrop:after{content:'';background:linear-gradient(90deg,#060c17aa,#07101c44 49%,#050d1af5 88%),linear-gradient(0deg,#08111ff0,transparent 68%),radial-gradient(#0005 .65px,transparent .95px) 0 0/3px 3px}
+.dd-poster{min-width:0;padding-left:1.4vw}
+.dd-est{display:flex;gap:16px;align-items:center;letter-spacing:.22em;font-size:.875rem;text-transform:uppercase;font-weight:850;color:#fff}
+.dd-est i{width:54px;height:13px;transform:skew(-23deg);background:repeating-linear-gradient(90deg,#ff4353 0 14px,transparent 14px 19px)}
+.dd-poster #home-title{margin:.11em 0 .17em -.035em;color:#fff9ed;font:400 min(16vw,28vh,19rem)/1.04 Anton,Impact,sans-serif;letter-spacing:-.025em;white-space:nowrap;text-transform:uppercase;transform:skew(-8deg);text-shadow:-.013em .018em #c32237,-.023em .03em #891d2f,0 .04em .12em #02081270;animation:press 6s ease-in-out infinite}
+@keyframes press{50%{transform:skew(-8deg) scale(1.012)}}
+.dd-reigning{display:inline-flex;align-items:center;gap:14px;color:#ffdb88;text-shadow:0 1px 9px #000}
+.dd-reigning svg:not(.dd-grass){width:2.4rem;height:2.4rem}
+.dd-reigning small,.dd-reigning strong{display:block}
+.dd-reigning small{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#ffdf9b;font-weight:800}
+.dd-reigning strong{font-size:clamp(1.125rem,1.65vw,1.8rem);letter-spacing:-.02em}
+.dd-reigning b{font-weight:400;margin:0 .18em;color:#e5b65f}
+.dd-reigning:hover strong{text-decoration:underline;text-underline-offset:4px}
+.dd-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:clamp(24px,5vh,64px)}
+.dd-ctas a,.home-hub__link--archive{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;font-weight:750;letter-spacing:-.01em;font-size:1.04rem}
+.dd-ctas a:first-child{background:#c82037;color:#fff;padding:0 1.5rem;border-radius:5px;box-shadow:0 4px 15px #03070e29}
+.dd-ctas a:first-child:hover{background:#ae142e}
+.dd-ctas a:last-child{border-bottom:2px solid #ffffff88}
+.dd-ctas svg,.dd-dock svg{transition:transform .2s}
+.dd-ctas a:hover svg{transform:translateX(4px)}
+.dd-vault{min-width:0}
+.home-hub__link--archive{border-bottom:2px solid #ffdc8a;color:#ffe09d;font-size:1.25rem}
+.dd-years a{display:grid;grid-template-columns:32% 1fr auto;align-items:center;min-height:clamp(44px,6vh,70px);border-bottom:1px solid #ffffff42;color:#fff;transition:padding .22s,background .22s}
+.dd-years time{font:400 clamp(1.375rem,3.3vh,2rem)/1.15 Anton,sans-serif;letter-spacing:.02em}
+.dd-years span{font-weight:700;font-size:1rem}
+.dd-years small{display:block;font-size:.875rem;max-height:0;overflow:hidden;transition:max-height .25s;color:#e4eaf0;font-weight:500}
+.dd-years svg{color:#c4cddb;transform:rotate(-45deg) scale(.8)}
+.dd-years a:is(:hover,:focus-visible){padding:9px 12px;background:#132236db;color:#ffdf91}
+.dd-years a:is(:hover,:focus-visible) small{max-height:5rem}
+.dd-dock{display:grid;grid-template-columns:repeat(6,1fr);padding:0 var(--pb-gutter);background:var(--pb-bg);border-top:1px solid var(--pb-rule)}
+.dd-dock a{position:relative;display:flex;align-items:center;justify-content:center;gap:.65rem;min-height:clamp(78px,12vh,130px);font-size:clamp(.94rem,1.25vw,1.3rem);font-weight:750;letter-spacing:-.02em;color:var(--pb-ink)}
+.dd-dock a+a:before{content:'';position:absolute;left:0;height:38%;width:1px;background:var(--pb-rule)}
+.dd-dock svg{color:var(--pb-accent)}
+.dd-dock a:hover{background:var(--pb-panel)}
+.dd-dock a:hover svg{transform:translateY(-3px) scale(1.1)}
+@media(max-width:1250px){.home-hub{min-height:calc(100svh - 62px)}.dd-dock a{flex-direction:column;gap:6px}.dd-cover{padding-inline:5vw;gap:4vw}}
+@media(max-width:850px){
+ .dd-cover{display:contents}
+ .home-hub{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ .dd-poster{grid-area:1/1;align-self:center;position:relative;padding:60px 7vw;color:white}
+ .home-hub__backdrop{position:relative;grid-area:1/1}
+ .home-hub__backdrop:after{background:linear-gradient(0deg,#060c18ef,#07101c55),radial-gradient(#0005 .65px,transparent .95px) 0 0/3px 3px}
+ .dd-poster #home-title{font-size:28vw;margin-block:.15em .22em}
+ .dd-dock{grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:10px 0}
+ .dd-dock a{padding:.5rem .15rem;text-align:center;font-size:clamp(.82rem,2.85vw,1rem);line-height:1.25;min-height:80px}
+ .dd-dock a:nth-child(4):before{display:none}
+ .dd-vault{grid-row:3;color:var(--pb-ink);padding:16px 6vw 34px;background:var(--pb-panel)}
+ .dd-years a,.dd-years a:is(:hover,:focus-visible){min-height:65px;background:none;border-color:var(--pb-rule);color:var(--pb-ink)}
+ .dd-years svg,.dd-years small{max-height:none;color:var(--pb-sub)}
+ .home-hub__link--archive{color:var(--pb-gold);border-color:currentColor}
+ body:has(>#app>.home-hub)>.site-footer{display:block}
+}
+@media(max-width:540px){.dd-ctas{gap:4vw}.dd-ctas a{gap:6px;font-size:clamp(.875rem,3.65vw,1rem);min-height:48px}.dd-ctas a:first-child{padding-inline:3.4vw}.dd-reigning{gap:10px}.dd-reigning strong{font-size:1.06rem}.dd-poster{padding-block:clamp(52px,9svh,92px)}}
+@media(prefers-reduced-motion:reduce){.home-hub__highlights{display:none}}
+
+@media(min-width:851px) and (max-height:740px){
+ .dd-cover{padding-block:20px}
+ .dd-years a{min-height:clamp(36px,6.2svh,46px)}
+ .dd-years a:is(:hover,:focus-visible){padding-block:3px}
+ .dd-dock a{min-height:72px}
+ .dd-ctas{margin-top:20px}
+}

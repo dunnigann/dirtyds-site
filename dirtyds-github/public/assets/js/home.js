@@ -1,70 +1,49 @@
 const homeLinks=[
-  ['players','Players','#players'],
-  ['history','League History','#history'],
-  ['standings','Standings','#seasons?year=2026'],
-  ['transactions','Transactions','#transactions'],
-  ['managers','Managers','#teams'],
-  ['archive','Season Archive','#seasons?year=2025']
+  ['standings','Standings','#seasons?year=2026','M3 20h18M5 16V9h3v7m3 0V4h3v12m3 0v-5h3v5'],
+  ['power','Power rankings','#power?author=jack','M4 17 11 10l4 4 6-8m-6 0h6v6'],
+  ['playoffs','Playoff predictor','#playoffs','M3 4h5v6H3m5-3h5v10H8m-5-3h5v6H3m10-8h8'],
+  ['transactions','Transactions','#transactions','M3 7h18l-4-4M21 17H3l4 4'],
+  ['managers','Managers','#teams','M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21a8 7 0 0 1 16 0M18 5q6 3 0 7m1 3q3 1 3 5'],
+  ['players','Players','#players','M3 20Q1 2 21 3 23 22 3 20ZM8 15l8-8m-4 0 4 4m-7-1 4 4m-7-1 4 4']
 ];
-const footballOutline='M2 37C51 -8 141 -8 190 37C141 82 51 82 2 37Z';
 let releaseHome=()=>{};
-
-function unmountHome(){
-  releaseHome();
-  releaseHome=()=>{};
-}
+function unmountHome(){releaseHome();releaseHome=()=>{};}
 
 function renderHome(){
+  const honors=window.DIRTY_DS_HONORS||[],champ=honors[0];
+  const icon=(path)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  const cup=icon('M6 3h12v5a6 7 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7m-5 3v5m-4 1h8');
+  const arrow=icon('M4 12h16m-7-7 7 7-7 7');
   app.innerHTML=`<section class="home-hub" aria-labelledby="home-title">
-    <div class="home-hub__backdrop" aria-hidden="true">
-      <svg class="home-hub__field" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" fill="none">
-        <rect x="42" y="80" width="1116" height="520" rx="2"/>
-        <path d="M135 80v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520m93-520v520"/>
-        <path class="home-hub__hashmarks" d="M135 291h930m-930 98h930"/>
-      </svg>
-    </div>
-    <div class="home-hub__stage">
-      <svg class="home-hub__spokes" aria-hidden="true">${homeLinks.map(()=>'<line/>').join('')}</svg>
-      <h1 id="home-title">Dirty D</h1>
-      <nav class="home-hub__links" aria-label="League shortcuts">
-        ${homeLinks.map(([id,label,href])=>`<a class="home-hub__link home-hub__link--${id}" href="${href}">
-          <svg viewBox="0 0 192 74" preserveAspectRatio="none" aria-hidden="true">
-            <path class="home-hub__ball" d="${footballOutline}"/>
-            <path class="home-hub__laces" d="M84 17h24m-20-3v6m8-6v6m8-6v6"/>
-          </svg>
-          <span>${label}</span>
-        </a>`).join('')}
+    <div class="dd-cover">
+      <div class="home-hub__backdrop" aria-hidden="true">
+        <svg class="dd-grass" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+         <pattern id="yard" width="150" height="640" patternUnits="userSpaceOnUse">
+          <path d="M1 0v640M0 225h150M0 415h150" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M0 216h150M0 424h150" stroke="#fff" stroke-width="18" stroke-dasharray="2 28"/>
+         </pattern>
+         <rect width="1500" height="900" transform="translate(-120 -120) skewX(-18)" fill="url(#yard)"/>
+        </svg>
+      </div>
+      <div class="dd-poster">
+        <div class="dd-est"><i></i> Est. 2018</div>
+        <h1 id="home-title">Dirty D</h1>
+        ${champ?`<a class="dd-reigning" href="#history">${cup}<span><small>${champ.year} champion</small><strong>${e(champ.owner)} <b> / </b> ${e(champ.team)}</strong></span></a>`:''}
+        <nav aria-label="Featured pages" class="dd-ctas">
+          <a href="#matchups">Matchups ${arrow}</a><a href="#season2026">Weekly review ${arrow}</a>
+        </nav>
+      </div>
+      <nav class="dd-vault" aria-label="Season archive">
+        <a class="home-hub__link--archive" href="#seasons?year=2025">Season archive ${arrow}</a>
+        <div class="dd-years">${honors.map(({year,team,owner})=>`<a href="#seasons?year=${year}" aria-label="${year} season, champion ${e(owner)}, ${e(team)}">
+          <time>${year}</time><span>${e(owner)}<small>${e(team)}</small></span>${arrow}
+        </a>`).join('')}</div>
       </nav>
     </div>
+    <nav class="dd-dock" aria-label="League shortcuts">${homeLinks.map(([id,label,href,path])=>`<a class="home-hub__link--${id}" href="${href}">${icon(path)}<span>${label}</span></a>`).join('')}</nav>
   </section>`;
-  const stage=app.querySelector('.home-hub__stage');
-  const heading=stage.querySelector('h1');
-  const svg=stage.querySelector('.home-hub__spokes');
-  const links=[...stage.querySelectorAll('a')];
-  const lines=[...svg.children];
-  function drawSpokes(){
-    const scene=svg.getBoundingClientRect();
-    if(!scene.width||!scene.height)return;
-    const title=heading.getBoundingClientRect();
-    const x=title.left+title.width/2-scene.left,y=title.top+title.height/2-scene.top;
-    links.forEach((link,i)=>{
-      const ball=link.getBoundingClientRect();
-      const dx=ball.left+ball.width/2-scene.left-x,dy=ball.top+ball.height/2-scene.top-y;
-      const start=Math.min((title.width/2+13)/Math.abs(dx),(title.height/2+12)/Math.abs(dy));
-      const end=1-1/Math.hypot(dx/(ball.width/2+8),dy/(ball.height/2+6));
-      const line=lines[i];
-      if(start>=end){line.style.visibility='hidden';return;}
-      line.style.visibility='';
-      line.setAttribute('x1',x+dx*start);line.setAttribute('y1',y+dy*start);
-      line.setAttribute('x2',x+dx*end);line.setAttribute('y2',y+dy*end);
-    });
-  }
-  drawSpokes();
-  const resize=typeof ResizeObserver==='function'?new ResizeObserver(drawSpokes):null;
-  resize?.observe(stage);resize?.observe(heading);
   const controller=new AbortController();
-  window.addEventListener('resize',drawSpokes,{signal:controller.signal});
-  releaseHome=()=>{resize?.disconnect();controller.abort();};
+  releaseHome=()=>controller.abort();
   attachHomeHighlights(app.querySelector('.home-hub__backdrop'),controller.signal);
 }
 

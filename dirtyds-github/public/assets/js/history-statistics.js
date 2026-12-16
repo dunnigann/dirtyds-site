@@ -53,7 +53,7 @@ function rankAccolades(finishes){
  return [...players.values()].map(({key,name,byYear})=>{
   const medals=[1,2,3].map(place=>[...byYear.values()].filter(f=>f.place===place).length);
   return {key,name,medals,points:3*medals[0]+2*medals[1]+medals[2]};
- }).sort((a,b)=>b.points-a.points||b.medals[0]-a.medals[0]||b.medals[1]-a.medals[1]||a.name.localeCompare(b.name)||a.key.localeCompare(b.key)).slice(0,5);
+ }).sort((a,b)=>b.points-a.points||b.medals[0]-a.medals[0]||b.medals[1]-a.medals[1]||a.name.localeCompare(b.name)||a.key.localeCompare(b.key)).slice(0,10);
 }
 
 function sleeperPostseason({teams,weeks,bracket=[],start=1,playoffStart,spots,lastWeek,leagueWeek,finished,finalRosters}){

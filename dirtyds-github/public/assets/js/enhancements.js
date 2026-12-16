@@ -13,7 +13,7 @@ async function refreshPage(manual=false){
  const playerHistory=openLivePlayerHistory();
  if(refreshRunning||(!manual&&(document.hidden||(!backdrop.hidden&&!playerHistory)||document.activeElement?.matches('input,select,textarea'))))return;refreshRunning=true;const page=currentPage,week=liveWeek,focus=document.activeElement,scroll=window.scrollY;
  try{
-  if(page==='playoffs'){await Promise.allSettled([refreshPlayoffGuide(manual),...(manual?[refreshPlayoffOdds()]:[])]);return;}
+  if(page==='playoffs'){if(SL.currentWeek()>=15)await SL.refresh().catch(()=>{});await Promise.allSettled([refreshPlayoffGuide(manual),...(manual||SL.currentWeek()>=15?[refreshPlayoffOdds()]:[])]);return;}
   await SL.refresh();
   if(playerHistory){
    await Promise.allSettled([SL.loadHistory(),SL.getNflGames(SL.currentWeek())]);
@@ -26,10 +26,10 @@ async function refreshPage(manual=false){
   if(['history','superlatives','history-stats'].includes(page)){
    await SL.loadHistory();
    if(page==='history-stats')await SL.loadWinnerBracket();
-   if(currentPage===page){if(page==='history')drawH2H();else if(page==='superlatives')drawRecords();else{liveHistoryStatus='ready';drawDetailedStatistics();}}
+   if(currentPage===page){if(page==='history'){drawH2H();await refreshTradeGrid();}else if(page==='superlatives')drawRecords();else{liveHistoryStatus='ready';drawDetailedStatistics();}}
   }
   if(page==='season2026'&&backdrop.hidden)drawSeason2026();
-  if(page==='power'){if(manual){publishedAnalystEditions={};await loadPublishedRankings();}if(currentPage===page)drawPowerRankings();}
+  if(page==='power'){await loadPublishedRankings();if(currentPage===page)drawPowerRankings();}
   if(page==='transactions'){await SL.getTransactions(SL.currentWeek(),manual);if(currentPage===page)drawTransactionsPage();}
   if(page==='players'){await SL.loadStats(manual);if(currentPage===page)drawTopPlayers();}
   if(page==='seasons'&&seasonYear===2026)drawSeasonDetail();

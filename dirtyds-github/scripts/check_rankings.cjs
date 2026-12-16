@@ -29,6 +29,14 @@ for(const [week,order] of Object.entries(jackOrders)){
  }
 }
 const standingsOrders={1:['Brent','Tyler','Dan','Ben','Jack','James','Vinny','Fritz','Nick','Jeff','Bobby','Jake'],2:['Brent','James','Ben','Jeff','Nick','Fritz','Jack','Tyler','Dan','Vinny','Jake','Bobby'],3:['James','Ben','Brent','Jeff','Jack','Vinny','Fritz','Nick','Tyler','Jake','Dan','Bobby'],4:['Ben','James','Jack','Brent','Dan','Tyler','Jeff','Vinny','Fritz','Nick','Jake','Bobby'],5:['Ben','James','Jack','Tyler','Dan','Jeff','Vinny','Brent','Jake','Fritz','Nick','Bobby']};
+for(let w=6;w<=14;w++){
+ const rows=archive.editions[w].teams;
+ assert.equal(new Set(rows.map(t=>t.roster_id)).size,12);
+ assert.deepEqual(rows.map(t=>t.rank),Array.from({length:12},(_,i)=>i+1));
+ for(const t of rows){assert.equal(t.record.w+t.record.l+t.record.t,w);assert.ok(t.blurb.length>65);blurbs.push(t.blurb);}
+ standingsOrders[w]=rows.slice().sort((a,b)=>a.standing-b.standing).map(t=>t.manager);
+}
+assert.equal(new Set(blurbs).size,168);
 for(const [week,order] of Object.entries(standingsOrders))assert.deepEqual(Array.from(ctx.standingsForPowerWeek(Number(week)),t=>t.manager),order,'standings at end of Week '+week);
 for(const manager of jackOrders[1])for(const author of ['jack','analyst']){
  const history=ctx.rankingTrendHistory(manager,author);
@@ -45,3 +53,29 @@ vm.runInContext('delete publishedAnalystEditions[5]',ctx);
 assert.equal(ctx.rankingTrendHistory('Jack','jack')[4].standing,null);
 assert.equal(ctx.powerRankMovement('Jack',0,5,1,'jack'),null);
 console.log('PASS: Analyst editions preserved, Jack Weeks 1–12 orders and movements, all managers’ weekly standings / ranking trajectories and missing-data gaps');
+
+// Boundary test for the weekly worker. A late result must never lock in a partial edition.
+(async()=>{
+ const {releases,releasedArchive}=await import('../lib/weekly.mjs');
+ const cache=new Map(),storage={get:k=>cache.get(k),put:(k,v)=>cache.set(k,v)};
+ const identity=id=>({manager:archive.editions[14].teams.find(t=>t.roster_id===id).manager,team:'Roster '+id});
+ for(let w=1;w<=17;w++){
+  const rows=Array.from({length:12},(_,i)=>({roster_id:i+1,matchup_id:Math.floor(i/2)+1,points:i+10,
+   players:['a','b'],players_points:{a:i,b:10},starters:['a','b'],starters_points:[i,10]}));
+  const snap={finalized:w<=14,rows,players:{a:{full_name:'Ace',position:'QB'},b:{full_name:'Beau',position:'WR'}}};
+  cache.set('snapshot:2026:'+w,snap);
+  if(w<=14)continue;
+  const release=Date.parse(releases[w]);
+  assert.equal(release,Date.parse('2026-12-22T15:00:00Z')+(w-15)*604800000);
+  const check=time=>releasedArchive(archive,storage,identity,ctx.DIRTY_DS_MODEL,time);
+  assert.equal((await check(release)).publishedWeeks.at(-1),w-1);
+  snap.finalized=true;
+  assert.equal((await check(release-1)).publishedWeeks.at(-1),w-1);
+  const edition=(await check(release)).editions[w],before=JSON.stringify(edition);
+  assert.equal(new Set(edition.teams.map(t=>t.blurb)).size,12);
+  assert.ok(edition.teams.every(t=>t.record.w+t.record.l+t.record.t===14));
+  rows[0].points+=90;
+  assert.equal(JSON.stringify((await check(release+1000)).editions[w]),before);
+ }
+ console.log('PASS: Tuesday deadlines, incomplete results, regular-season record cutoff and edition freeze');
+})().catch(err=>{console.error(err);process.exitCode=1});

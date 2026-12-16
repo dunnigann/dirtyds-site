@@ -186,8 +186,9 @@ function auctionRecordCards(){
 function renderHistory(){
   app.innerHTML=`<div class="page"><section class="history-hall"><div class="wrap"><h1>Hall of Fame</h1><div class="hall-banners">${D.champions.map(hallBanner).join('')}</div></div></section><section class="section"><div class="wrap">${heading('THE PODIUM','Champions, runners-up & third.')}<div class="dd-table-wrap"><table class="dd-table"><thead><tr><th>Season</th><th>Champion</th><th>Runner-up</th><th>Third</th></tr></thead><tbody>${(D.podium||[]).map(x=>`<tr><td><strong>${x.year}</strong></td><td><strong>🥇 ${e(x.gold)}</strong><small>${e(x.goldTeam)}</small></td><td>🥈 ${e(x.silver)}<small>${e(x.silverTeam)}</small></td><td>🥉 ${e(x.bronze)}<small>${e(x.bronzeTeam)}</small></td></tr>`).join('')}</tbody></table></div></div></section><section class="section alt"><div class="wrap">${heading('HEAD TO HEAD','Who owns whom?')}<div class="dd-season-bar">${[['all','All Games'],['regular','Regular'],['playoffs','Playoffs']].map(([k,v])=>`<button data-h2h="${k}" class="${h2hScope===k?'active':''}">${v}</button>`).join('')}</div><div id="h2h"></div></div></section></div>`;
   wireBanners();
+  historyExtras();
   document.querySelectorAll('[data-h2h]').forEach(b=>b.onclick=()=>{h2hScope=b.dataset.h2h;syncRoute();document.querySelectorAll('[data-h2h]').forEach(x=>x.classList.toggle('active',x===b));drawH2H();});drawH2H();
-  ensureLive().then(()=>{if(currentPage==='history')drawH2H();}).catch(()=>{});
+  ensureLive().then(()=>{if(currentPage==='history'){drawH2H();return refreshTradeGrid();}}).catch(()=>{});
 }
 function drawH2H(){
   const root=document.getElementById('h2h');if(!root)return;const data=h2hWithCurrent(h2hScope),order=D.ownerOrder||[];
@@ -284,4 +285,39 @@ function playerProfile(name,id){
   wireImageFallback(modalContent);
   const target=openLivePlayerHistory();
   if(target)SL.getNflGames?.(SL.currentWeek()).then(()=>refreshPlayerHistory(target)).catch(()=>{});
+}
+
+function historyExtras(){
+ const rows=(D.wallOfShame||[]).slice().sort((a,b)=>b.year-a.year);
+ app.querySelector('.page').insertAdjacentHTML('beforeend',`<section class="section"><div class="wrap">
+ ${heading('LAST PLACE','Wall of Shame')}
+ <ol class="last-wall">${rows.map(row=>`<li><time>${row.year}</time><b>${e(row.owner)}</b><span>${e(row.team)}</span></li>`).join('')}</ol>
+ </div></section><section class="section"><div class="wrap">
+ ${heading('DEAL DESK','Trade Matrix','Completed trades between each pair of managers.')}
+ <div id="tradeGrid"></div></div></section>`);
+ drawTradeGrid('2018–2025');
+}
+function drawTradeGrid(label){
+ const root=document.getElementById('tradeGrid');if(!root)return;
+ const order=D.ownerOrder,counts=Object.fromEntries(Object.entries(D.tradeMatrix||{}).map(([a,v])=>[a,{...v}]));
+ if(label!=='2018–2025')for(const t of completedTransactions().filter(t=>t.type==='trade')){
+  const parties=[...new Set((t.roster_ids||[]).map(id=>SL.roster(id)).filter(Boolean).map(managerFor))];
+  for(const a of parties)for(const b of parties)if(a!==b){
+   counts[a]??={};counts[a][b]=(counts[a][b]||0)+1;
+  }
+ }
+ const most=Math.max(1,...Object.values(counts).flatMap(row=>Object.values(row)));
+ const selected=root.querySelector('select')?.value;
+ root.innerHTML=`<p class="dd-muted">${label}</p><div class="matrix-shell"><table class="matrix" aria-label="Trades by manager"><thead><tr><th>Manager</th>${order.map(o=>`<th>${e(o)}</th>`).join('')}</tr></thead><tbody>${order.map(a=>`<tr><td>${e(a)}</td>${order.map(b=>{
+  if(a===b)return '<td class="diagonal">—</td>';
+  const n=counts[a]?.[b]||0;
+  return `<td class="${n===most?'trade-most':''}" title="${e(a)} and ${e(b)}">${n}</td>`;
+ }).join('')}</tr>`).join('')}</tbody></table></div>`;
+ if(selected&&typeof prepareResponsiveTables==='function'){
+  prepareResponsiveTables();const sel=root.querySelector('select');if(sel){sel.value=selected;sel.dispatchEvent(new Event('change'));}
+ }
+}
+async function refreshTradeGrid(){
+ const results=await Promise.allSettled(Array.from({length:SL.currentWeek()+1},(_,w)=>SL.getTransactions(w)));
+ if(currentPage==='history')drawTradeGrid(results.some(r=>r.status==='rejected')?'2018–2025 · 2026 partially loaded':'2018–2026');
 }

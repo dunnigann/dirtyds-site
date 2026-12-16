@@ -14,7 +14,7 @@ function fixtures(url){
  const u=new URL(url,'https://dirtyds.test'),p=u.pathname.replace(/^\/api\/sleeper\//,'').replace(/^\/v1\//,'')+u.search;
  if(u.pathname==='/data/home-highlights.json')return {src:null};
  if(u.pathname==='/api/snapshots')return {weeks:{}};
- if(u.pathname==='/api/rankings')return {editions:Object.fromEntries([1,2,3,4,5].map(week=>[week,{week,teams:rosters.map((r,i)=>({roster_id:r.roster_id,manager:i?'Ben':'Jack',team:'Test Team '+(i+1),rank:i+1,record:{w:i?0:1,l:i?1:0,t:0},blurb:"Individual fixture review.",powerScore:50,ros:100,vor:5,depth:.3,strength:{pos:'QB'},weakness:{pos:'RB'}}))}]))};
+ if(u.pathname==='/api/rankings')return {editions:Object.fromEntries(Array.from({length:14},(_,i)=>i+1).map(week=>[week,{week,teams:rosters.map((r,i)=>({roster_id:r.roster_id,manager:i?'Ben':'Jack',team:'Test Team '+(i+1),rank:i+1,record:{w:i?0:1,l:i?1:0,t:0},blurb:"Individual fixture review.",powerScore:50,ros:100,vor:5,depth:.3,strength:{pos:'QB'},weakness:{pos:'RB'}}))}]))};
  if(u.pathname==='/api/playoffs')return {season:'2026',spots:1,through:1,end:3,iterations:20000,cutoff:{seed:1,record:{w:2,l:1,t:0},probability:60,winRange:{low:2,high:3}},expertAsOf:Date.now(),generatedAt:Date.now(),teams:rosters.map((r,i)=>({roster_id:r.roster_id,team:'Test Team '+(i+1),manager:i?'Ben':'Jack',record:{w:i?0:1,l:i?1:0,t:0},odds:i?30:70}))};
  if(u.hostname==='site.api.espn.com')return u.pathname.endsWith('/news')?{articles:[]}:scoreboard;
  if(p==='league/'+LEAGUE)return league;
@@ -143,7 +143,7 @@ async function pageChecks(mobile=false){
  await run('refreshPlayoffGuide()');assert.equal(d.getElementById('playoffGuide').hidden,true,'after Week 14 the guide goes away');
  assert.equal(d.querySelectorAll('.sp-table-wrap tbody tr').length,2,'the odds stay visible when the guide is hidden');
  bridge.loadSeedSchedule=schedule;
- await run("go('power')");await until(()=>d.querySelectorAll('[data-power-week]').length===5,'ranking publication controls');
+ await run("go('power')");await until(()=>d.querySelectorAll('[data-power-week]').length===14,'ranking publication controls');
  run("powerView='jack';powerWeek=4;drawPowerRankings()");assert.match(d.querySelector('.unified-rankings').textContent,/Packers/);assert.equal(run('jackWeek4[0][0]'),'Ben');
  run("powerWeek=5;drawPowerRankings()");assert.equal(d.querySelectorAll('.unified-rankings>li').length,2);assert.equal(d.querySelector('[data-ranking-manager="Jack"] .z-rank').textContent,'3');assert.equal(d.querySelector('[data-ranking-manager="Jack"] .rank-move').textContent,'↑ 2');assert.equal(d.querySelector('[data-ranking-manager="Ben"] .rank-move').textContent,'↔ 0');
  run("powerWeek=1;drawPowerRankings()");assert.equal(d.querySelectorAll('.unified-rankings>li').length,2);assert.equal(d.querySelector('[data-ranking-manager="Jack"] .z-rank').textContent,'5');assert.equal(d.querySelector('[data-ranking-manager="Jack"] .rank-move').textContent,'—');assert.equal(d.querySelectorAll('.unified-rankings>li p').length,0,'unsubmitted writeups are not fabricated');
@@ -154,7 +154,7 @@ async function pageChecks(mobile=false){
  assert.equal(run("powerRankFor('Tyler',null,12,'jack')"),3);
  assert.equal(run("powerRankMovement('Tyler',null,3,12,'jack')"),5);
  run("readRoute()");assert.equal(run('powerWeek'),12);
- d.querySelector('[data-power-view="analyst"]').click();assert.equal(run('powerWeek'),5);assert.equal(d.getElementById('rankingTrendManager').value,'Ben');assert.match(d.querySelector('#rankingTrendSvgTitle').textContent,/Analyst power/);
+ d.querySelector('[data-power-view="analyst"]').click();assert.equal(run('powerWeek'),14);assert.equal(d.getElementById('rankingTrendManager').value,'Ben');assert.match(d.querySelector('#rankingTrendSvgTitle').textContent,/Analyst power/);
  assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));dom.window.close();console.log(`PASS: ${mobile?'phone defaults':'desktop defaults'}, all pages, legal rankings, URLs, lazy archives, controls and modal focus`);
 }
 (async()=>{await bridgeChecks();await pageChecks();await pageChecks(true);await require('./check_worker.cjs')();})().catch(error=>{console.error(error);process.exitCode=1;});

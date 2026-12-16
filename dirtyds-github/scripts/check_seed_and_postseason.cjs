@@ -52,7 +52,9 @@ assert.ok(Object.values(archive).every(s=>s.coverage[0].fieldReady&&s.coverage[0
 assert.deepEqual(archive[2025].missedTopPF.map(t=>[t.owner,t.pfRank]),[['James',4]]);
 assert.deepEqual(archive[2025].qualifiedBottomPF.map(t=>[t.owner,t.pfRank]),[['Ben',7]]);
 assert.equal(archive[2018].missedTopPF.length,0);
-assert.deepEqual(stats.combine(Object.values(archive)).accolades.map(p=>[p.name,p.medals]),[
+const accolades=stats.combine(Object.values(archive)).accolades;
+assert.equal(accolades.length,10);
+assert.deepEqual(accolades.slice(0,5).map(p=>[p.name,p.medals]),[
  ['Nick Chubb',[4,0,0]],['Derrick Henry',[2,3,0]],['Lamar Jackson',[3,0,0]],['Keenan Allen',[1,2,2]],['Deshaun Watson',[0,4,1]]
 ]);
 

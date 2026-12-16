@@ -5,7 +5,7 @@ const K26=window.DIRTY_DS_KEEPERS_2026||[];
 const app=document.getElementById('app'), nav=[...document.querySelectorAll('.nav-link')];
 const backdrop=document.getElementById('modalBackdrop'), modalContent=document.getElementById('modalContent');
 let years=(H?.league||[]).map(x=>Number(x.year)).sort((a,b)=>b-a);
-let currentPage='home', liveWeek=1, matchMode='dirtyds', matchIndex=0, powerView='analyst', powerWeek=5, transactionWeek=0, transactionFetchErrors=0,routeGeneration=0;
+let currentPage='home', liveWeek=1, matchMode='dirtyds', matchIndex=0, powerView='analyst', powerWeek=14, transactionWeek=0, transactionFetchErrors=0,routeGeneration=0;
 let archiveMatchYear=2025, archiveMatchWeek=17;
 let seasonYear=2026, playerSearch='', playerPos='ALL', playerOwner='ALL', playerSort='points', playerLimit=40, playerTopPos='QB';
 let draftYear=2026, draftPos='ALL', draftOwner='ALL', draftKind='ALL', h2hScope='all', recordYear='all', detailYear='all';
@@ -122,7 +122,7 @@ function userAvatar(user){
   return id?`https://sleepercdn.com/avatars/thumbs/${encodeURIComponent(id)}`:'';
 }
 function photo(src,name,cls=''){
-  return `<span class="z-photo ${cls}">${src?`<img src="${e(src)}" alt="" loading="lazy">`:`<span>${e(initials(name)||'—')}</span>`}</span>`;
+  return `<span class="z-photo ${cls}">${src?`<img src="${e(src)}" alt="" data-initials="${e(initials(name))}" loading="lazy">`:`<span>${e(initials(name)||'—')}</span>`}</span>`;
 }
 const defenseAbbr={'49ers':'sf',Bears:'chi',Bengals:'cin',Bills:'buf',Broncos:'den',Browns:'cle',Buccaneers:'tb',Cardinals:'ari',Chargers:'lac',Chiefs:'kc',Colts:'ind',Commanders:'wsh',Cowboys:'dal',Dolphins:'mia',Eagles:'phi',Falcons:'atl',Giants:'nyg',Jaguars:'jax',Jets:'nyj',Lions:'det',Packers:'gb',Panthers:'car',Patriots:'ne',Raiders:'lv',Rams:'lar',Ravens:'bal',Saints:'no',Seahawks:'sea',Steelers:'pit',Texans:'hou',Titans:'ten',Vikings:'min'};
 function archivePortrait(player){
@@ -130,7 +130,7 @@ function archivePortrait(player){
   return abbr?`https://a.espncdn.com/i/teamlogos/nfl/500/${abbr}.png`:P?.[player.key]||'';
 }
 function wireImageFallback(root=document){
-  root.querySelectorAll('.z-photo img').forEach(img=>img.addEventListener('error',()=>{const p=img.parentElement;img.remove();p.innerHTML='<span>—</span>';},{once:true}));
+  root.querySelectorAll('.z-photo img').forEach(img=>img.addEventListener('error',()=>{const p=img.parentElement;if(!p)return;img.remove();p.textContent=img.dataset.initials||'—';},{once:true}));
 }
 function rosterPF(r){const s=r?.settings||{};return num(s.fpts)+num(s.fpts_decimal)/100;}
 function rosterPA(r){const s=r?.settings||{};return num(s.fpts_against)+num(s.fpts_against_decimal)/100;}
@@ -251,7 +251,7 @@ function updateNavActive(){
 }
 function routeHash(){
  const q=new URLSearchParams();
- if(['matchups','season2026','transactions'].includes(currentPage))q.set('week',currentPage==='transactions'?transactionWeek:liveWeek);
+ if(['matchups','season2026','transactions'].includes(currentPage)&&!(currentPage==='transactions'&&transactionWeek==null))q.set('week',currentPage==='transactions'?transactionWeek:liveWeek);
  if(currentPage==='matchups'){q.set('mode',matchMode);q.set('game',matchIndex);q.set('archiveYear',archiveMatchYear);q.set('archiveWeek',archiveMatchWeek);}
  if(currentPage==='power'){q.set('author',powerView);q.set('week',powerWeek);}
  if(currentPage==='seasons')q.set('year',seasonYear);
@@ -283,6 +283,7 @@ async function go(page,{restore=false}={}){
  if(currentPage==='home')unmountHome();
  if(!routes[page])page='home';const generation=++routeGeneration,requestedPlayer=restore?new URLSearchParams(location.hash.split('?')[1]||'').get('player'):null;currentPage=page;if(!backdrop.hidden)closeModal({clearRoute:!restore});
  updateNavActive();setMobileMenu(false);
+ if(!restore&&page==='transactions')transactionWeek=SL?.data?.league?SL.currentWeek():null;
  if(!restore){history.pushState(null,'',routeHash());if(typeof lastHandledHash!=='undefined')lastHandledHash=location.hash;}
  const titles={home:'Dirty D’s',season2026:'Weekly Review',power:'Power Rankings',playoffs:'Playoff Predictor',seasons:'All Seasons',draft:'Draft Central',history:'Hall of Fame',superlatives:'Superlatives','history-stats':'Detailed Statistics'};
  app.innerHTML=liveLoading(titles[page]||page[0].toUpperCase()+page.slice(1));

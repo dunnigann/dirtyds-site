@@ -179,6 +179,14 @@ async function refreshPlayoffOdds(){
  const generation=++playoffOddsGeneration;
  const active=()=>root.isConnected&&currentPage==='playoffs'&&generation===playoffOddsGeneration;
  try{
+  await ensureLive();
+  if(!active())return;
+  if(Number(SL.data.league?.settings?.leg)>=15||SL.currentWeek()>=15||SL.data.league?.status==='complete'){
+   document.getElementById('sp-forecast-heading').textContent='Championship bracket';
+   await SL.loadWinnerBracket();
+   if(active())root.innerHTML=sleeperBracket();
+   return;
+  }
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);let response;
   try{response=await fetch('/api/playoffs',{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
   const model=await response.json();if(!response.ok)throw new Error(model.error||'The playoff model is temporarily unavailable.');
@@ -205,4 +213,41 @@ function renderPlayoffs(){
  </div></div>`;
  refreshPlayoffGuide();
  refreshPlayoffOdds();
+}
+
+// The score always belongs to the round in which it was recorded.
+function championshipBoard(rounds,escape,byes){
+ const champion=rounds.at(-1).games[0]?.winner;
+ const team=(t,win,scoring)=>`<div class="cb-team ${win?'cb-win':''}"><b>${t?.seed?'#'+t.seed:'–'}</b><span><strong>${escape(t?.name||t?.placeholder||'To be decided')}</strong>${t?.owner?`<small>${escape(t.owner)}${win?' · Winner':''}</small>`:''}</span><em>${scoring&&Number.isFinite(t?.points)?t.points.toFixed(2):Number.isFinite(t?.projection)&&t.projection>0?`${t.projection.toFixed(1)}<small>proj.</small>`:''}</em></div>`;
+ return `<div class="cb-board"><div class="cb-top"><div>${champion?'Champion':'First-round byes'}</div><strong>${champion?escape(champion.name)+' · '+escape(champion.owner):byes.map(t=>'#'+t.seed+' '+escape(t.owner)).join(' & ')}</strong></div><div class="cb-rounds">
+ ${rounds.map((r,i)=>`<section class="cb-round"><header><span>Week ${r.week}</span><h3>${['Wild card','Semifinals','Championship'][i]}</h3></header><div>${r.games.map((g,j)=>{
+  const played=g.sides.some(s=>s?.points),status=g.winner?'Final':g.sides.every(t=>t?.owner)?(played?'In progress':'Scheduled'):'Awaiting results';
+  const margin=played&&g.sides.every(t=>Number.isFinite(t?.points))?Math.abs(g.sides[0].points-g.sides[1].points):0;
+  return `<article class="cb-game"><div class="cb-caption"><span>${i===2?'Title game':'Game '+(i*2+j+1)}</span><span>${status}${margin?' · '+margin.toFixed(2)+' pts':''}</span></div>${g.sides.map(t=>team(t,!!g.winner&&g.winner.owner===t?.owner,played||g.winner)).join('')}</article>`
+ }).join('')}</div></section>`).join('')}
+ </div></div>`;
+}
+
+
+function sleeperBracket(){
+ const teams=standingsForPowerWeek(14).map(t=>({id:t.id,owner:t.manager,name:t.team,seed:t.rank}));
+ const bracket=SL.data.winnerBracket||[];
+ if(!teams.length||!bracket.some(g=>g.r===1))return '<p class="sp-state">Waiting for Sleeper to confirm the playoff field.</p>';
+ const rounds=[1,2,3].map(r=>{
+  const week=14+r,rows=SL.data.weeks[week]||[];
+  const games=bracket.filter(g=>g.r===r&&(!g.p||g.p===1)).sort((a,b)=>a.m-b.m).map(g=>{
+   const sides=['t1','t2'].map(k=>{
+    const from=g[k+'_from']?.w,id=g[k]||bracket.find(m=>m.m===from)?.w;
+    if(!id)return {placeholder:from?'Winner of Game '+from:'To be decided'};
+    const row=rows.find(x=>x.roster_id===id);
+    const estimates=(row?.starters||[]).filter(pid=>pid!=='0').map(pid=>projectionFor(pid,week));
+    const projection=estimates.length&&estimates.every(Number.isFinite)?estimates.reduce((v,p)=>v+p,0):null;
+    return {...teams.find(t=>t.id===id),points:row?.custom_points??row?.points,projection};
+   });
+   return {sides,winner:teams.find(t=>t.id===g.w)};
+  });
+  while(games.length<(r===3?1:2))games.push({sides:[null,null]});
+  return {week,games};
+ });
+ return championshipBoard(rounds,e,teams.slice(0,2));
 }

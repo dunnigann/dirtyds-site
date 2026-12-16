@@ -82,7 +82,7 @@ function historyPlayoffList(title,rows,ready){
 function historyAccolades(rows){
  const awards=['🏆','🥈','🥉'],places=['first','second','third'];
  const medals=p=>p.medals.map((count,i)=>count?`<span class="ptrophy" role="img" aria-label="${count} ${places[i]}-place ${count===1?'finish':'finishes'}">${awards[i]}${count>1?` ×${count}`:''}</span>`:'').join('');
- return `<section class="history-stat-card history-accolades"><h2>Top 5 Players by Accolades</h2>${rows.length?`<ol class="history-stat-list">${rows.map(p=>`<li><strong>${e(p.name)}</strong><div class="player-trophy-case">${medals(p)}</div></li>`).join('')}</ol>`:'<p class="history-empty">Available after the final podium rosters are verified.</p>'}</section>`;
+ return `<section class="history-stat-card history-accolades"><h2>Top 10 Players by Accolades</h2>${rows.length?`<ol class="history-stat-list">${rows.map(p=>`<li><strong>${e(p.name)}</strong><div class="player-trophy-case">${medals(p)}</div></li>`).join('')}</ol>`:'<p class="history-empty">Available after the final podium rosters are verified.</p>'}</section>`;
 }
 function historyCoverage(stats){
  const archived=stats.coverage.filter(c=>c.year!==2026),current=stats.coverage.find(c=>c.year===2026);

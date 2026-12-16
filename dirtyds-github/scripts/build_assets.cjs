@@ -23,5 +23,5 @@ const manifest='window.DIRTY_DS_ASSETS='+JSON.stringify(assets)+';\nwindow.DIRTY
 let html=fs.readFileSync(path.join(root,'source/index.template.html'),'utf8');
 html=html.replace(/(src|href)="([^"]+)"/g,(all,attr,file)=>assets[file]?`${attr}="${assets[file]}"`:file==='assets/manifest.js'?`${attr}="${manifestPath}"`:all);
 write('index.html',html);
-write('_headers','/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/assets/build/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/index.m3u8\n  Content-Type: application/vnd.apple.mpegurl\n');
+write('_headers','/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/assets/build/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-full-reel-compact-v1/index.m3u8\n  Content-Type: application/vnd.apple.mpegurl\n/assets/media/dirtyd-reel-360/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/dirtyd-reel-360/index.m3u8\n  Content-Type: application/vnd.apple.mpegurl\n');
 console.log(`Built ${files.length} fingerprinted assets; archive data loads on demand.`);

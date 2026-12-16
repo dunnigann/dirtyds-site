@@ -1,3 +1,4 @@
 {
-  "src": "assets/media/dirtyd-full-reel-compact-v1/index.m3u8"
+  "src": "assets/media/dirtyd-reel-360/index.m3u8",
+  "fallback": "assets/media/dirtyd-full-reel-compact-v1/index.m3u8"
 }

@@ -5,7 +5,16 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
   ],
   "editions": {
     "1": {
@@ -2619,9 +2628,2106 @@
           "blurb": "Jake beat Nick by 6.24 while scoring 111.28, with Nabers' 23.6 and a 24-point Jets defense supplying most of the separation. Taylor, Montgomery, Metcalf and Deebo combined for only 16.1. The backfield remains the roster's projected calling card, but the receiving forecast is now its weaker contribution. At 2–3, this is a useful win rather than evidence that all the problems are solved. More complete offensive weeks would reduce the dependence on streaming-defense heroics."
         }
       ]
+    },
+    "6": {
+      "week": 6,
+      "teams": [
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 4,
+            "l": 2,
+            "t": 0,
+            "pf": 788.0799999999999,
+            "pa": 669.1
+          },
+          "standing": 2,
+          "average": 132.70425,
+          "depth": 35.295,
+          "powerScore": 91.49144252720859,
+          "rank": 1,
+          "blurb": "Fritz could’ve borrowed all 16.02 of Rodgers’ bench points and still needed a small business loan. Swift and Daniels went for 21 apiece, and that quarterback insurance is why I’m buying the defending champ at 4–2."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 4,
+            "l": 2,
+            "t": 0,
+            "pf": 769.78,
+            "pa": 699.6999999999999
+          },
+          "standing": 3,
+          "average": 132.50325,
+          "depth": 25.663750000000004,
+          "powerScore": 83.10536186938283,
+          "rank": 2,
+          "blurb": "Walker brought the fancy cheese. Stevenson brought the little plastic knife that breaks on the first cut. I’ll take my chances with Walker and Love over most backfields, even after Bobby took a bite out of the record."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 4,
+            "l": 2,
+            "t": 0,
+            "pf": 769.04,
+            "pa": 775.6999999999999
+          },
+          "standing": 4,
+          "average": 132.244,
+          "depth": 19.711750000000002,
+          "powerScore": 76.34444181631945,
+          "rank": 3,
+          "blurb": "Shough outscored Herbert by 18.2 and Jack still lost. Imagine getting that particular multiple-choice question right and failing the exam. CMC and Golden give this lineup enough juice that I’m barely docking him."
+        },
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 3,
+            "l": 3,
+            "t": 0,
+            "pf": 775.46,
+            "pa": 683.2
+          },
+          "standing": 6,
+          "average": 136.18000000000004,
+          "depth": 19.823750000000004,
+          "powerScore": 74.64102902026937,
+          "rank": 4,
+          "blurb": "Put Hunter Henry’s 12.8 next to that 2.32 margin and try to sleep. Maye and Bryce combined for 43.64, which is a lot of quarterback production for a team sitting on the exact fence at 3–3."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 5,
+            "l": 1,
+            "t": 0,
+            "pf": 786.08,
+            "pa": 686.28
+          },
+          "standing": 1,
+          "average": 118.9405,
+          "depth": 15.478499999999999,
+          "powerScore": 66.64130147454877,
+          "rank": 5,
+          "blurb": "At some point the standings are going to subpoena this list. James is 5–1, just hung 140.76 on Jack, and Germie Bernard cleared 20. Cook is the part I trust every week. I’d like to see Bernard do that twice."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 4,
+            "l": 2,
+            "t": 0,
+            "pf": 718.56,
+            "pa": 726.6800000000001
+          },
+          "standing": 5,
+          "average": 114.94500000000001,
+          "depth": 17.926250000000003,
+          "powerScore": 47.630601908820395,
+          "rank": 6,
+          "blurb": "Tuten just helped Jeff win by 2.32 on a day his two lowest starters combined for 5.5. If you can bank a win with Allen under 20 and Terry practically invisible, you’ve got a little more going on than the QB."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 2,
+            "l": 4,
+            "t": 0,
+            "pf": 702.1,
+            "pa": 692.6
+          },
+          "standing": 9,
+          "average": 118.88350000000001,
+          "depth": 21.4525,
+          "powerScore": 40.24184564444454,
+          "rank": 7,
+          "blurb": "The Hammers found a pulse. Stroud, JSN and Tate did enough damage that Spears and Loop could’ve watched from the parking lot. That passing game is a much better sales pitch than the 2–4 record."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 2,
+            "l": 4,
+            "t": 0,
+            "pf": 694.24,
+            "pa": 727.64
+          },
+          "standing": 10,
+          "average": 112.10325,
+          "depth": 27.667500000000004,
+          "powerScore": 29.984301579235392,
+          "rank": 8,
+          "blurb": "Week 5’s top spot aged like milk in a Dallas mailbox. Lawrence scored more than a third of Brent’s points, while Tre Tucker had 24.2 on a perfectly good bench. The QB room can fix this. The lineup card needs supervision."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 3,
+            "l": 3,
+            "t": 0,
+            "pf": 646.3799999999999,
+            "pa": 647.4399999999999
+          },
+          "standing": 7,
+          "average": 103.40950000000002,
+          "depth": 16.3855,
+          "powerScore": 23.47302625115189,
+          "rank": 9,
+          "blurb": "No disrespect to the 113.18, but Vinny made this a nine-hole course. Nabers and Taylor both cleared 20. I’d feel a lot better about the ceiling if Jake didn’t need Kirk Cousins to be the third musketeer."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 2,
+            "l": 4,
+            "t": 0,
+            "pf": 726.74,
+            "pa": 876.02
+          },
+          "standing": 8,
+          "average": 100.51075,
+          "depth": 23.839000000000006,
+          "powerScore": 19.230986583726512,
+          "rank": 10,
+          "blurb": "A blank starting spot and 57.28 points. At least the empty chair didn’t turn it over. There’s a real running game buried in here with Gibbs, Kyren and Bucky, but 2–4 is getting expensive."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 5,
+            "t": 0,
+            "pf": 702.96,
+            "pa": 768.9200000000001
+          },
+          "standing": 12,
+          "average": 111.09775000000002,
+          "depth": 13.738750000000001,
+          "powerScore": 14.840513888012794,
+          "rank": 11,
+          "blurb": "Stafford and the Steelers accounted for almost half the offense. Unfortunately Pittsburgh also has a full-time job playing defense. Bijan is the reason to keep checking in, and Tracy’s 17.5 on the bench deserves a second look."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 2,
+            "l": 4,
+            "t": 0,
+            "pf": 662.84,
+            "pa": 788.98
+          },
+          "standing": 11,
+          "average": 105.2705,
+          "depth": 19.85125,
+          "powerScore": 13.144031631452025,
+          "rank": 12,
+          "blurb": "Yes, the last team on the list just beat No. 2. Please direct all complaints to the two tight ends who combined for 36.4. Likely and Loveland earned the win. I still need a steadier weekly floor before I buy the comeback."
+        }
+      ]
+    },
+    "7": {
+      "week": 7,
+      "teams": [
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 5,
+            "l": 2,
+            "t": 0,
+            "pf": 902.92,
+            "pa": 765.02
+          },
+          "standing": 2,
+          "average": 130.4337142857143,
+          "depth": 27.354285714285716,
+          "powerScore": 84.05325078168968,
+          "rank": 1,
+          "blurb": "Kenneth Walker scored 7.7 and Ben still more than doubled Jeff. That’s what separates this roster for me. Stevenson and Emanuel Wilson can carry the groceries while the expensive stuff sits in the car."
+        },
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 4,
+            "l": 3,
+            "t": 0,
+            "pf": 889.02,
+            "pa": 786.58
+          },
+          "standing": 5,
+          "average": 136.81785714285712,
+          "depth": 22.388035714285714,
+          "powerScore": 80.82030181040082,
+          "rank": 2,
+          "blurb": "The Panthers defense actively campaigned for Tyler and lost. Maye’s 27.44 covered the sabotage, Puka and Jeanty were nearly identical, and Skattebo had another 18.6 in reserve. There are answers everywhere."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 5,
+            "l": 2,
+            "t": 0,
+            "pf": 893.24,
+            "pa": 881.52
+          },
+          "standing": 3,
+          "average": 124.25035714285715,
+          "depth": 20.54925,
+          "powerScore": 66.77428784113319,
+          "rank": 3,
+          "blurb": "Zay Flowers showed up with 23.7, which is a lovely way to apologize for a kicker putting up a zero. Jacobs and McCaffrey are a weekly headache for opponents. Now explain how Caleb Douglas has 20 to spare."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 6,
+            "l": 1,
+            "t": 0,
+            "pf": 897.22,
+            "pa": 792.98
+          },
+          "standing": 1,
+          "average": 110.37950000000001,
+          "depth": 28.069928571428573,
+          "powerScore": 55.62157899531675,
+          "rank": 4,
+          "blurb": "Six wins in seven starts and another narrow escape, this time by 4.44. Judkins, Lamb and Penix all topped 20. The depth behind those three is why I’m a little more nervous about James than his record suggests."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 4,
+            "l": 3,
+            "t": 0,
+            "pf": 891.4599999999999,
+            "pa": 782.6600000000001
+          },
+          "standing": 4,
+          "average": 117.5717142857143,
+          "depth": 19.329250000000002,
+          "powerScore": 51.678897313015845,
+          "rank": 5,
+          "blurb": "You don’t draft Mahomes to get outscored by the six-pack you brought to watch him. Six points hurt, especially with Garrett Wilson at 3.6. Swift is quietly becoming the guy holding the whole operation together."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 3,
+            "l": 4,
+            "t": 0,
+            "pf": 855.36,
+            "pa": 843.5
+          },
+          "standing": 7,
+          "average": 122.38925,
+          "depth": 19.716,
+          "powerScore": 48.77195760835233,
+          "rank": 6,
+          "blurb": "The WR room just beat some entire fantasy teams. JSN, Higgins and Burden combined for 72.3, and Nick needed just about every yard to survive Vinny. At 3–4 he’s the guy nobody wants climbing the standings."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 3,
+            "l": 4,
+            "t": 0,
+            "pf": 784.6,
+            "pa": 902.48
+          },
+          "standing": 8,
+          "average": 115.40328571428572,
+          "depth": 22.607357142857143,
+          "powerScore": 35.37666030223795,
+          "rank": 7,
+          "blurb": "Pollard put up 35 on the bench. In most households that’s a weeklong argument. Here Burrow and Geno combined for 52.36, the Eagles scored negative four, and Bobby somehow gets to laugh about it."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 2,
+            "l": 5,
+            "t": 0,
+            "pf": 877.64,
+            "pa": 1029.28
+          },
+          "standing": 10,
+          "average": 110.82303571428571,
+          "depth": 31.05882142857143,
+          "powerScore": 25.209471875942032,
+          "rank": 8,
+          "blurb": "A 150.90 loss by 2.36 with a zero from the kicker should come with a support number. Nix and Caleb both cooked, Bucky added 23.5 and even the backup QB got 26.02. That’s a playoff roster with a parking ticket for a record."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 4,
+            "l": 3,
+            "t": 0,
+            "pf": 783.8799999999999,
+            "pa": 859.82
+          },
+          "standing": 6,
+          "average": 105.91817857142858,
+          "depth": 12.348571428571429,
+          "powerScore": 21.818181818181817,
+          "rank": 9,
+          "blurb": "The final was 133.14 to 65.32. St. Brown, Warren and Hockenson supplied 46.4 of Jeff’s total, so I’d love to know what everyone else did with their Sunday. Allen is the fastest route back to normal."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 2,
+            "l": 5,
+            "t": 0,
+            "pf": 800.94,
+            "pa": 838.78
+          },
+          "standing": 11,
+          "average": 113.46692857142858,
+          "depth": 23.08175,
+          "powerScore": 21.587819858245517,
+          "rank": 10,
+          "blurb": "Somebody peel the protective film off Tre Tucker. That’s 24.2 and 18.8 on the bench in consecutive weeks. Dak and McBride did enough to beat a 6–1 team with a little help. The help had a folding chair."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 3,
+            "l": 4,
+            "t": 0,
+            "pf": 759.8799999999999,
+            "pa": 769.1999999999999
+          },
+          "standing": 9,
+          "average": 107.09003571428573,
+          "depth": 12.677892857142858,
+          "powerScore": 12.981330842166752,
+          "rank": 11,
+          "blurb": "Cousins, Taylor and Nabers gave Jake 53 points. Kelce and A.J. Brown chipped in 12.7 together. Losing by 8.26 is particularly rude when the names you trust most are the ones you’d like to have a word with."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 6,
+            "t": 0,
+            "pf": 808.78,
+            "pa": 893.1200000000001
+          },
+          "standing": 12,
+          "average": 107.29914285714287,
+          "depth": 14.537142857142857,
+          "powerScore": 3.4043111835180477,
+          "rank": 12,
+          "blurb": "Goff to Jameson finally gave the box score a little Detroit horsepower. Unfortunately Doubs never got the car out of park. The quarterback pair is playable, but at 1–6 the margin for passenger seats is about gone."
+        }
+      ]
+    },
+    "8": {
+      "week": 8,
+      "teams": [
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 5,
+            "l": 3,
+            "t": 0,
+            "pf": 1031.84,
+            "pa": 885.9200000000001
+          },
+          "standing": 2,
+          "average": 131.37187500000002,
+          "depth": 13.791875000000001,
+          "powerScore": 89.5401713145429,
+          "rank": 1,
+          "blurb": "Welcome to first, where the tight end scores 24.7 and the worst starter still gives you 6.9. Jack ran into a lineup with no obvious place to hide. Maye and Puka make that a repeatable problem."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 5,
+            "l": 3,
+            "t": 0,
+            "pf": 992.7199999999999,
+            "pa": 873.8000000000001
+          },
+          "standing": 4,
+          "average": 119.60475000000002,
+          "depth": 11.6675,
+          "powerScore": 60.80393757956436,
+          "rank": 2,
+          "blurb": "Swift has now led Tyler in scoring three weeks running, counting the tie with Daniels. Washington chipped in 18 to beat Ben. I’d prefer the next rescue mission come from somebody who actually plays offense."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 5,
+            "l": 3,
+            "t": 0,
+            "pf": 994.06,
+            "pa": 866.28
+          },
+          "standing": 3,
+          "average": 115.35712500000001,
+          "depth": 19.231875000000002,
+          "powerScore": 59.89103789567265,
+          "rank": 3,
+          "blurb": "Love and Darnold combined for 39.04. The rest of the lineup managed to turn that into 91.14, with Myers charging a two-point service fee. A little normalcy from London puts this team right back in business."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 4,
+            "l": 4,
+            "t": 0,
+            "pf": 931.38,
+            "pa": 1049.14
+          },
+          "standing": 8,
+          "average": 123.6865,
+          "depth": 22.484500000000004,
+          "powerScore": 57.57361841160533,
+          "rank": 4,
+          "blurb": "Twelve hundredths of a point. That’s three passing yards and a league office spending Monday night praying there isn’t a stat correction. Pollard made it off the bench for 27.2 this time, and Burrow’s 39.48 made the heist possible."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 4,
+            "l": 4,
+            "t": 0,
+            "pf": 1010.6600000000001,
+            "pa": 908.7
+          },
+          "standing": 7,
+          "average": 115.643625,
+          "depth": 23.708375000000004,
+          "powerScore": 47.566916011943974,
+          "rank": 5,
+          "blurb": "Last week Nick needed 153 to win. This week he scored 155.3 and could’ve spotted James 90. Higgins went for 32.5, and suddenly the quarterback options are almost as obnoxious as the receivers."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 5,
+            "l": 3,
+            "t": 0,
+            "pf": 992.58,
+            "pa": 1024.34
+          },
+          "standing": 5,
+          "average": 111.6656785714286,
+          "depth": 21.151410714285717,
+          "powerScore": 46.87782714610073,
+          "rank": 6,
+          "blurb": "When your backs combine for 41.6 and you don’t break 100, somebody owes them gas money. Golden was excellent again. Flowers went from 23.7 to zero, which neatly explains why trusting this receiving corps is a contact sport."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 6,
+            "l": 2,
+            "t": 0,
+            "pf": 962.4200000000001,
+            "pa": 948.28
+          },
+          "standing": 1,
+          "average": 103.13923214285717,
+          "depth": 14.922857142857143,
+          "powerScore": 44.07056767780719,
+          "rank": 7,
+          "blurb": "The Rams defense beat both starting quarterbacks combined by 13.9. Read that again. A 6–2 record buys plenty of patience with Cook and Lamb, but even Allgeier’s benched 33.6 wouldn’t have made this competitive."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 2,
+            "l": 6,
+            "t": 0,
+            "pf": 1024.3,
+            "pa": 1176.06
+          },
+          "standing": 11,
+          "average": 119.60850000000002,
+          "depth": 31.565125000000002,
+          "powerScore": 42.995022484532754,
+          "rank": 8,
+          "blurb": "In two weeks Vinny scored 297.56 points, lost twice, and the combined margin was 2.48. I have no lineup advice. I have the phone number of a man who removes curses. Chase, Gibbs and Bucky are doing their jobs."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 3,
+            "l": 5,
+            "t": 0,
+            "pf": 941.74,
+            "pa": 947.5
+          },
+          "standing": 9,
+          "average": 114.36550000000001,
+          "depth": 27.331500000000002,
+          "powerScore": 39.442428598972356,
+          "rank": 9,
+          "blurb": "There it is. Michael Wilson outscored both of Brent’s quarterbacks, and both quarterbacks had good days. With 140.8 on the board the LongSpurs finally look like the team that had me writing checks back in Week 5."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 3,
+            "t": 0,
+            "pf": 931.7999999999998,
+            "pa": 967.2
+          },
+          "standing": 6,
+          "average": 111.3335,
+          "depth": 5.517875000000001,
+          "powerScore": 36.656594730860405,
+          "rank": 10,
+          "blurb": "From 65.32 to 147.92 in seven days. I’m going to need the serial number on this team to confirm it’s the same one. Tuten topped Allen again and Warren added 20.8. The backs are making a very persuasive appeal."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 7,
+            "t": 0,
+            "pf": 917.5,
+            "pa": 1033.92
+          },
+          "standing": 12,
+          "average": 107.679875,
+          "depth": 17.470625,
+          "powerScore": 13.01622360156526,
+          "rank": 11,
+          "blurb": "The Steelers scored 27. Unfortunately you can only start Pittsburgh once. Jameson and DJ Moore showed signs of life, but a 1–7 team needs the big names to beat the defense in the scoring column."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 3,
+            "l": 5,
+            "t": 0,
+            "pf": 867.2599999999999,
+            "pa": 917.1199999999999
+          },
+          "standing": 10,
+          "average": 102.87717857142859,
+          "depth": 11.102125000000001,
+          "powerScore": 9.416619622207543,
+          "rank": 12,
+          "blurb": "Kirk put up 28.18, Kyler added 19.9 and Jake still lost by 40.54. Metcalf and Mason combined for 2.9, so the superflex advantage disappeared somewhere between the quarterbacks and the skill positions."
+        }
+      ]
+    },
+    "9": {
+      "week": 9,
+      "teams": [
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 6,
+            "l": 3,
+            "t": 0,
+            "pf": 1195.84,
+            "pa": 971.3800000000001
+          },
+          "standing": 2,
+          "average": 134.01450000000003,
+          "depth": 16.083750000000002,
+          "powerScore": 89.10082419986719,
+          "rank": 1,
+          "blurb": "Puka and Watson hung 54.6 on Brent before we even got to the quarterbacks. A 164-point afternoon with Jeanty stuck at 4.5 is a fairly compelling argument for leaving Dan right here."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 5,
+            "l": 4,
+            "t": 0,
+            "pf": 1156.3000000000002,
+            "pa": 1030.54
+          },
+          "standing": 4,
+          "average": 124.63975,
+          "depth": 21.393250000000002,
+          "powerScore": 72.5254691445198,
+          "rank": 2,
+          "blurb": "Three straight weeks above 145. Somebody please check what the Hammers were building while they were 2–4. Stroud took the baton with 35.36, so the receivers didn’t even have to do the whole demolition themselves."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 7,
+            "l": 2,
+            "t": 0,
+            "pf": 1101.5800000000002,
+            "pa": 1040.8
+          },
+          "standing": 1,
+          "average": 110.0057142857143,
+          "depth": 20.867500000000003,
+          "powerScore": 64.92017094136781,
+          "rank": 3,
+          "blurb": "Apparently the cure for a 90-point loss is a prescription for one game against Fritz. Lamb and Purdy combined for 53.78. At 7–2 James has earned the luxury of figuring out the backfield without a stopwatch."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 5,
+            "l": 4,
+            "t": 0,
+            "pf": 1116.9,
+            "pa": 1167.26
+          },
+          "standing": 5,
+          "average": 112.55325,
+          "depth": 20.60839285714286,
+          "powerScore": 53.43891002916961,
+          "rank": 4,
+          "blurb": "Golden’s last two games are worth 44.8. Jacobs contributed half a point this week, which is a quarter per shoe. CMC and Shough give Jack a good floor, but Ben had two guys go north of 34."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 3,
+            "l": 6,
+            "t": 0,
+            "pf": 1163.28,
+            "pa": 1265.62
+          },
+          "standing": 10,
+          "average": 121.38050000000001,
+          "depth": 32.115500000000004,
+          "powerScore": 51.49432921599047,
+          "rank": 5,
+          "blurb": "Someone finally explained to Vinny’s opponent that 138.98 is supposed to win. Chase and Bucky hit the exact same 26.5. The record is ugly, but that many ways to reach 140 makes this a nasty draw."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 6,
+            "l": 3,
+            "t": 0,
+            "pf": 1136.98,
+            "pa": 990.5999999999999
+          },
+          "standing": 3,
+          "average": 106.37225,
+          "depth": 12.66075,
+          "powerScore": 49.39179137814323,
+          "rank": 6,
+          "blurb": "The Love and Walker show grossed 70.48 at the box office. I’d happily pay for a sequel. Sixth feels harsh at 6–3, but Kraft’s 1.4 is a reminder of how much the headliners have to cover."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 4,
+            "l": 5,
+            "t": 0,
+            "pf": 1053.22,
+            "pa": 1194.7800000000002
+          },
+          "standing": 8,
+          "average": 115.99875,
+          "depth": 20.751250000000002,
+          "powerScore": 46.89756639993274,
+          "rank": 7,
+          "blurb": "Burrow delivered another 29.54, and his first lieutenant was Jake Bates. Love a reliable kicker. Hate needing him to be the second option against a team that’s been averaging about a million."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 4,
+            "t": 0,
+            "pf": 1021.3599999999999,
+            "pa": 1106.18
+          },
+          "standing": 7,
+          "average": 104.11125,
+          "depth": 10.04175,
+          "powerScore": 30.836133387603,
+          "rank": 8,
+          "blurb": "Fairbairn led the starters with 17 and Bass led the bench with 13. I’m willing to hear Jeff’s proposal for a second kicker slot. Until then we’re going to need considerably more than 12.86 from Allen."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 3,
+            "l": 6,
+            "t": 0,
+            "pf": 1027.2,
+            "pa": 1111.5
+          },
+          "standing": 11,
+          "average": 112.01900000000003,
+          "depth": 20.05,
+          "powerScore": 30.7005451144898,
+          "rank": 9,
+          "blurb": "Dak and Lawrence were the only starters in double figures. Hard to run a two-quarterback offense when nobody else will agree to participate. McBride is still the best bet to get this group back into the conversation."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 5,
+            "l": 4,
+            "t": 0,
+            "pf": 1084.06,
+            "pa": 976.32
+          },
+          "standing": 6,
+          "average": 93.97875,
+          "depth": 16.025428571428574,
+          "powerScore": 24.528948485118143,
+          "rank": 10,
+          "blurb": "Two zeroes at receiver spoiled 43.08 from Sanders and Javonte in a game Jake won by 11.18. That’s a long fall for a 5–4 champ. The backs still make sense. The pass catchers owe him an explanation."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 4,
+            "l": 5,
+            "t": 0,
+            "pf": 969.7799999999999,
+            "pa": 1008.4599999999999
+          },
+          "standing": 9,
+          "average": 95.968,
+          "depth": 12.29875,
+          "powerScore": 14.415914482537822,
+          "rank": 11,
+          "blurb": "Cam Little led the team. Travis Kelce finished second. Is this a fantasy roster or a celebrity golf pairing? Jake got the win he needed, but I’d like Nabers to reclaim his seat at the big table."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 8,
+            "t": 0,
+            "pf": 1010.02,
+            "pa": 1173.0800000000002
+          },
+          "standing": 12,
+          "average": 97.08150000000002,
+          "depth": 13.89875,
+          "powerScore": 5.622298552321293,
+          "rank": 12,
+          "blurb": "Bijan scored 23.7 and the Buffalo defense pitched in 18. A kicker was next. The distance between the star running back and the next actual skill player is starting to look like a connecting flight."
+        }
+      ]
+    },
+    "10": {
+      "week": 10,
+      "teams": [
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 8,
+            "l": 2,
+            "t": 0,
+            "pf": 1297.96,
+            "pa": 1132.52
+          },
+          "standing": 1,
+          "average": 125.681425,
+          "depth": 29.4232,
+          "powerScore": 99.78741868856248,
+          "rank": 1,
+          "blurb": "A 104.66-point win over last week’s No. 1 is an extremely impolite way of requesting a correction. Request granted. Emmett Johnson and Purdy each went past 31, and Washington added 24.7 for emphasis."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 6,
+            "l": 4,
+            "t": 0,
+            "pf": 1284.16,
+            "pa": 1148.34
+          },
+          "standing": 3,
+          "average": 121.74444285714286,
+          "depth": 23.755200000000002,
+          "powerScore": 84.71605505711774,
+          "rank": 2,
+          "blurb": "Imagine scoring 35.42 with Mahomes and still having a spare 19.14 at quarterback. JSN’s 27.1 helped keep Fritz at arm’s length. That’s five straight wins for a team that was underwater a month ago."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 6,
+            "l": 4,
+            "t": 0,
+            "pf": 1283.04,
+            "pa": 1276.96
+          },
+          "standing": 4,
+          "average": 121.67722142857144,
+          "depth": 19.897125000000003,
+          "powerScore": 79.43545460580661,
+          "rank": 3,
+          "blurb": "CMC, Chuba and the Vikings combined for exactly 104. Jake’s entire lineup scored 109.7. I don’t expect a defense to keep moonlighting as an elite running back, but that backfield needs very little help."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 3,
+            "l": 7,
+            "t": 0,
+            "pf": 1298.6,
+            "pa": 1404.3
+          },
+          "standing": 11,
+          "average": 125.83300000000001,
+          "depth": 27.712049999999998,
+          "powerScore": 62.94891875066995,
+          "rank": 4,
+          "blurb": "Another chapter in the world’s saddest math textbook. Gibbs and Chase combined for 69.3, Corum had 19.4 in reserve, and Tyler won by 3.36. Fourth at 3–7 is a vote for the talent and a formal protest of the schedule."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 5,
+            "l": 5,
+            "t": 0,
+            "pf": 1191.1,
+            "pa": 1306.5400000000002
+          },
+          "standing": 7,
+          "average": 118.6265,
+          "depth": 11.93225,
+          "powerScore": 61.04793602597013,
+          "rank": 5,
+          "blurb": "Burrow and Chase Brown had Cincinnati doing most of the heavy lifting until Likely decided to throw in 23.2. At 5–5 Bobby can afford the occasional dud. He’d probably prefer not to get two at receiver at once."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 4,
+            "l": 6,
+            "t": 0,
+            "pf": 1167.7,
+            "pa": 1173.7
+          },
+          "standing": 9,
+          "average": 115.75775,
+          "depth": 27.5819,
+          "powerScore": 56.03899542352082,
+          "rank": 6,
+          "blurb": "Dak plus Trevor equals 61.2. Ben plus his entire roster equals 62.2. That quarterback advantage is a beautiful thing because Tucker and Coker just combined for 1.7 points, barely enough to split a Costco hot dog."
+        },
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 6,
+            "l": 4,
+            "t": 0,
+            "pf": 1287.56,
+            "pa": 1167.7600000000002
+          },
+          "standing": 2,
+          "average": 98.69888571428571,
+          "depth": 4.53175,
+          "powerScore": 48.30851118103811,
+          "rank": 7,
+          "blurb": "A week ago I said Dan had no obvious weak spot. Maye and Bowers responded with 5.82 combined. Skattebo was excellent, but nobody brought enough water to put out a 196-point fire."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 6,
+            "l": 4,
+            "t": 0,
+            "pf": 1222.74,
+            "pa": 1111.64
+          },
+          "standing": 5,
+          "average": 100.08032857142857,
+          "depth": 9.42825,
+          "powerScore": 41.304011273003695,
+          "rank": 8,
+          "blurb": "Pickens went from zero to 38, the fantasy equivalent of getting fired Friday and buying the company Monday. Daniels and Rodgers added just enough to keep Vinny’s ongoing courtroom drama alive."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 5,
+            "t": 0,
+            "pf": 1133.12,
+            "pa": 1244.06
+          },
+          "standing": 8,
+          "average": 96.8354,
+          "depth": 5.3187,
+          "powerScore": 24.19297566895168,
+          "rank": 9,
+          "blurb": "St. Brown, Allen and Tuten gave Jeff a perfectly respectable foundation. Then Hockenson gave him an empty lot. At 5–5 the path is still there, but Bobby showed what a big tight end week is worth."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 6,
+            "l": 4,
+            "t": 0,
+            "pf": 1199.18,
+            "pa": 1131.1
+          },
+          "standing": 6,
+          "average": 90.18193571428573,
+          "depth": 5.8725,
+          "powerScore": 22.35682058771915,
+          "rank": 10,
+          "blurb": "From 142.92 to 62.2 in a week. Seattle led the team with 16, Myers went backward again and Love lost 25.38 off last week’s score. The six wins in the bank are suddenly earning their keep."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 4,
+            "l": 6,
+            "t": 0,
+            "pf": 1079.4799999999998,
+            "pa": 1174.6
+          },
+          "standing": 10,
+          "average": 92.9008,
+          "depth": 17.6926,
+          "powerScore": 16.373184774166663,
+          "rank": 11,
+          "blurb": "For the second week in a row Cam Little was Jake’s leading scorer. I’m one more Sunday away from asking what the keeper price is. Deebo’s 24.4 on the bench hurts, although even that wouldn’t have stopped Jack."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 9,
+            "t": 0,
+            "pf": 1127.82,
+            "pa": 1300.94
+          },
+          "standing": 12,
+          "average": 93.43565000000001,
+          "depth": 14.17425,
+          "powerScore": 8.437098041555753,
+          "rank": 12,
+          "blurb": "For once, 117.8 would’ve beaten half the teams on the wrong end of this page. Stafford and Moore made a game of it. The Bills being third in scoring still tells you where the reinforcements are needed."
+        }
+      ]
+    },
+    "11": {
+      "week": 11,
+      "teams": [
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 9,
+            "l": 2,
+            "t": 0,
+            "pf": 1443.92,
+            "pa": 1185.12
+          },
+          "standing": 1,
+          "average": 124.98461363636365,
+          "depth": 24.370227272727277,
+          "powerScore": 98.50182149221331,
+          "rank": 1,
+          "blurb": "He left a slot empty, scored 145.96 and beat Ben by 93.36. I don’t think the league constitution covers taunting by omission. Lamb, Purdy and Goff all went over 20. The spare chair can stay."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 7,
+            "l": 4,
+            "t": 0,
+            "pf": 1406.38,
+            "pa": 1224.46
+          },
+          "standing": 3,
+          "average": 120.18934090909092,
+          "depth": 25.069753246753248,
+          "powerScore": 86.33532798137934,
+          "rank": 2,
+          "blurb": "Chicago’s defense outscored Mahomes, which is a fun sentence when you started both. Stroud threw in 20.46 and Ward had 22.22 to spare. The turnaround from 2–4 to 7–4 now has a six-win paper trail."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 7,
+            "l": 4,
+            "t": 0,
+            "pf": 1416.6599999999999,
+            "pa": 1402.3
+          },
+          "standing": 2,
+          "average": 115.92379545454546,
+          "depth": 17.695227272727273,
+          "powerScore": 81.4090546555511,
+          "rank": 3,
+          "blurb": "The CMC divorce hearing was conveniently scheduled against the new spouse. Jack got 26 from Chuba and 22.3 from Emmett, beat Vinny by 8.28 and kept the house. Herbert waking up makes this a much scarier rebuild."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 7,
+            "l": 4,
+            "t": 0,
+            "pf": 1370.9,
+            "pa": 1216.7800000000002
+          },
+          "standing": 5,
+          "average": 120.03240909090911,
+          "depth": 23.609795454545456,
+          "powerScore": 78.12187749039278,
+          "rank": 4,
+          "blurb": "Dak has arrived, and apparently he brought the good Pickens with him. Those two combined for 56.2 against Bobby. Throw in 19.9 from Evans and the defending champ’s title defense looks a lot less theoretical."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 5,
+            "l": 6,
+            "t": 0,
+            "pf": 1296.24,
+            "pa": 1454.7000000000003
+          },
+          "standing": 7,
+          "average": 117.02561525974026,
+          "depth": 17.383863636363635,
+          "powerScore": 64.27239506590573,
+          "rank": 5,
+          "blurb": "Burrow and Geno finished within half a point of each other. Fine symmetry, lousy timing against Tyler. With Likely down to four, there wasn’t a third scorer capable of making this interesting."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 3,
+            "l": 8,
+            "t": 0,
+            "pf": 1423.9399999999998,
+            "pa": 1537.92
+          },
+          "standing": 11,
+          "average": 126.01434090909092,
+          "depth": 21.958090909090913,
+          "powerScore": 61.99839414755999,
+          "rank": 6,
+          "blurb": "Gibbs had 25.8 and Houston had 21. The new-look lineup still lost to the guy who sent over McCaffrey. Mendoza’s 22.88 on the bench will make for some uncomfortable film study after an 8.28-point loss."
+        },
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 7,
+            "l": 4,
+            "t": 0,
+            "pf": 1385.24,
+            "pa": 1258.0600000000002
+          },
+          "standing": 4,
+          "average": 96.4286590909091,
+          "depth": 22.026477272727277,
+          "powerScore": 55.02369446272305,
+          "rank": 7,
+          "blurb": "Seven wins look gorgeous if you cover up the last two box scores. Denver led the rescue mission against Fritz, while McMillan narrowly beat Bryce for second. Dan needs the offense to start picking up the check again."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 4,
+            "l": 7,
+            "t": 0,
+            "pf": 1299.8400000000001,
+            "pa": 1314.38
+          },
+          "standing": 10,
+          "average": 109.90604545454545,
+          "depth": 17.801545454545455,
+          "powerScore": 45.77065610818002,
+          "rank": 8,
+          "blurb": "Coleman, Javonte and Henry rushed the committee meeting and emerged with 72.6 points. That should buy a win most weeks. Instead Jake left Brent at 4–7 with a very good ground game and very little runway."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 6,
+            "t": 0,
+            "pf": 1209.2399999999998,
+            "pa": 1366.28
+          },
+          "standing": 9,
+          "average": 109.47227272727274,
+          "depth": 6.072681818181818,
+          "powerScore": 42.75699034239857,
+          "rank": 9,
+          "blurb": "The Ravens led the lineup with 16. Bass scored 17 on the bench. At this point I’d understand if Jeff started scouting punters. The Allen and St. Brown pairing has too much upside for 76.12 to be acceptable."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 5,
+            "l": 6,
+            "t": 0,
+            "pf": 1220.1599999999999,
+            "pa": 1306.7399999999998
+          },
+          "standing": 8,
+          "average": 97.75311363636364,
+          "depth": 11.024545454545455,
+          "powerScore": 36.140219966849294,
+          "rank": 10,
+          "blurb": "Finally, somebody passed Cam Little. Jeanty and Kelce supplied 47.8 and Baker did enough to survive a quiet Cousins outing. Beating Brent keeps the door open, but it’s still a pretty narrow door at 5–6."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 6,
+            "l": 5,
+            "t": 0,
+            "pf": 1251.78,
+            "pa": 1277.06
+          },
+          "standing": 6,
+          "average": 80.44917857142858,
+          "depth": 11.945363636363636,
+          "powerScore": 24.909543473720657,
+          "rank": 11,
+          "blurb": "Ben has scored 114.8 in two weeks. James beat that total on his own this Sunday. Olave and Shakir did what they could, but two goose eggs in the backfield have turned a 6–3 cushion into a very thin pillow."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 10,
+            "t": 0,
+            "pf": 1218.12,
+            "pa": 1398.6200000000001
+          },
+          "standing": 12,
+          "average": 90.02920454545455,
+          "depth": 17.18568181818182,
+          "powerScore": 16.362294820606515,
+          "rank": 12,
+          "blurb": "Seven point three eight. That was the gap to Dan, and Gainwell had 7.9 on the bench. Moore and Jameson gave Fritz a real shot before Stafford’s zero put this season’s favorite ending back on the screen."
+        }
+      ]
+    },
+    "12": {
+      "week": 12,
+      "teams": [
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 8,
+            "l": 4,
+            "t": 0,
+            "pf": 1521.72,
+            "pa": 1378.4600000000003
+          },
+          "standing": 3,
+          "average": 126.07689448051946,
+          "depth": 28.690250000000002,
+          "powerScore": 92.72727272727272,
+          "rank": 1,
+          "blurb": "Taylor ran for 31.4 fantasy points and Minnesota added 21. That was enough to beat red-hot Nick even with Nix scoring 1.46 while Bryce had 20.16 in reserve. Taylor and CMC on the same roster is starting to feel impolite."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 8,
+            "l": 4,
+            "t": 0,
+            "pf": 1519.44,
+            "pa": 1301.5200000000002
+          },
+          "standing": 4,
+          "average": 125.31352272727273,
+          "depth": 18.235,
+          "powerScore": 84.43633916698056,
+          "rank": 2,
+          "blurb": "Pittsburgh scored 31, San Francisco scored 23 on the bench and Tyler has apparently cornered the market on municipal services. Swift and Dak each added 25-plus. That’s back-to-back weeks over 148."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 9,
+            "l": 3,
+            "t": 0,
+            "pf": 1561.94,
+            "pa": 1305.8799999999999
+          },
+          "standing": 1,
+          "average": 113.25224999999999,
+          "depth": 13.33125,
+          "powerScore": 77.62540545440022,
+          "rank": 3,
+          "blurb": "Loveland went for negative one in a 2.74-point loss. The one that’ll stick with James is Allgeier’s 16.1 on the bench next to Hall’s 2.3. Bijan and Cook are a lovely pair of reasons not to panic."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 8,
+            "l": 4,
+            "t": 0,
+            "pf": 1568.9799999999998,
+            "pa": 1538.46
+          },
+          "standing": 2,
+          "average": 115.57527272727273,
+          "depth": 11.5285,
+          "powerScore": 76.44520546124451,
+          "rank": 4,
+          "blurb": "Chuba, Bucky and Chris Rodriguez combined for 92.5. Somewhere an old football coach just shed a single tear and ordered another fullback. Jack beat a very good Bobby score with Golden contributing only 4.4."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 7,
+            "l": 5,
+            "t": 0,
+            "pf": 1526.7800000000002,
+            "pa": 1360.94
+          },
+          "standing": 5,
+          "average": 110.6225,
+          "depth": 25.546357142857147,
+          "powerScore": 63.84278222653904,
+          "rank": 5,
+          "blurb": "The winning streak finally hit a Jonathan Taylor-shaped speed bump. Stroud, JSN and Washington did their jobs, but Barkley’s 0.7 left the door open. With Ward scoring 24.42 in reserve, quarterback scarcity is somebody else’s problem."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 5,
+            "l": 7,
+            "t": 0,
+            "pf": 1432.4,
+            "pa": 1607.0200000000002
+          },
+          "standing": 8,
+          "average": 118.44175,
+          "depth": 26.3355,
+          "powerScore": 63.5891614117421,
+          "rank": 6,
+          "blurb": "DeVonta Smith exploded for 37.5 and still got outscored by Chuba. Sometimes you bring the best bottle to the party and the host owns a vineyard. Seven combined from Likely and Brown closed the escape route."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 6,
+            "l": 6,
+            "t": 0,
+            "pf": 1340.9199999999998,
+            "pa": 1424.7599999999998
+          },
+          "standing": 7,
+          "average": 104.23838636363635,
+          "depth": 13.77875,
+          "powerScore": 43.996486053110026,
+          "rank": 7,
+          "blurb": "A 6–6 team walked into a game with the league leader and left with a 2.74-point win. Odunze gave Jake 23.7, the Jets put in 18 and old reliable Cam Little chipped in 15. Suddenly December looks interesting."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 4,
+            "l": 8,
+            "t": 0,
+            "pf": 1573.2999999999997,
+            "pa": 1684.14
+          },
+          "standing": 10,
+          "average": 110.50072727272726,
+          "depth": 15.61182142857143,
+          "powerScore": 42.03950870817023,
+          "rank": 8,
+          "blurb": "Finally, a close one goes the right way. Gibbs did 45.7 points’ worth of exorcism and Corum added 27.5. The strangest part of a 149.36 total might be how little Vinny needed from Chase."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 4,
+            "l": 8,
+            "t": 0,
+            "pf": 1446.0600000000002,
+            "pa": 1463.7400000000002
+          },
+          "standing": 11,
+          "average": 110.32350000000001,
+          "depth": 16.043750000000003,
+          "powerScore": 38.31828557845511,
+          "rank": 9,
+          "blurb": "Scoring 146.22 and losing to Vinny is a bit like getting hit by lightning inside a house. Javonte and Coker were spectacular. Two points from the Chargers in a 3.14-point loss will haunt the electrician."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 7,
+            "l": 5,
+            "t": 0,
+            "pf": 1378.34,
+            "pa": 1383
+          },
+          "standing": 6,
+          "average": 88.41425,
+          "depth": 14.881,
+          "powerScore": 27.008984294304298,
+          "rank": 10,
+          "blurb": "Stevenson’s 40-point intervention stops the slide. Ben survived a negative three from a kicker, which is becoming less of a statistical anomaly and more of a franchise tradition. Egbuka’s 16.9 gives him options."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 7,
+            "t": 0,
+            "pf": 1293.9799999999998,
+            "pa": 1514.82
+          },
+          "standing": 9,
+          "average": 95.86525,
+          "depth": -0.024,
+          "powerScore": 20.800855152908074,
+          "rank": 11,
+          "blurb": "Tuten and Jones both came home empty. The Ravens once again finished among Jeff’s top two scorers, which was charming the first time and now feels like a personnel problem. St. Brown can only patch so many holes."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 11,
+            "t": 0,
+            "pf": 1324.06,
+            "pa": 1525.18
+          },
+          "standing": 12,
+          "average": 92.91675000000001,
+          "depth": 21.020249999999997,
+          "powerScore": 13.3062606003568,
+          "rank": 12,
+          "blurb": "Joe Milton scored 30.74. If you gave me a hundred guesses at this week’s leading scorer for Fritz, I’d have used three of them on Buffalo. Stafford’s 3.6 took the shine off a genuinely fun quarterback discovery."
+        }
+      ]
+    },
+    "13": {
+      "week": 13,
+      "teams": [
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 10,
+            "l": 3,
+            "t": 0,
+            "pf": 1724.98,
+            "pa": 1447
+          },
+          "standing": 1,
+          "average": 127.605756993007,
+          "depth": 24.047934065934065,
+          "powerScore": 97.93005522565622,
+          "rank": 1,
+          "blurb": "Allgeier got his invitation this week and RSVP’d with 21.3. Purdy led the way with 29.32, Bijan had a pretty ordinary day, and James still got to 163.04. Ten wins looks about right."
+        },
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 8,
+            "l": 5,
+            "t": 0,
+            "pf": 1638.74,
+            "pa": 1507.1000000000004
+          },
+          "standing": 3,
+          "average": 121.05609615384616,
+          "depth": 29.281653846153844,
+          "powerScore": 83.02224001328926,
+          "rank": 2,
+          "blurb": "A 22.42 from Nix on the bench one week after his 1.46 start is the most fantasy football thing possible. Bryce gave Dan 20.2 anyway. Kyren and Gesicki combining for 3.7 is where I’d start the investigation."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 9,
+            "l": 4,
+            "t": 0,
+            "pf": 1677.1999999999998,
+            "pa": 1595.74
+          },
+          "standing": 2,
+          "average": 113.76023076923077,
+          "depth": 21.406750000000002,
+          "powerScore": 73.63847417961851,
+          "rank": 3,
+          "blurb": "Golden went for 22.6 and Bucky added 19.3. That was almost enough to handle Jeff by themselves. A 21.36 from Kedon Slovis on the bench raises an intriguing question about how many quarterbacks Jack can name before breakfast."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 8,
+            "l": 5,
+            "t": 0,
+            "pf": 1584.46,
+            "pa": 1389.5400000000002
+          },
+          "standing": 5,
+          "average": 117.91005769230769,
+          "depth": 4.479272727272727,
+          "powerScore": 63.082554019216666,
+          "rank": 4,
+          "blurb": "Kittle and Reichard were the only starters in double figures. When the second name on that list is your kicker, the meeting should probably be closed to the public. The Dak and Pickens upside is doing a lot of work in this ranking."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 8,
+            "l": 5,
+            "t": 0,
+            "pf": 1614.8000000000002,
+            "pa": 1425.96
+          },
+          "standing": 4,
+          "average": 107.92805769230768,
+          "depth": 30.330835164835168,
+          "powerScore": 60.97175497339471,
+          "rank": 5,
+          "blurb": "An 88.02-point win counts the same as 155.3. Don’t tell Vinny. Barkley bounced all the way back to 23.3, and Ward outscored Mahomes and Stroud combined from the bench. There’s an actual decision brewing there."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 5,
+            "l": 8,
+            "t": 0,
+            "pf": 1562.8200000000002,
+            "pa": 1571.5800000000002
+          },
+          "standing": 8,
+          "average": 118.10909615384615,
+          "depth": 18.803221153846156,
+          "powerScore": 57.17700911636786,
+          "rank": 6,
+          "blurb": "Justin Jefferson scored 34.4 and Brent won by 8.92. That is exactly the sort of week you’re buying when you spend up for a receiver. At 5–8, the LongSpurs are a little late getting the receipt."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 5,
+            "l": 8,
+            "t": 0,
+            "pf": 1540.24,
+            "pa": 1723.7800000000002
+          },
+          "standing": 9,
+          "average": 114.8285,
+          "depth": 22.110000000000003,
+          "powerScore": 49.942160880086305,
+          "rank": 7,
+          "blurb": "Carnell Tate gave Bobby 27.7 and Likely bounced back to 15.2. A three from Collins stings with Harvey’s 15.1 sitting right there on the bench. The roster has punch, but Brent landed the one that counted."
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 4,
+            "l": 9,
+            "t": 0,
+            "pf": 1714.4199999999996,
+            "pa": 1847.18
+          },
+          "standing": 11,
+          "average": 114.4153653846154,
+          "depth": 20.572692307692307,
+          "powerScore": 41.57259354013844,
+          "rank": 8,
+          "blurb": "Second-highest score in the league. Played the highest. Of course. Chase and both starting quarterbacks cleared 20, and somehow this still feels like a rerun I’ve seen four times since October."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 8,
+            "l": 5,
+            "t": 0,
+            "pf": 1506.98,
+            "pa": 1500.02
+          },
+          "standing": 6,
+          "average": 97.94246678321679,
+          "depth": 21.767788461538462,
+          "powerScore": 36.60860510602879,
+          "rank": 9,
+          "blurb": "Charbonnet’s 25.5 and Love’s 23.76 just knocked off last week’s No. 1. Ben has gone from 52.6 to consecutive wins with different backs doing the heavy lifting. That’s an excellent way to make ninth look silly."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 7,
+            "l": 6,
+            "t": 0,
+            "pf": 1455.86,
+            "pa": 1505.7999999999997
+          },
+          "standing": 7,
+          "average": 99.29896153846155,
+          "depth": 14.715137362637364,
+          "powerScore": 32.58710911728758,
+          "rank": 10,
+          "blurb": "Odunze followed 23.7 with 27.4. The emergence of a receiver has allowed Cam Little to retire from his second job as franchise savior. Three straight wins have dragged Jake from 4–6 to the right side of .500."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 5,
+            "l": 8,
+            "t": 0,
+            "pf": 1351.2599999999998,
+            "pa": 1623.04
+          },
+          "standing": 10,
+          "average": 94.30871153846154,
+          "depth": -0.022153846153846156,
+          "powerScore": 9.691720037751848,
+          "rank": 11,
+          "blurb": "Allen supplied 21.68 of 57.28. Give him a minority ownership stake at this point. With Baltimore and Jones both stuck at zero, the rest of the roster left him a lot of field to cover."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 12,
+            "t": 0,
+            "pf": 1405.1,
+            "pa": 1640.1200000000001
+          },
+          "standing": 12,
+          "average": 92.6159076923077,
+          "depth": 19.49076923076923,
+          "powerScore": 6.428666076299309,
+          "rank": 12,
+          "blurb": "Aaron Jones led the team with 15.8. Buffalo finished second, because some traditions are sacred. Downs had another 12.6 available, but Fritz needs a much bigger swing than a bench tweak to close a 33.9-point gap."
+        }
+      ]
+    },
+    "14": {
+      "week": 14,
+      "teams": [
+        {
+          "manager": "Dan",
+          "team": "Bear Goggles",
+          "avatar": "51385ba57cd089261f6de9ce483b8716",
+          "roster_id": 6,
+          "record": {
+            "w": 9,
+            "l": 5,
+            "t": 0,
+            "pf": 1799.88,
+            "pa": 1617.7800000000004
+          },
+          "standing": 3,
+          "average": 129.50559340659342,
+          "depth": 27.508107142857146,
+          "powerScore": 91.86836771337776,
+          "rank": 1,
+          "blurb": "The 161.14 is intimidating. The fact that McCaffrey was one of Dan’s two lowest scorers is terrifying. Bryce led the way with 28.18, Taylor cleared 21 and the Bear Goggles enter the bracket with the deepest set of answers."
+        },
+        {
+          "manager": "Jack",
+          "team": "Annie’s Boobs",
+          "avatar": "e714bda67d4388d30ba09c76f9be6077",
+          "roster_id": 5,
+          "record": {
+            "w": 10,
+            "l": 4,
+            "t": 0,
+            "pf": 1858.9599999999998,
+            "pa": 1662.3
+          },
+          "standing": 1,
+          "average": 124.05595479520481,
+          "depth": 21.546750000000003,
+          "powerScore": 89.4864485673279,
+          "rank": 2,
+          "blurb": "Spencer Rattler scored 30.88 in the regular-season finale. There are sentences you just don’t plan on writing. Herbert and Chuba were even better, and the three of them alone beat Tyler by 35.4. Enjoy the bye."
+        },
+        {
+          "manager": "James",
+          "team": "MrWick",
+          "avatar": null,
+          "roster_id": 9,
+          "record": {
+            "w": 10,
+            "l": 4,
+            "t": 0,
+            "pf": 1845.3,
+            "pa": 1596.18
+          },
+          "standing": 2,
+          "average": 115.17450000000002,
+          "depth": 22.676750000000002,
+          "powerScore": 74.15726172872752,
+          "rank": 3,
+          "blurb": "Ten wins, a bye and two quarterbacks who just combined for 45.32. Pretty comfortable place to be for a team that lost to Bobby with an empty slot. Use the week off to make sure the lineup submission button works."
+        },
+        {
+          "manager": "Nick",
+          "team": "Hammond Hammers",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 3,
+          "record": {
+            "w": 8,
+            "l": 6,
+            "t": 0,
+            "pf": 1749.5800000000002,
+            "pa": 1597
+          },
+          "standing": 5,
+          "average": 116.87071428571429,
+          "depth": 27.418392857142855,
+          "powerScore": 67.32876372693627,
+          "rank": 4,
+          "blurb": "JSN put up 38.6 and Nick lost by 36.26. That’ll happen when the other guy gets matching 29s at quarterback. Ward’s 21.54 on the bench keeps the superflex debate alive just in time for a date with Ben again."
+        },
+        {
+          "manager": "Ben",
+          "team": "Cheese Curds",
+          "avatar": "5915b79f654513c5bbb8e0155e85a8eb",
+          "roster_id": 8,
+          "record": {
+            "w": 9,
+            "l": 5,
+            "t": 0,
+            "pf": 1678.02,
+            "pa": 1634.8
+          },
+          "standing": 4,
+          "average": 113.58464285714285,
+          "depth": 26.838928571428575,
+          "powerScore": 66.26712010140974,
+          "rank": 5,
+          "blurb": "Love missed Darnold’s 29.36 by eight hundredths. I’m choosing to believe they practiced that. Olave added 24.1, and the Cheese Curds get to run it back against the team they just dropped 171.04 on."
+        },
+        {
+          "manager": "Bobby",
+          "team": "Slim Shiesty",
+          "avatar": "d22e52781a5d7a94bcbf2aa70e748382",
+          "roster_id": 2,
+          "record": {
+            "w": 6,
+            "l": 8,
+            "t": 0,
+            "pf": 1689.42,
+            "pa": 1844.1000000000001
+          },
+          "standing": 8,
+          "average": 116.94967857142856,
+          "depth": 29.81289285714286,
+          "powerScore": 57.419714860573784,
+          "rank": 6,
+          "blurb": "Bobby’s parting gift to the playoff field was beating a ten-win team by 28.86. Richardson, Pollard and Tate all cleared 20 with Chase Brown’s 19 still on the bench. Nobody in the top six is filing a petition to expand the bracket."
+        },
+        {
+          "manager": "Jake",
+          "team": "RockNFlow",
+          "avatar": "23fe4994d864928df8f99d56b60c9179",
+          "roster_id": 10,
+          "record": {
+            "w": 7,
+            "l": 7,
+            "t": 0,
+            "pf": 1566.54,
+            "pa": 1666.9399999999996
+          },
+          "standing": 7,
+          "average": 105.66997802197803,
+          "depth": 12.749285714285715,
+          "powerScore": 39.31209114961339,
+          "rank": 7,
+          "blurb": "Baker’s 28.24 and Kelce’s 19.5 deserved better than a 50.46-point loss. The three-game rescue mission got Jake close, but Cousins and Rice combining for 8.54 left him at 7–7 and outside the velvet rope."
+        },
+        {
+          "manager": "Tyler",
+          "team": "Yinzer 4 Life",
+          "avatar": "4092aa52a9d0bdfb748e39bac395ea59",
+          "roster_id": 4,
+          "record": {
+            "w": 8,
+            "l": 6,
+            "t": 0,
+            "pf": 1651.02,
+            "pa": 1571.3000000000002
+          },
+          "standing": 6,
+          "average": 100.3866943056943,
+          "depth": 11.393678571428572,
+          "powerScore": 35.23709537489331,
+          "rank": 8,
+          "blurb": "The champ is in. The offense apparently took an earlier flight. Tyler scored 131.58 over the last two weeks combined, and now he draws Dan. Getting Swift off zero would be a fairly urgent first order of business."
+        },
+        {
+          "manager": "Brent",
+          "team": "LongSpurs",
+          "avatar": "7572250c2fb084c434fed0e82229e183",
+          "roster_id": 7,
+          "record": {
+            "w": 5,
+            "l": 9,
+            "t": 0,
+            "pf": 1656.5200000000002,
+            "pa": 1698.8200000000002
+          },
+          "standing": 11,
+          "average": 105.06813571428573,
+          "depth": 22.44875,
+          "powerScore": 27.56036639534319,
+          "rank": 9,
+          "blurb": "Etienne, Sampson and Coker finished within four tenths of each other. Lovely formation flying, unfortunately at an altitude of 13 points. Brent needed a Jefferson-sized eruption against Jeff and got a synchronized swimming routine."
+        },
+        {
+          "manager": "Jeff",
+          "team": "El Jefe",
+          "avatar": "d55d1f7075eda01948318de4af616075",
+          "roster_id": 11,
+          "record": {
+            "w": 6,
+            "l": 8,
+            "t": 0,
+            "pf": 1478.4999999999998,
+            "pa": 1716.74
+          },
+          "standing": 9,
+          "average": 102.53242857142858,
+          "depth": 2.978892857142857,
+          "powerScore": 24.118828669442024,
+          "rank": 10,
+          "blurb": "Allen’s 35.14 and St. Brown’s 20.2 finally turned up together, just in time to ruin Brent’s afternoon. Meyers had another 19.3 in reserve. Where was this version of El Jefe when the games still had playoff implications?"
+        },
+        {
+          "manager": "Vinny",
+          "team": "LgbtQB1",
+          "avatar": null,
+          "roster_id": 1,
+          "record": {
+            "w": 5,
+            "l": 9,
+            "t": 0,
+            "pf": 1812.8399999999997,
+            "pa": 1940.88
+          },
+          "standing": 10,
+          "average": 94.70204545454547,
+          "depth": 22.076500000000003,
+          "powerScore": 16.91909569368994,
+          "rank": 11,
+          "blurb": "After losing with 150.9, 146.66 and 141.12, Vinny naturally wins the finale with 98.42. Caleb led the way at 16.88. If the schedule maker sends a holiday card this year, I wouldn’t open it."
+        },
+        {
+          "manager": "Fritz",
+          "team": "iamfritz",
+          "avatar": "f0edbf4278f53f9425db175073df6584",
+          "roster_id": 12,
+          "record": {
+            "w": 1,
+            "l": 13,
+            "t": 0,
+            "pf": 1498.8,
+            "pa": 1738.5400000000002
+          },
+          "standing": 12,
+          "average": 92.84757142857141,
+          "depth": 15.721250000000001,
+          "powerScore": 4.748586547982836,
+          "rank": 12,
+          "blurb": "Jameson gave Fritz 28.5 and McPherson added 16, only for Buffalo to take four back in a 4.72-point loss. A perfectly awful little summary of 1–13. First item on the offseason agenda is a steadier answer than Milton’s 1.96."
+        }
+      ]
     }
   },
-  "publishedAt": "2026-10-13T15:50:30.553Z",
+  "publishedAt": "2026-12-16T15:00:00Z",
   "method": "Archived weekly projections through each edition, historical week rosters and confirmed bye schedule; starter-only roster strength.",
   "provenance": {
     "weeks1to3": "Existing published archive retained without reordering or recalculation",

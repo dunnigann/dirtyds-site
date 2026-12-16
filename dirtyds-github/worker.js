@@ -4,7 +4,7 @@ import './public/assets/js/football-model.js';
 import {parseCBS,expertURL} from './lib/expert-projections.mjs';
 import PUBLISHED_RANKINGS from './public/data/rankings-2026.json';
 const MODEL=globalThis.DIRTY_DS_MODEL;
-const PUBLISHED_RANKING_WEEKS=PUBLISHED_RANKINGS.publishedWeeks;
+import {releasedArchive} from './lib/weekly.mjs';
 const MANAGERS={"466440358671151104":"James","607004933086052352":"Jake","729555035901534208":"Fritz","1060045335881457664":"Jack","1388342142245572608":"Dan","1388389695032938496":"Vinny","1388890524814966784":"Bobby","1388895706860777472":"Nick","1388907771327451136":"Tyler","1389748221072384001":"Brent","1389752255158177792":"Ben","1393744257201750016":"Jeff"};
 const LEAGUE='1388389962587590656';
 function compactPlayers(raw){const fields=['player_id','full_name','first_name','last_name','position','fantasy_positions','team','espn_id','injury_status','depth_chart_order','depth_chart_position','status'];return Object.fromEntries(Object.entries(raw||{}).filter(([id,p])=>p&&(['QB','RB','WR','TE','K','DEF'].includes(p.position)||/^[A-Z]{2,3}$/.test(id))).map(([id,p])=>[id,Object.fromEntries(fields.filter(k=>p[k]!=null).map(k=>[k,p[k]]))]));}
@@ -56,9 +56,8 @@ export class LeagueStore extends DurableObject {
  }
  identity(data,id){const roster=data.rosters.find(r=>r.roster_id===id),user=data.users.find(u=>u.user_id===roster?.owner_id);return {manager:MANAGERS[roster?.owner_id]||user?.display_name||'Manager',team:user?.metadata?.team_name||user?.display_name||'Team',avatar:user?.avatar||null};}
  async rankingArchive(){
-  // Publications are immutable. Publishing Week 4/5 must never recalculate
-  // Weeks 1–3 with newer rosters, metadata or projections.
-  return {value:PUBLISHED_RANKINGS,saved:Date.parse(PUBLISHED_RANKINGS.publishedAt),stale:false};
+  const value=await releasedArchive(PUBLISHED_RANKINGS,this.ctx.storage,(id,s)=>this.identity(s,id),MODEL);
+  return {value,saved:Date.parse(value.publishedAt),stale:false};
  }
  async playoffForecast(){
   return this.cachedSource('playoff-model:2026:v3-cutoff',300000,async()=>{

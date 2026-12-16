@@ -72,14 +72,15 @@ function loadHomeHls(){
   return homeHlsLoad;
 }
 
-async function attachHomeHighlights(backdrop,signal){
+async function attachHomeHighlights(backdrop,signal,backup=false){
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   if(motion?.matches||navigator.connection?.saveData)return;
   let removeVideo=()=>{};
   try{
     const response=await fetch('data/home-highlights.json',{signal,cache:'no-store'});
     if(!response.ok)return;
-    const {src}=await response.json();
+    const config=await response.json();
+    const src=backup?config.fallback:config.src;
     if(typeof src!=='string'||!src.trim()||signal.aborted||motion?.matches)return;
     const url=new URL(src,document.baseURI);
     if(url.protocol!=='https:'&&url.origin!==location.origin)return;
@@ -97,7 +98,12 @@ async function attachHomeHighlights(backdrop,signal){
     };
     signal.addEventListener('abort',removeVideo,{once:true});
     motion?.addEventListener?.('change',event=>{if(event.matches)removeVideo();},{signal});
-    video.addEventListener('error',removeVideo,{once:true});
+    function retry(){
+      if(disposed)return;
+      removeVideo();
+      if(!backup&&config.fallback&&!signal.aborted)attachHomeHighlights(backdrop,signal,true);
+    }
+    video.addEventListener('error',retry,{once:true});
     video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});
     const isHls=/\.m3u8$/i.test(url.pathname);
     if(!isHls||video.canPlayType('application/vnd.apple.mpegurl')){
@@ -109,7 +115,7 @@ async function attachHomeHighlights(backdrop,signal){
     const Hls=await loadHomeHls();
     if(disposed||signal.aborted||motion?.matches||!Hls.isSupported())return removeVideo();
     player=new Hls({maxBufferLength:50,maxMaxBufferLength:65,maxBufferSize:8*1024*1024,backBufferLength:35});
-    player.on(Hls.Events.ERROR,(_event,error)=>{if(error.fatal)removeVideo();});
+    player.on(Hls.Events.ERROR,(_event,error)=>{if(error.fatal)retry();});
     backdrop.append(video);
     player.loadSource(url.href);
     player.attachMedia(video);

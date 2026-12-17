@@ -1,16 +1,10 @@
 // One route directory supplies the page finder, sibling links and footer.
 (() => {
   const body=document.body, z=body.dataset.league==='zynfl', key=body.dataset.league+'-appearance';
-  const routes=[
-    ['Season',[
-      ['season2026',z?'Weekly recap':'Weekly review'],
-      ['matchups','Matchups'],[z?'standings':'seasons?year=2026','Standings'],
-      [z?'powerRankings':'power','Power rankings'],[z?'playoffPredictor':'playoffs','Playoff predictor'],
-      ['transactions','Transactions']
-    ]],
-    ['League',[['teams','Teams & managers'],['players','Players'],['draft','Draft Central'],...(z?[['rivalry','Rivalries'],['gallery','Gallery']]:[])]],
-    ['History',[['history','Hall of Fame'],['superlatives','Superlatives'],[z?'detailedStatistics':'history-stats','Detailed statistics'],[z?'seasons':'seasons?year=2025','All seasons']]]
-  ];
+  const routes=[...document.querySelectorAll('#mainNav .nav-dropdown')].map(group=>[
+    group.querySelector('button').textContent.trim(),
+    [...group.querySelectorAll('a')].map(a=>[a.hash.slice(1),a.textContent.trim()])
+  ]);
   const link=([hash,name])=>`<a href="#${hash}">${name}</a>`;
   const header=document.querySelector('.site-header'),footer=document.querySelector('.site-footer');
   const icon=path=>`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;

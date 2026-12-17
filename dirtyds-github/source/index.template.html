@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/league-history.css">
   <link rel="stylesheet" href="assets/css/interface.css">
-  <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/playbook.css">
+  <link rel="stylesheet" href="assets/css/home.css">
   <script defer src="assets/js/playbook.js"></script>
 </head>
 <body data-league="dirtyd">
@@ -25,20 +25,34 @@
     </a>
     <nav id="mainNav" class="main-nav" aria-label="Primary navigation">
       <a class="nav-link active" href="#home" data-page="home">Home</a>
-      <div class="nav-dropdown"><button class="nav-link nav-season" id="seasonMenu" type="button" aria-expanded="false" aria-controls="seasonSubmenu">2026 Season <span class="history-menu-chevron" aria-hidden="true"></span></button><div id="seasonSubmenu" class="nav-submenu" aria-label="2026 Season pages" hidden><a class="nav-link" href="#season2026" data-page="season2026">Weekly Review</a><a class="nav-link" href="#power" data-page="power">Power Rankings</a><a class="nav-link" href="#playoffs" data-page="playoffs">Playoff Predictor</a><a class="nav-link" href="#transactions" data-page="transactions">Transactions</a></div></div>
-      <a class="nav-link" href="#matchups" data-page="matchups">Matchups</a>
-      <a class="nav-link" href="#seasons?year=2025" data-page="seasons">All Seasons</a>
-      <div class="nav-dropdown nav-history">
-        <button class="nav-link history-menu-toggle" id="historyMenu" type="button" aria-expanded="false" aria-controls="historySubmenu">League History <span class="history-menu-chevron" aria-hidden="true"></span></button>
-        <div id="historySubmenu" class="nav-submenu" aria-label="League History pages" hidden>
-          <a class="nav-link" href="#history" data-page="history">Home</a>
+      <div class="nav-dropdown">
+        <button class="nav-link nav-menu-toggle history-menu-toggle" id="seasonMenu" type="button" aria-expanded="false" aria-controls="seasonSubmenu">Season <span class="history-menu-chevron nav-menu-chevron" aria-hidden="true"></span></button>
+        <div id="seasonSubmenu" class="nav-submenu" aria-label="Season pages" hidden>
+          <a class="nav-link" href="#season2026" data-page="season2026">Weekly Recap</a>
+          <a class="nav-link" href="#matchups" data-page="matchups">Matchups</a>
+          <a class="nav-link" href="#seasons?year=2026" data-page="seasons">Standings</a>
+          <a class="nav-link" href="#power" data-page="power">Power Rankings</a>
+          <a class="nav-link" href="#playoffs" data-page="playoffs">Playoffs</a>
+          <a class="nav-link" href="#transactions" data-page="transactions">Transactions</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-link nav-menu-toggle history-menu-toggle" id="leagueMenu" type="button" aria-expanded="false" aria-controls="leagueSubmenu">League <span class="history-menu-chevron nav-menu-chevron" aria-hidden="true"></span></button>
+        <div id="leagueSubmenu" class="nav-submenu" aria-label="League pages" hidden>
+          <a class="nav-link" href="#teams" data-page="teams">Managers</a>
+          <a class="nav-link" href="#players" data-page="players">Players</a>
+          <a class="nav-link" href="#draft" data-page="draft">Draft</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-link nav-menu-toggle history-menu-toggle" id="historyMenu" type="button" aria-expanded="false" aria-controls="historySubmenu">History <span class="history-menu-chevron nav-menu-chevron" aria-hidden="true"></span></button>
+        <div id="historySubmenu" class="nav-submenu" aria-label="History pages" hidden>
+          <a class="nav-link" href="#history" data-page="history">Hall of Fame</a>
+          <a class="nav-link" href="#seasons?year=2025" data-page="seasons">All Seasons</a>
           <a class="nav-link" href="#superlatives" data-page="superlatives">Superlatives</a>
           <a class="nav-link" href="#history-stats" data-page="history-stats">Detailed Statistics</a>
         </div>
       </div>
-      <a class="nav-link" href="#players" data-page="players">Players</a>
-      <a class="nav-link" href="#teams" data-page="teams">Teams</a>
-      <a class="nav-link" href="#draft" data-page="draft">Draft Central</a>
     </nav>
     <button id="mobileMenu" class="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
   </header>

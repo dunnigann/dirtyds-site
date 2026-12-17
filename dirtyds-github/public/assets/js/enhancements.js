@@ -9,7 +9,8 @@ function syncPlayerRoute(id){const q=new URLSearchParams(routeHash().split('?')[
 function updateFeedStatus(){const target=document.getElementById('feedStatus');if(!target)return;const feeds=Object.values(SL.data.feeds||{}),stale=feeds.filter(x=>x.stale),times=feeds.map(x=>x.saved).filter(Boolean),latest=SL.data.updatedAt||Math.max(0,...times);target.innerHTML=`<span class="status-dot ${stale.length?'stale':''}"></span><span>${latest?`Checked ${new Date(latest).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:'Connecting to league'}${stale.length?` · ${stale.length} feed${stale.length>1?'s':''} using older/unavailable data`:''}</span><button id="refreshData" type="button">Refresh</button>`;target.classList.toggle('is-stale',stale.length>0);document.getElementById('refreshData').onclick=()=>refreshPage(true);}
 let refreshRunning=false;
 async function refreshPage(manual=false){
- if(currentPage==='home')return;
+ if(document.querySelector('.gd-sheet[open]'))return;
+ if(currentPage==='home'){if(!document.hidden&&backdrop.hidden)await dirtyDay.refresh();return;}
  const playerHistory=openLivePlayerHistory();
  if(refreshRunning||(!manual&&(document.hidden||(!backdrop.hidden&&!playerHistory)||document.activeElement?.matches('input,select,textarea'))))return;refreshRunning=true;const page=currentPage,week=liveWeek,focus=document.activeElement,scroll=window.scrollY;
  try{

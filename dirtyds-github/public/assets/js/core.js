@@ -74,7 +74,7 @@ backdrop.onclick=ev=>{if(ev.target===backdrop)closeModal();};
 document.addEventListener('keydown',ev=>{if(backdrop.hidden)return;if(ev.key==='Escape')closeModal();if(ev.key==='Tab'){const nodes=[...backdrop.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')].filter(x=>!x.disabled&&x.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last?.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first?.focus();}}});
 const mobileMenu=document.getElementById('mobileMenu'),mainNav=document.getElementById('mainNav');
 const seasonMenu=document.getElementById('seasonMenu'),historyMenu=document.getElementById('historyMenu');
-const dropdowns=[seasonMenu,historyMenu];
+const dropdowns=[seasonMenu,document.getElementById('leagueMenu'),historyMenu];
 function setNavDropdown(button,open){
  button.setAttribute('aria-expanded',String(open));button.parentElement.classList.toggle('expanded',open);
  document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
@@ -86,7 +86,11 @@ nav.filter(b=>b.dataset.page).forEach(b=>b.onclick=ev=>{
  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
  ev.preventDefault();
  const fromMobile=mainNav.classList.contains('open'),page=b.dataset.page;
- if(page==='seasons')seasonYear=2025;
+ if(page==='seasons')seasonYear=Number(b.hash.split('=')[1]);
+ if((page==='season2026'||page==='matchups')&&SL.data.league){
+   liveWeek=page==='season2026'?SL.data.league?.settings?.last_scored_leg||SL.currentWeek():SL.currentWeek();
+   matchIndex=0;matchMode='dirtyds';
+ }
  go(page).then(()=>{
   const title=app.querySelector('h1');
   if(fromMobile&&page===currentPage&&title){title.tabIndex=-1;title.focus({preventScroll:true});}
@@ -114,7 +118,7 @@ async function ensureLive(){
   if(!SL) throw new Error('Sleeper live module did not load.');
   await SL.ready;
   await SL.loadHistory();
-  if(!location.hash.includes('week=')&&liveWeek===1)liveWeek=SL.currentWeek();
+  if(!location.hash.includes('week=')&&liveWeek===1)liveWeek=currentPage==='season2026'?SL.data.league.settings.last_scored_leg||SL.currentWeek():SL.currentWeek();
   return SL.data;
 }
 function userAvatar(user){
@@ -150,7 +154,7 @@ function managerLabelByPlayer(id){const r=findRosterByPlayer(id);return r?SL.man
 function matchupGroups(week=liveWeek){
   const rows=SL?.data?.weeks?.[week]||[];
   const groups={};
-  rows.forEach(r=>{const k=String(r.matchup_id??r.roster_id);(groups[k]??=[]).push(r);});
+  rows.forEach(r=>{if(r.matchup_id==null)return;const k=String(r.matchup_id);(groups[k]??=[]).push(r);});
   return Object.values(groups).map(g=>g.sort((a,b)=>num(a.roster_id)-num(b.roster_id))).filter(g=>g.length>=2);
 }
 function matchupRowForRoster(rosterId,week=liveWeek){return (SL?.data?.weeks?.[week]||[]).find(x=>num(x.roster_id)===num(rosterId));}
@@ -245,9 +249,8 @@ async function ensureArchive(options={}){
  const result=await window.DIRTY_DS_ARCHIVE.load(options);({D,H,A,P,L}=result);years=(H.league||[]).map(x=>Number(x.year)).sort((a,b)=>b-a);
 }
 function updateNavActive(){
- nav.filter(b=>b.dataset.page).forEach(b=>{const active=b.dataset.page===currentPage;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
- seasonMenu.classList.toggle('active',['season2026','power','playoffs','transactions'].includes(currentPage));
- historyMenu.classList.toggle('active',['history','superlatives','history-stats'].includes(currentPage));
+ nav.filter(b=>b.dataset.page).forEach(b=>{const active=b.dataset.page===currentPage&&(currentPage!=='seasons'||b.hash.endsWith('2026')===(seasonYear===2026));b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ dropdowns.forEach(b=>b.classList.toggle('active',!!b.parentElement.querySelector('a.active')));
 }
 function routeHash(){
  const q=new URLSearchParams();
@@ -283,9 +286,14 @@ async function go(page,{restore=false}={}){
  if(currentPage==='home')unmountHome();
  if(!routes[page])page='home';const generation=++routeGeneration,requestedPlayer=restore?new URLSearchParams(location.hash.split('?')[1]||'').get('player'):null;currentPage=page;if(!backdrop.hidden)closeModal({clearRoute:!restore});
  updateNavActive();setMobileMenu(false);
+ if(!restore&&['season2026','matchups'].includes(page)&&!SL.data.league){
+   await SL.ready.catch(()=>{});
+   if(generation!==routeGeneration)return;
+   liveWeek=page==='season2026'?SL.data.league?.settings?.last_scored_leg||SL.currentWeek():SL.currentWeek();
+ }
  if(!restore&&page==='transactions')transactionWeek=SL?.data?.league?SL.currentWeek():null;
  if(!restore){history.pushState(null,'',routeHash());if(typeof lastHandledHash!=='undefined')lastHandledHash=location.hash;}
- const titles={home:'Dirty D’s',season2026:'Weekly Review',power:'Power Rankings',playoffs:'Playoff Predictor',seasons:'All Seasons',draft:'Draft Central',history:'Hall of Fame',superlatives:'Superlatives','history-stats':'Detailed Statistics'};
+ const titles={home:'Dirty D’s',season2026:'Weekly Recap',power:'Power Rankings',playoffs:'Playoff Predictor',seasons:'All Seasons',draft:'Draft Central',history:'Hall of Fame',superlatives:'Superlatives','history-stats':'Detailed Statistics'};
  app.innerHTML=liveLoading(titles[page]||page[0].toUpperCase()+page.slice(1));
  try{
   if(['matchups','seasons','history','superlatives','history-stats','players','teams','draft'].includes(page)){

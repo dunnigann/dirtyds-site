@@ -120,6 +120,7 @@ function drawDetailedStatistics(){
    <div class="history-matchup-grid">${historyList('Top 10 Points Per Dollar',stats.value,{auction:true})}${historyList('Top 10 Busts',stats.busts,{auction:true})}</div>
    <p class="history-method">The two weekly scoring matchup lists use regular-season games only. Player performance lists include playoffs, kickers and defenses, and exclude IR. A tie for highest or lowest score leaves no second place at that end.</p>
    <p class="history-method">Draft value is the season’s starter points for the drafting manager divided by the original auction price. Bench points, points for other managers, keeper entries, kickers, defenses and picks without a positive bid are excluded. Paid picks with no starts count as zero. When ratios tie, the higher bid ranks first.</p>`;
+ LeagueView.boards();
  document.querySelectorAll('[data-detail-year]').forEach(b=>{const active=b.dataset.detailYear===detailYear;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
 }
 function renderDetailedStatistics(){

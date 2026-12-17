@@ -15,7 +15,7 @@ write('data/history-statistics.js',buildHistoryStatistics(D,H));
 const generated=path.join(pub,'assets/build');fs.mkdirSync(generated,{recursive:true});
 // Existing generations are intentionally retained for open tabs during an upload.
 const assets={};
-const files=['assets/css/playbook.css','assets/css/site.css','assets/css/league-history.css','assets/css/interface.css','assets/css/home.css','data/rankings-2026.json',...fs.readdirSync(path.join(pub,'assets/js')).filter(f=>f.endsWith('.js')).map(f=>'assets/js/'+f),...['archive-base','archive-players','award-data','lineup-data','photo-data','keepers-2026','history-statistics'].map(f=>'data/'+f+'.js'),...Object.keys(H.matchups).map(y=>'data/seasons/'+y+'.js')];
+const files=['assets/css/league.css','assets/css/playbook.css','assets/css/site.css','assets/css/league-history.css','assets/css/interface.css','assets/css/home.css','data/rankings-2026.json',...fs.readdirSync(path.join(pub,'assets/js')).filter(f=>f.endsWith('.js')).map(f=>'assets/js/'+f),...['archive-base','archive-players','award-data','lineup-data','photo-data','keepers-2026','history-statistics'].map(f=>'data/'+f+'.js'),...Object.keys(H.matchups).map(y=>'data/seasons/'+y+'.js')];
 for(const file of files){const value=read(file),hash=crypto.createHash('sha256').update(value).digest('hex').slice(0,12),name=file.replaceAll('/','-').replace(/\.(js|css|json)$/,'.'+hash+'.$1'),target='assets/build/'+name;write(target,value);assets[file]=target;}
 // A slim year index lets the homepage stay independent of the archive loader.
 const honors=D.champions.filter(c=>c.owner&&c.team).map(({year,team,owner})=>({year,team,owner})).sort((a,b)=>b.year-a.year);

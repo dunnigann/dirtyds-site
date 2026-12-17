@@ -16,6 +16,7 @@ const AuctionInsights=(()=>{
    const rows=base.records.map(([year,name,owner,cost,pos,club,college,points,own,id,key])=>({year,name,owner,cost,pos,club,college,points,own,id,key}));
    const picks=new Map(rows.filter(r=>r.id).map(r=>[r.id,r]));
    const starts=JSON.parse(JSON.stringify(base.starts));
+   const extra=[];
    let through=14;
    for(const w of completedWeeks(18)){
      if(w<=14||w!==through+1||String(SL.data.season)!=='2026')continue;
@@ -30,11 +31,15 @@ const AuctionInsights=(()=>{
          if(p){p.points+=points;if(owner===p.owner)p.own+=points;}
          const team=SL.data.snapshots[w]?.players?.[id]?.team||SL.player(id)?.team||id;
          const t=({LA:'LAR',WSH:'WAS',JAC:'JAX'})[team]||team;
-         if(starts[owner]&&nick[t])starts[owner][t]=(starts[owner][t]||0)+1;
+         if(starts[owner]&&nick[t]){
+           starts[owner][t]=(starts[owner][t]||0)+1;
+           const name=nick[id]?t+' D/ST':SL.data.snapshots[w]?.players?.[id]?.full_name||SL.fullName(id)||p?.name||id;
+           extra.push({owner,club:t,row:[2026,w,name,points]});
+         }
        });
      }
    }
-   return {rows,starts,through};
+   return {rows,starts,through,extra};
  }
  function facts(rows){
    const groups=new Map();
@@ -68,7 +73,7 @@ const AuctionInsights=(()=>{
  function wire(){
    const {rows,through}=book(),data=facts(rows);
    const items=data.map(([label,value])=>'<li><b>'+e(label)+'</b> '+e(value)+'</li>').join('');
-   return `<section aria-label="Auction facts" class="draft-wire"><div class="wire-bar"><strong>Draft wire</strong><div class="wire-window"><div><ol>${items}</ol><ol aria-hidden="true">${items}</ol></div></div><button type="button" id="wire-toggle" aria-expanded="false" aria-controls="wire-list">All 10</button></div><div id="wire-list" hidden><ol>${data.map(([label,value,ties])=>`<li><b>${e(label)}</b>${e(value)}${ties?'<details><summary>All tied players</summary>'+e(ties)+'</details>':''}</li>`).join('')}</ol><p>2018 through 2026 Week ${through} · Includes keepers. Player averages require two drafts. Lowest average cost and points per dollar exclude K and DEF. Each player-season counts once, using all league starter points divided by price, including zero starts.</p></div></section>`;
+   return `<section aria-label="Auction facts" class="draft-wire"><div class="wire-bar"><strong>Draft wire</strong><div class="wire-window"><div><ol>${items}</ol><ol aria-hidden="true">${items}</ol></div></div><button type="button" id="wire-toggle" aria-expanded="false" aria-controls="wire-list">All 10</button></div><div id="wire-list" hidden><ol>${data.map(([label,value,ties])=>`<li><b>${e(label)}</b>${e(value)}${ties?'<details><summary>All tied players</summary>'+e(ties)+'</details>':''}</li>`).join('')}</ol><p>2018 through 2026 Week ${through} · Includes keepers. Player averages require two drafts. Lowest average cost and points per dollar exclude K and DEF. For each drafted season, divide the player’s starter points across all managers by the draft price. Average those results, counting zero starts as zero. Undrafted seasons are excluded. Manager profiles count only points earned in the drafter’s starting lineup.</p></div></section>`;
  }
  function bind(){
    const btn=document.getElementById('wire-toggle'),list=document.getElementById('wire-list');
@@ -83,7 +88,7 @@ const AuctionInsights=(()=>{
    }
    const edge=(obj,low=false)=>{
      const all=top(Object.entries(obj),r=>r[1],low);
-     return [all.map(([k])=>nick[k]||k).join(' / '),all[0][1]];
+     return [all.map(([k])=>nick[k]||k).join(' / '),all[0][1],all.map(([k])=>k)];
    };
    const records=(a)=>[...new Set(top(a,r=>r[0]).map(([v,n,y])=>n+' · '+y))].join(' / ');
    const high=top(picks,r=>r.cost),claims=[...base.bids[owner]];
@@ -93,22 +98,110 @@ const AuctionInsights=(()=>{
        if(SL.roster(r)&&managerFor(SL.roster(r))===owner)claims.push([Number(t.settings.waiver_bid),SL.fullName(id),2026]);
      }
    }
-   const entry=(label,[value,n],unit='')=>`<div><small>${e(label)}</small><strong>${e(value)}</strong><b>${e(String(n))}${unit}</b></div>`;
+   const entry=(label,[value,n,keys],unit='',kind='')=>{
+     const amount=e(String(n))+(unit&&n===1?unit.slice(0,-1):unit)+(keys?.length>1?' each':'');
+     const content=`<small>${e(label)}</small><strong>${e(value)}</strong><b>${amount}</b>`;
+     if(!kind)return `<div>${content}</div>`;
+     return `<div class="scout-link"><button type="button" data-label="${e(label)}" data-kind="${kind}" data-keys="${e(JSON.stringify(keys))}">${content}</button></div>`;
+   };
    const played={...bucket(),...starts[owner]};
    return `<section class="scouting"><h3>Draft & lineup</h3><div class="scout-grid">
     ${entry('Average points per dollar',[mean(paid,r=>r.own/100/r.cost).toFixed(2)+' pts/$',paid.length],' picks')}
-    ${entry('Most drafted college',edge(schools),' picks')}
-    ${entry('Most started',edge(played),' starts')}${entry('Least started',edge(played,true),' starts')}
-    ${entry('Most drafted',edge(clubs),' picks')}${entry('Least drafted',edge(clubs,true),' picks')}
+    ${entry('Most drafted college',edge(schools),' picks','school')}
+    ${entry('Most started',edge(played),' starts','start')}${entry('Least started',edge(played,true),' starts','start')}
+    ${entry('Most drafted',edge(clubs),' picks','club')}${entry('Least drafted',edge(clubs,true),' picks','club')}
     ${entry('Highest draft cost',[high.map(r=>r.name+' · '+r.year).join(' / '),cash(high[0].cost)])}
     ${entry('Highest recorded FAAB',[records(claims),cash(Math.max(...claims.map(r=>r[0])))])}
     </div><details><summary>How these numbers work</summary><p>2018–2026 · Starts through Week ${through}. Points per dollar averages each paid pick’s starter points for ${e(owner)} divided by cost, including zero starts. Keepers count as picks. K and DEF are excluded from value. Other teams’ starts and undrafted acquisitions earn no credit.</p><p>Franchise totals cover all 32 teams, including zeros, kickers and defenses. Drafts use the opening roster or nearest available week for Yahoo and draft metadata for Sleeper. Starts use weekly affiliations when available. College uses the last school before the NFL. FAAB uses winning claims with a recorded price.</p></details></section>`;
  }
+ // Keys come from the same leader calculation as the summary, including every tie.
+ function connectDetails(el,owner){
+   const grid=el.querySelector('.scout-grid'),method=el.querySelector('details');
+   const modal=el.closest('#modal'),panel=document.createElement('div');
+   panel.className='scout-detail';panel.hidden=true;el.append(panel);
+   let trigger,priorTop=0,request=0;
+   const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
+   const moneyPoints=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+   function back(restore=true){
+     if(panel.hidden)return;
+     request++;
+     panel.hidden=true;panel.replaceChildren();grid.hidden=method.hidden=false;
+     if(restore){modal.scrollTop=priorTop;trigger.focus({preventScroll:true});}
+   }
+   el.addEventListener('keydown',ev=>{
+     if(!panel.hidden&&ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();back();}
+   });
+   el.closest('.lv-profile').querySelector('.lv-choices').addEventListener('click',ev=>{
+     if(ev.target.closest('button')){back(false);modal.scrollTop=0;}
+   });
+   function draftList(rows){
+     const keepers=new Set([...D.draftHistory.filter(r=>r.keeper),...K26.map(k=>({...k,year:2026}))]
+       .filter(r=>r.owner===owner).map(r=>r.year+'|'+norm(r.player)));
+     return '<ol class="pick-log">'+rows.sort((a,b)=>b.year-a.year||b.cost-a.cost||a.name.localeCompare(b.name)).map(r=>{
+       const keeper=keepers.has(r.year+'|'+norm(r.name));
+       return `<li><time>${r.year}</time><div><strong>${e(r.name)}</strong><small>${e([r.pos,r.club,keeper?'Keeper':'Auction'].filter(Boolean).join(' · '))}</small></div><b>${cash(r.cost)}</b></li>`;
+     }).join('')+'</ol>';
+   }
+   function startList(rows){
+     const players=new Map();
+     for(const row of rows){
+       if(!players.has(row[2]))players.set(row[2],[]);
+       players.get(row[2]).push(row);
+     }
+     return '<div class="start-log">'+[...players].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([name,games])=>{
+       const points=sum(games,g=>g[3]);
+       return `<details><summary><span><strong>${e(name)}</strong><small>${moneyPoints(points)} pts</small></span><b>${count(games.length,'start')}</b></summary><ol>${games.sort((a,b)=>b[0]-a[0]||b[1]-a[1]).map(([year,week,,score])=>`<li><span>${year} · Week ${week}</span><strong>${moneyPoints(score)} pts</strong></li>`).join('')}</ol></details>`;
+     }).join('')+'</div>';
+   }
+   grid.addEventListener('click',ev=>{
+     const button=ev.target.closest('button[data-kind]');if(!button)return;
+     trigger=button;priorTop=modal.scrollTop;
+     const {kind,keys,label}=button.dataset,all=JSON.parse(keys),snapshot=book();
+     const isStart=kind==='start',unit=isStart?'start':'pick';
+     const display=key=>kind==='school'?key:nick[key];
+     grid.hidden=method.hidden=true;panel.hidden=false;
+     panel.innerHTML=`<div class="log-nav"><button type="button" class="log-back">← Back</button><span>${e(label)}</span></div>
+       ${all.length>1?`<label class="log-tie">Tied teams<select aria-label="Tied teams">${all.map(key=>`<option value="${e(key)}">${e(display(key))}</option>`).join('')}</select></label>`:''}
+       <div class="log-body" aria-live="polite"></div>`;
+     const body=panel.querySelector('.log-body'),selector=panel.querySelector('select');
+     const backButton=panel.querySelector('.log-back');
+     backButton.onclick=()=>back();
+     async function draw(){
+       const token=++request,key=selector?.value||all[0];
+       const picks=snapshot.rows.filter(r=>r.owner===owner&&(kind==='school'?r.college:r.club)===key);
+       const total=isStart?(snapshot.starts[owner][key]||0):picks.length;
+       body.innerHTML=`<div class="log-title"><h4>${e(display(key))}</h4><b>${count(total,unit)}</b></div><div class="log-results"></div>`;
+       const results=body.lastElementChild;
+       if(!total){
+         results.innerHTML=`<p class="log-empty">${e(owner)} has ${isStart?'no recorded starts':'no recorded draft picks'} for the ${e(display(key))} through 2026 Week ${snapshot.through}.</p>`;
+         return;
+       }
+       if(!isStart){
+         results.innerHTML=`<p>${cash(sum(picks,r=>r.cost))} spent · ${count(new Set(picks.map(r=>r.key)).size,'player')}</p>`+draftList(picks);
+         return;
+       }
+       results.textContent='Loading weekly starts…';
+       try{
+         const history=await window.DIRTY_DS_ARCHIVE.startLog();
+         if(token!==request||!el.isConnected)return;
+         const games=[...(history[owner]?.[key]||[]),...snapshot.extra.filter(g=>g.owner===owner&&g.club===key).map(g=>g.row)];
+         if(games.length!==total)throw new Error('Start total mismatch');
+         results.innerHTML=`<p>${moneyPoints(sum(games,g=>g[3]))} pts · Select a player for weekly scores</p>`+startList(games);
+       }catch{
+         if(token===request){results.innerHTML='<p>Couldn’t load the full start history.</p><button type="button" class="log-back">Retry</button>';results.querySelector('button').onclick=draw;}
+       }
+     }
+     if(selector)selector.onchange=draw;
+     draw();modal.scrollTop=0;backButton.focus({preventScroll:true});
+   });
+ }
  function refresh(owner){
    const el=modalContent.querySelector('.scouting');
-   if(!el||!SL.data.league||!SL.getTransactions||SL.currentWeek()<15)return;
+   if(!el)return;
+   connectDetails(el,owner);
+   if(!SL.data.league||!SL.getTransactions||SL.currentWeek()<15)return;
    Promise.allSettled(Array.from({length:Math.max(1,SL.currentWeek()-13)},(_,i)=>SL.getTransactions(i+14))).then(()=>{
-     if(el.isConnected){const t=document.createElement('template');t.innerHTML=tendencies(owner);el.querySelector('.scout-grid').replaceWith(t.content.querySelector('.scout-grid'));}
+     if(el.isConnected){const t=document.createElement('template');t.innerHTML=tendencies(owner);el.querySelector('.scout-grid>div:last-child').replaceWith(t.content.querySelector('.scout-grid>div:last-child'));}
    });
  }
  return {wire,bind,tendencies,refresh,book,facts};

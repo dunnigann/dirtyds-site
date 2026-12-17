@@ -8,5 +8,9 @@
   await Promise.all([...years.map(y=>script(`data/seasons/${y}.js`)),...(historyStatistics?[script('data/history-statistics.js')]:[])]);
   return {D:window.DIRTY_DS_DATA,H:window.DIRTY_DS_HISTORY,A:window.DIRTY_DS_AWARDS,L:window.DIRTY_DS_LINEUPS,P:window.DIRTY_DS_PHOTOS};
  }
- window.DIRTY_DS_ARCHIVE={load};
+ async function startLog(){
+   if(!window.DD_START_LOG)await script('data/manager-starts.js');
+   return window.DD_START_LOG;
+ }
+ window.DIRTY_DS_ARCHIVE={load,startLog};
 })();

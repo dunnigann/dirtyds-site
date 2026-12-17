@@ -124,6 +124,13 @@ run('showChampionship(2025)');assert.match(el('modalContent').innerHTML,/Derrick
 run("currentPage='teams';drawTeamsPage(true)");assert.equal((el('app').innerHTML.match(/data-manager=/g)||[]).length,13);assert.match(el('app').innerHTML,/HISTORICAL MANAGERS/);assert.match(el('app').innerHTML,/data-manager="Hunter"/);assert.doesNotMatch(el('app').innerHTML,/team-photo has-photo/);
 run("showManager('Tyler')");
 assert.equal(el('modalContent').querySelectorAll('.scout-grid>div').length,8);
+assert.equal(el('modalContent').querySelectorAll('.scout-link button').length,5);
+vm.runInContext(fs.readFileSync(path.join(root,'public/data/manager-starts.js'),'utf8'),context);
+for(const [manager,clubs] of Object.entries(context.window.DD_LEDGER.starts)){
+ for(const club of context.window.DD_LEDGER.teams){
+   assert.equal(context.window.DD_START_LOG[manager][club]?.length||0,clubs[club]||0,manager+' '+club+' weekly start reconciliation');
+ }
+}
 assert.equal(run("AuctionInsights.facts(AuctionInsights.book().rows).length"),10);
 assert.equal(run("AuctionInsights.book().rows.filter(r=>r.name==='Lamar Jackson'&&r.college==='Louisville'&&r.owner==='James').length"),8);
 assert.match(el('modalContent').innerHTML,/Most started players/);assert.match(el('modalContent').innerHTML,/Final place: 1st/);assert.match(el('modalContent').innerHTML,/ PA/);

@@ -61,9 +61,16 @@ function currentHistoryStatistics(){
 }
 
 function renderSuperlatives(){
- app.innerHTML=`<div class="page">${pageHeading('Superlatives')}<section class="section"><div class="wrap">${historyScopes('record-year','Superlatives season',recordYear)}<div id="recordWall"></div></div></section></div>`;
+ app.innerHTML=`<div class="page">${pageHeading('Superlatives')}<section class="section"><div class="wrap">${historyScopes('record-year','Superlatives season',recordYear)}${recordFilters.markup('dd-season-bar history-scopes')}<div id="recordWall"></div></div></section></div>`;
  document.querySelectorAll('[data-record-year]').forEach(b=>b.onclick=()=>{recordYear=b.dataset.recordYear;syncRoute();drawRecords();});
- drawRecords();ensureLive().then(()=>{if(currentPage==='superlatives')drawRecords();}).catch(()=>{});
+ recordFilters.bind(app,drawRecords);
+ drawRecords();ensureLive().then(async()=>{
+  if(currentPage!=='superlatives')return;
+  drawRecords();
+  if(!SL.getTransactions)return;
+  await Promise.allSettled(Array.from({length:SL.currentWeek()+1},(_,i)=>SL.getTransactions(i)));
+  if(currentPage==='superlatives')drawRecords();
+ }).catch(()=>{});
 }
 
 function historyList(title,rows,{auction=false}={}){

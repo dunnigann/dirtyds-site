@@ -44,53 +44,117 @@ function seasonPlayerRows(year){
   }
   return (H.players||[]).flatMap(p=>(p.seasons||[]).filter(s=>s.year===year&&s.starts).map(s=>({...s,player:p.name,position:p.position})));
 }
-function optimalLineup(row){
- const week=Number(Object.entries(SL.data.weeks||{}).find(([,rows])=>rows.includes(row))?.[0]||0),snapshot=SL.data.snapshots?.[week];
- const roster=snapshot?.historicalMetadataUnknown?null:snapshot?.rosters?.find(r=>r.roster_id===row.roster_id),reserve=new Set((roster?.reserve||[]).map(String));
- const slots=(SL.data.league?.roster_positions||[]).filter(s=>!['BN','IR','TAXI'].includes(s));
- const players=[...new Set((row.players||[]).filter(id=>id&&id!=='0').map(String))].map(id=>{const p=snapshot?.players?.[id]||SL.player(id);return {id,pos:p.position,positions:p.fantasy_positions?.length?p.fantasy_positions:[p.position],points:scoreFor(row,id),available:!reserve.has(id)};});
- const key=JSON.stringify([week,row.roster_id,slots,players]);if(optimalCache.has(key))return optimalCache.get(key);
- const result=assignLegalLineup(slots,players),safe=result.lineup.every(p=>p.id)?Math.max(result.mean,num(row.points)):num(row.points);
- optimalCache.set(key,safe);return safe;
+// Three independent filters. Existing scope buttons supply both themes and wrapping.
+const recordFilters=(()=>{
+ let phase='regular',rate=false;
+ const periods=[['regular','Regular Season Only'],['playoffs','Playoffs Only'],['both','Both Included']];
+ function markup(style){
+  const group=(key,label,items,selected)=>`<div class="${style}" role="group" aria-label="${label}">${items.map(([value,text])=>`<button type="button" data-split="${key}" value="${value}" class="${value===selected?'active':''}" aria-pressed="${value===selected}">${text}</button>`).join('')}</div>`;
+  return `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:20px">${group('period','Games included',periods,phase)}${group('rate','Scoring basis',[['sum','Total'],['avg','Per Game']],rate?'avg':'sum')}</div>`;
+ }
+ function bind(root,draw){
+  for(const b of root.querySelectorAll('[data-split]'))b.onclick=()=>{
+   if(b.dataset.split==='period')phase=b.value;else rate=b.value==='avg';
+   for(const other of b.parentElement.querySelectorAll('button')){
+    other.classList.toggle('active',other===b);
+    other.setAttribute('aria-pressed',String(other===b));
+   }
+   draw();
+  };
+ }
+ return {markup,bind,get phase(){return phase},get rate(){return rate}};
+})();
+
+// A phase changes game production, not the season's auction or transaction ledger.
+function recordCandidates(year,phase=recordFilters.phase){
+ const live=year===2026;
+ const draft=seasonDraft(year), purchases=draft.filter(x=>x.cost!=null&&!x.keeper);
+ const all=live?completedWeeks().flatMap(liveHistoryGames):Object.values(H.matchups?.[year]||{}).flat().map(g=>({
+  ...g,playoff:g.week>=(year<=2020?14:15),a:{...g.a,id:g.a.teamId},b:{...g.b,id:g.b.teamId}
+ }));
+ const games=all.filter(g=>phase==='both'||g.playoff===(phase==='playoffs'));
+ const standings=new Map(seasonRows(year).map(r=>[r.owner,r.team]));
+ const owners=new Map(),weeks=[];
+ for(const g of games)for(const [side,opponent] of [[g.a,g.b],[g.b,g.a]]){
+  const {owner,score}=side;
+  if(!owners.has(owner))owners.set(owner,{owner,year,team:standings.get(owner),games:0,pf:0,pa:0});
+  const r=owners.get(owner);
+  r.games++;r.pf+=Math.round(score*100);r.pa+=Math.round(opponent.score*100);
+  weeks.push({year,week:g.week,owner,score,playoff:g.playoff});
+ }
+ const rows=[...owners.values()].map(r=>({...r,pf:r.pf/100,pa:r.pa/100}));
+ let byOwner,ledger;
+ if(!live){
+  ledger=A?.seasons?.[year]||[];
+  byOwner=ledger.flatMap(m=>{
+   const x=m.splits?.[phase];
+   return x&&x.games===owners.get(m.owner)?.games?[{...x,owner:m.owner,kd:x.positions.K+x.positions.DEF}]:[];
+  });
+ }else{
+  const data=SL.data, byId=new Map(draft.filter(p=>p.id).map(p=>[String(p.id),p.owner]));
+  const named=new Map(draft.filter(p=>!p.id).map(p=>[norm(p.player),p.owner]));
+  const slots=(data.league?.roster_positions||[]).filter(s=>!['BN','IR','TAXI'].includes(s));
+  const ready=!!data.league&&Array.from({length:SL.currentWeek()+1},(_,i)=>i).every(i=>Array.isArray(data.transactions?.[i]));
+  const transactions=ready?completedTransactions():[];
+  const entries=new Map();
+  for(const {manager:owner,r} of liveTeams()){
+   const id=r.roster_id;
+   const moves=transactions.filter(t=>Object.values(t.adds||{}).includes(id)||t.type==='trade'&&t.roster_ids?.includes(id));
+   const bids=moves.filter(t=>t.type==='waiver').reduce((a,t)=>a+num(t.settings?.waiver_bid),0);
+   const price=draft.filter(p=>p.owner===owner&&p.cost!=null).reduce((n,p)=>n+num(p.cost),0);
+   entries.set(owner,{owner,transactions:ready?moves.length:null,bids,price,allPoints:0,paid:0,
+    positions:{},ownDraft:0,otherDraft:0,kd:0,bench:0,unused:0,opponentUnused:0,eff:0,games:0});
+  }
+  function calc(side,w){
+   const row=matchupRowForRoster(side.id,w),m=entries.get(side.owner);
+   const players=starterEntries(row,w),bench=weeklyBenchSlots(row,w);
+   // Sleeper did not preserve IR metadata in Weeks 1–3. Include the commissioner's
+   // confirmed early bench scores. Never borrow reserve tags from a later roster.
+   const early=Number(data.season)===2026&&w<=3&&!bench.benchKnown;
+   const eligibleBench=early?bench.benchIds.concat(bench.unknownIds):bench.benchIds;
+   const pool=players.concat(eligibleBench.map(id=>({id,points:scoreFor(row,id)}))).map(({id,points})=>{
+    const p=data.snapshots?.[w]?.players?.[id]||SL.player(id);
+    return {id,positions:[...new Set([p.position,...(p.fantasy_positions||[])])],points};
+   });
+   const cacheKey=JSON.stringify([slots,pool]);
+   if(!optimalCache.has(cacheKey))optimalCache.set(cacheKey,assignLegalLineup(slots,pool).mean);
+   const started=players.reduce((n,p)=>n+num(p.points),0);
+   const unused=Math.max(0,optimalCache.get(cacheKey)-started);
+   const end=Date.UTC(2026,8,15+7*(w-1),6);
+   m.allPoints+=started;
+   for(const p of players){
+    const last=transactions.find(t=>num(t.status_updated||t.created)<end&&(t.adds?.[p.id]===side.id||t.drops?.[p.id]===side.id));
+    if(last?.type==='waiver'&&last.adds?.[p.id]===side.id&&num(last.settings?.waiver_bid)>0)m.paid+=num(p.points);
+   }
+   return {m,players,unused,bench:eligibleBench.reduce((n,id)=>n+num(scoreFor(row,id)),0)};
+  }
+  for(const g of all){
+   const a=calc(g.a,g.week),b=calc(g.b,g.week);
+   if(!games.includes(g))continue;
+   for(const [x,y,side] of [[a,b,g.a],[b,a,g.b]]){
+    const m=x.m;
+    m.games++;m.bench+=x.bench;m.unused+=x.unused;m.opponentUnused+=y.unused;
+    m.eff+=side.score+x.unused===0?1:side.score/(side.score+x.unused);
+    for(const p of x.players){
+     const owner=byId.get(p.id)??named.get(norm(p.name)),pts=num(p.points);
+     const pos=['QB','RB','WR','TE','K','DEF'].includes(p.slot)?p.slot:p.position;
+     m[owner===m.owner?'ownDraft':'otherDraft']+=pts;
+     if(['K','DEF'].includes(pos))m.kd+=pts;
+     m.positions[pos]=(m.positions[pos]||0)+pts;
+    }
+   }
+  }
+  ledger=[...entries.values()];
+  for(const m of ledger){
+   m.efficiency=m.games?100*m.eff/m.games:null;
+   m.cheapRatio=m.bids?m.paid/m.bids:null;
+   m.pointsPerDollar=ready&&m.price&&all.length?m.allPoints/(m.price+m.bids):null;
+  }
+  byOwner=ledger.filter(m=>m.games);
+ }
+ return {year,rows,games,weeks,purchases,byOwner,ledger};
 }
-function recordCandidates(year){
-  const rows=seasonRows(year),games=year===2026?completedWeeks().flatMap(liveHistoryGames):Object.values(H.matchups?.[String(year)]||{}).flat().map(g=>({...g,a:{...g.a,id:g.a.teamId},b:{...g.b,id:g.b.teamId}}));
-  const weeks=year===2026?completedWeeks().flatMap(w=>(SL.data.weeks[w]||[]).map(r=>({year,week:w,owner:managerFor(SL.roster(r.roster_id)),score:num(r.points)}))):Object.values(H.weekly?.[String(year)]||{}).flat();
-  const purchases=seasonDraft(year).filter(x=>x.cost!=null&&!x.keeper);
-  const players=seasonPlayerRows(year);
-  const costByPlayer=new Map(seasonDraft(year).filter(x=>x.cost!=null).map(x=>[norm(x.player),num(x.cost)]));
-  const draftedBy=new Map(seasonDraft(year).map(x=>[norm(x.player),x.owner]));
-  const byOwner={};
-  for(const p of players){
-    const x=byOwner[p.owner]??={year,owner:p.owner,points:0,kd:0,ownDraft:0,otherDraft:0,storage:0,positions:{}};
-    x.points+=num(p.points);if(['K','DEF'].includes(p.position))x.kd+=num(p.points);
-    if(draftedBy.get(norm(p.player))===p.owner)x.ownDraft+=num(p.points);else x.otherDraft+=num(p.points);
-    x.storage+=num(p.points)/Math.max(1,costByPlayer.get(norm(p.player))||1);
-    x.positions[p.position]=(x.positions[p.position]||0)+num(p.points);
-  }
-  if(year===2026)for(const w of completedWeeks())for(const row of SL.data.weeks[w]||[]){
-    const owner=identityAtWeek(row.roster_id,w).manager,x=byOwner[owner];if(!x)continue;
-    const optimal=optimalLineup(row);x.optimal=(x.optimal||0)+optimal;x.missed=(x.missed||0)+Math.max(0,optimal-num(row.points));
-    x.actual=(x.actual||0)+num(row.points);x.games=(x.games||0)+1;
-    x.effSum=(x.effSum||0)+(optimal?num(row.points)/optimal:0);
-    const pair=matchupGroups(w).find(g=>g.some(r=>r.roster_id===row.roster_id));
-    const opponent=pair?.find(r=>r.roster_id!==row.roster_id);
-    if(opponent)x.opponentMissed=(x.opponentMissed||0)+Math.max(0,optimalLineup(opponent)-num(opponent.points));
-  }
-  if(year===2026)for(const x of Object.values(byOwner)){
-    const r=liveTeams().find(t=>t.manager===x.owner)?.r;
-    x.transactions=num(r?.settings?.total_moves);
-    x.spend=seasonDraft(2026).filter(p=>p.owner===x.owner&&p.cost!=null).reduce((n,p)=>n+num(p.cost),0)+num(r?.settings?.waiver_budget_used);
-    const claims=Object.values(SL.data.transactions||{}).flat().filter(t=>t.status==='complete'&&t.type==='waiver'&&num(t.settings?.waiver_bid)>0);
-    const acquired=new Map();let faab=0;
-    for(const claim of claims)for(const [id,rosterId] of Object.entries(claim.adds||{}))if(managerFor(SL.roster(rosterId))===x.owner){acquired.set(id,Math.min(acquired.get(id)||99,num(claim.leg)||1));faab+=num(claim.settings.waiver_bid);}
-    x.cheapPoints=completedWeeks().reduce((total,w)=>total+(SL.data.weeks[w]||[]).filter(row=>managerFor(SL.roster(row.roster_id))===x.owner).reduce((sum,row)=>sum+lineupSlots(row).filter(p=>acquired.has(p.id)&&w>=acquired.get(p.id)).reduce((n,p)=>n+num(scoreFor(row,p.id)),0),0),0);
-    x.cheapRatio=faab?x.cheapPoints/faab:null;
-  }
-  if(year===2026)for(const x of Object.values(byOwner)){x.efficiency=x.games?100*x.effSum/x.games:null;x.unused=x.missed||0;x.pointsPerDollar=x.spend?x.points/x.spend:null;}
-  const archived=(A?.seasons?.[String(year)]||[]).map(r=>({...r,points:r.starterPoints,kd:num(r.positions?.K)+num(r.positions?.DST),positions:{...r.positions,DEF:r.positions?.DST||0}}));
-  return {year,rows,games,weeks,purchases,players,byOwner:year===2026?Object.values(byOwner):(archived.length?archived:Object.values(byOwner))};
-}
+
 function marginCandidates(games){
   return games.map(historyStatistics.matchupMargin).filter(Boolean).map(g=>({
     value:g.margin/100,owner:`${g.winner} over ${g.loser}`,year:g.year,format:'points',
@@ -99,24 +163,24 @@ function marginCandidates(games){
 }
 function recordDefinitions(){
   const definitions=[
-    ['Goat','Most Regular Season Points For',x=>x.rows.map(r=>({value:r.pf,owner:r.owner,team:r.team,year:x.year}))],
-    ['SEC Schedule','Most Regular Season Points Against',x=>x.rows.map(r=>({value:r.pa,owner:r.owner,team:r.team,year:x.year}))],
+    ['Goat','Most points for',x=>x.rows.map(r=>({value:r.pf,owner:r.owner,team:r.team,year:x.year}))],
+    ['SEC Schedule','Most points against',x=>x.rows.map(r=>({value:r.pa,owner:r.owner,team:r.team,year:x.year}))],
     ['Fantasy GOD','Highest PF − PA',x=>x.rows.map(r=>({value:num(r.pf)-num(r.pa),owner:r.owner,team:r.team,year:x.year}))],
     ['Loser','Smallest PF − PA',x=>x.rows.map(r=>({value:num(r.pf)-num(r.pa),owner:r.owner,team:r.team,year:x.year})),true],
     ['COTY','Highest Season Average Legal Lineup Efficiency',x=>x.byOwner.map(r=>({value:r.efficiency,owner:r.owner,year:x.year,format:'percent'}))],
-    ['Spectator Sport','Most Optimal Lineup Points Left Unused in a Season',x=>x.byOwner.map(r=>({value:r.unused,owner:r.owner,year:x.year}))],
-    ['Waiver Wire Warrior','Most Transactions in a Season',x=>x.byOwner.map(r=>({value:r.transactions,owner:r.owner,year:x.year,detail:'Recorded adds plus distinct trades'}))],
+    ['Spectator Sport','Most points on the bench, excluding IR',x=>x.byOwner.map(r=>({value:r.bench,owner:r.owner,year:x.year}))],
+    ['Waiver Wire Warrior','Most Transactions in a Season',x=>x.ledger.map(r=>({value:r.transactions,owner:r.owner,year:x.year,detail:'Full season · recorded adds plus distinct trades'}))],
     ['Our Guys','Most starter points from players drafted by that manager in a season',x=>x.byOwner.map(r=>({value:r.ownDraft,owner:r.owner,year:x.year}))],
     ['Moneyball','Most starter points from players not drafted by that manager',x=>x.byOwner.map(r=>({value:r.otherDraft,owner:r.owner,year:x.year}))],
     ['True Gambler','Most Starter Points from Kickers and Defense',x=>x.byOwner.map(r=>({value:r.kd,owner:r.owner,year:x.year}))],
     ["God's Favorite",'Most Opponent Missed Lineup Points',x=>x.byOwner.map(r=>({value:r.opponentUnused??r.opponentMissed,owner:r.owner,year:x.year}))],
-    ['Cheapskate','Most Starter Points from FAAB-winning Players per FAAB Dollar',x=>x.byOwner.map(r=>({value:r.cheapRatio,owner:r.owner,year:x.year}))],
-    ['Revolutionary','Most Points per Dollar Spent (FAAB + Auction)',x=>x.byOwner.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year}))],
-    ['Troubled Times','Least Points per Dollar Spent',x=>x.byOwner.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year})),true],
+    ['Cheapskate','Starter points from paid waiver claims per FAAB dollar · full season',x=>x.ledger.map(r=>({value:r.cheapRatio,owner:r.owner,year:x.year}))],
+    ['Revolutionary','Most points per dollar spent (FAAB + auction) · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year}))],
+    ['Troubled Times','Least points per dollar spent · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year})),true],
     ['Closest Matchup','Smallest margin of victory',x=>marginCandidates(x.games),true],
     ['Biggest Blowout','Largest margin of victory',x=>marginCandidates(x.games)],
-    ['Highest Scoring Week','Highest single-team score',x=>x.weeks.map(r=>({value:r.score,owner:r.owner,year:x.year,detail:`Week ${r.week} · team score`}))],
-    ['Lowest Scoring Week','Lowest single-team score',x=>x.weeks.map(r=>({value:r.score,owner:r.owner,year:x.year,detail:`Week ${r.week} · team score`})),true],
+    ['Highest Scoring Week','Highest single-team score',x=>x.weeks.map(r=>({value:r.score,owner:r.owner,year:x.year,detail:`Week ${r.week} · ${r.playoff?'Playoffs':'Regular season'}`}))],
+    ['Lowest Scoring Week','Lowest single-team score',x=>x.weeks.map(r=>({value:r.score,owner:r.owner,year:x.year,detail:`Week ${r.week} · ${r.playoff?'Playoffs':'Regular season'}`})),true],
     ['Largest Auction Purchase','Single auction bid',x=>x.purchases.map(r=>({value:r.cost,owner:r.owner,team:r.player,year:x.year,format:'money'}))]
   ];
   for(const pos of ['QB','RB','WR','TE','K','DEF']){
@@ -132,19 +196,25 @@ function unavailableReason(title,selection){
   if(year===2026)return 'Sleeper has no completed matchup or transaction data for this award yet.';
   return 'The captured source rows contain no qualifying value for this award.';
 }
-function recordsFor(selection){
-  const selected=selection==='all'?[...years,2026]:[Number(selection)];
-  const sources=selected.map(recordCandidates);
-  return recordDefinitions().map(([title,detail,fn,ascending])=>{
-    const seasonFinished=completedWeeks().length>=num(SL?.data?.league?.settings?.playoff_week_start||15)-1;
-    const eligible=selection==='all'?sources.filter(x=>x.year!==2026||seasonFinished||['Highest Scoring Week','Lowest Scoring Week','Largest Auction Purchase','Closest Matchup','Biggest Blowout'].includes(title)):sources;
-    const candidates=eligible.flatMap(fn).filter(r=>typeof r.value==='number'&&Number.isFinite(r.value));
-    candidates.sort((a,b)=>ascending?a.value-b.value:b.value-a.value);
-    const result=candidates[0];
-    if(!result)return {title,value:'Unavailable',detail:unavailableReason(title,selection)};
-    const value=result.format==='money'?dollar(result.value):result.format==='percent'?`${fmt(result.value,1)}%`:result.format==='points'?`${fmt(result.value)} pts`:fmt(result.value);
-    return {title,value,owner:result.owner,team:result.team,year:result.year,detail:result.detail||detail};
-  });
+function recordsFor(selection,phase=recordFilters.phase,rate=recordFilters.rate){
+ const selected=selection==='all'?[...years,2026]:[Number(selection)];
+ const sources=selected.map(y=>recordCandidates(y,phase));
+ const basis=['Goat','SEC Schedule','Fantasy GOD','Loser','Spectator Sport','Our Guys','Moneyball','True Gambler',"God's Favorite"];
+ return recordDefinitions().map(([title,detail,fn,ascending])=>{
+  const per=rate&&(basis.includes(title)||title.endsWith('Points · Season'));
+  const candidates=sources.flatMap(x=>fn(x).map(r=>{
+   const gp=x.rows.find(m=>m.owner===r.owner)?.games;
+   return per?{...r,gp,value:gp&&Number.isFinite(r.value)?r.value/gp:null}:r;
+  })).filter(r=>Number.isFinite(r.value));
+  candidates.sort((a,b)=>ascending?a.value-b.value:b.value-a.value);
+  const result=candidates[0];
+  if(!result)return {title,value:'Unavailable',detail:phase==='playoffs'&&!sources.some(s=>s.games.length)&&!['Cheapskate','Revolutionary','Troubled Times','Largest Auction Purchase','Waiver Wire Warrior'].includes(title)?'No completed playoff matchups.':unavailableReason(title,selection)};
+  const ties=candidates.filter(r=>Math.abs(r.value-result.value)<1e-8);
+  const value=result.format==='money'?dollar(result.value):result.format==='percent'?`${fmt(result.value,1)}%`:result.format==='points'?`${fmt(result.value)} pts`:fmt(result.value)+(per?' / game':'');
+  const label=result.detail||detail;
+  if(ties.length>1)return {title,value,owner:ties.map(r=>r.owner+' · '+r.year+(r.detail?.startsWith('Week ')?' · '+r.detail.split(' · ')[0]:'')+(r.format==='money'?' · '+r.team:'')).join(' / '),detail};
+  return {title,value,owner:result.owner,team:result.team,year:result.year,detail:label+(per?' · '+result.gp+(result.gp===1?' game':' games'):'')};
+ });
 }
 function drawRecords(){
   const root=document.getElementById('recordWall');if(!root)return;

@@ -81,7 +81,7 @@ assert.equal(run('weekRecord(recordAt(1,1))'),'1–0');
 assert.equal(run('weekRecord(recordAt(2,1))'),'0–1');
 assert.equal(run("recordsFor('all').find(x=>x.title==='Largest Auction Purchase').value"),'$75');
 assert.equal(run("recordsFor('all').find(x=>x.title==='Largest Auction Purchase').team"),'Bijan Robinson');
-assert.equal(run("recordsFor('all').find(x=>x.title==='Goat').year"),2018);
+assert.equal(run("recordsFor('all').find(x=>x.title==='Goat').year"),2021);
 run("currentPage='history';renderHistory()");assert.match(el('app').innerHTML,/Hall of Fame/);assert.equal(el('recordWall'),null);assert.match(el('app').innerHTML,/data-champion-year="2025"/);
 run("currentPage='superlatives';renderSuperlatives()");assert.match(el('recordWall').innerHTML,/Bijan Robinson/);assert.match(el('recordWall').innerHTML,/POSITION PRODUCTION/);
 assert.equal(context.window.DIRTY_DS_LINEUPS.championships['2025'].score,217.54);

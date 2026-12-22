@@ -132,7 +132,7 @@ for year,owners in summary.items():
         trades={tuple([x['date'],*sorted([owner,x.get('fromOwner','')])]) for x in ev if x['type']=='Trade'}
         s['transactions']=len(additions)+len(trades)
         paid=[x for x in additions if x.get('method')=='Waiver' and isinstance(x.get('cost'),(int,float)) and x['cost']>0]
-        s['faabKnown']=year>=2020
+        s['faabKnown']=True  # Commissioner confirmed 2018–2019 had no FAAB.
         s['faab']=sum(x['cost'] for x in paid)
         s['auction']=draft_by_owner[owner]
         s['spend']=s['auction']+s['faab'] if s['faabKnown'] else None
@@ -157,7 +157,7 @@ for year,owners in summary.items():
         s['positions']={k:round(v,2) for k,v in s['positions'].items()}
         del s['effSum'];del s['effWeeks']
 
-out=dict(seasons={str(y):list(owners.values()) for y,owners in sorted(summary.items())},meta=dict(files=files,teamWeeks=len(rows_by_key),matchups=len(games),playerWeeks=sum(len(v) for v in rows_by_key.values()),coverage={'2025':'Eight Week 17 lineups; Nick and Ben completed fifth place in Week 16','2018-2019':'FAAB bid amounts were not recorded'},incompleteOwners={'2025':[]},method='Weekly legal lineup optimization over active starters and bench; 2018 uses two QB slots, 2019 onward QB plus superflex.'))
+out=dict(seasons={str(y):list(owners.values()) for y,owners in sorted(summary.items())},meta=dict(files=files,teamWeeks=len(rows_by_key),matchups=len(games),playerWeeks=sum(len(v) for v in rows_by_key.values()),coverage={'2025':'Eight Week 17 lineups; Nick and Ben completed fifth place in Week 16','2018-2019':'FAAB was not used; auction spend only'},incompleteOwners={'2025':[]},method='Weekly legal lineup optimization over active starters and bench; 2018 uses two QB slots, 2019 onward QB plus superflex.'))
 source=ROOT/'source/weekly-player-rows.json.gz'
 with gzip.open(source,'wt',encoding='utf-8') as f:json.dump(dict(rosters=[dict(year=y,week=w,teamId=t,players=rs) for (y,w,t),rs in sorted(rows_by_key.items())],games=list(games.values())),f,separators=(',',':'))
 output=ROOT/'public/data/award-data.js'

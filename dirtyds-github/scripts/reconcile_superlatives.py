@@ -131,11 +131,15 @@ for meta in H['league']:
   row.update({k:both[k] for k in ['ownDraft','otherDraft','unused','opponentUnused','efficiency','cheapPoints']})
   row['positions']={('DST' if k=='DEF' else k):v for k,v in both['positions'].items()}
   row['cheapRatio']=row['cheapPoints']/row['faab'] if row['faab'] else None
+  if y<=2019:
+   assert row['faab']==0
+   row.update(faabKnown=True,spend=row['auction'],pointsPerDollar=row['starterPoints']/row['auction'] if row['auction'] else None)
 assert seen==set(rosters)
 for r in H['records']:
  if r['title'] in ('Most Points · Regular Season','Fewest Points · Regular Season'):
   t=(max if r['title'].startswith('Most') else min)(regular,key=lambda x:x['pf'])
   r.update(owner=t['owner'],team=t['team'],year=t['year'],value=t['pf'])
 save(data/'history-data.js','DIRTY_DS_HISTORY',H)
+A['meta']['coverage']['2018-2019']='FAAB was not used; auction spend only'
 save(data/'award-data.js','DIRTY_DS_AWARDS',A)
 print(len(seen),'team-weeks reconciled')

@@ -168,15 +168,15 @@ function recordDefinitions(){
     ['Fantasy GOD','Highest PF − PA',x=>x.rows.map(r=>({value:num(r.pf)-num(r.pa),owner:r.owner,team:r.team,year:x.year}))],
     ['Loser','Smallest PF − PA',x=>x.rows.map(r=>({value:num(r.pf)-num(r.pa),owner:r.owner,team:r.team,year:x.year})),true],
     ['COTY','Highest Season Average Legal Lineup Efficiency',x=>x.byOwner.map(r=>({value:r.efficiency,owner:r.owner,year:x.year,format:'percent'}))],
-    ['Spectator Sport','Most points on the bench, excluding IR',x=>x.byOwner.map(r=>({value:r.bench,owner:r.owner,year:x.year}))],
+    ['Spectator Sport','Most points left unused in a legal lineup',x=>x.byOwner.map(r=>({value:r.unused,owner:r.owner,year:x.year}))],
     ['Waiver Wire Warrior','Most Transactions in a Season',x=>x.ledger.map(r=>({value:r.transactions,owner:r.owner,year:x.year,detail:'Full season · recorded adds plus distinct trades'}))],
     ['Our Guys','Most starter points from players drafted by that manager in a season',x=>x.byOwner.map(r=>({value:r.ownDraft,owner:r.owner,year:x.year}))],
     ['Moneyball','Most starter points from players not drafted by that manager',x=>x.byOwner.map(r=>({value:r.otherDraft,owner:r.owner,year:x.year}))],
     ['True Gambler','Most Starter Points from Kickers and Defense',x=>x.byOwner.map(r=>({value:r.kd,owner:r.owner,year:x.year}))],
     ["God's Favorite",'Most Opponent Missed Lineup Points',x=>x.byOwner.map(r=>({value:r.opponentUnused??r.opponentMissed,owner:r.owner,year:x.year}))],
     ['Cheapskate','Starter points from paid waiver claims per FAAB dollar · full season',x=>x.ledger.map(r=>({value:r.cheapRatio,owner:r.owner,year:x.year}))],
-    ['Revolutionary','Most points per dollar spent (FAAB + auction) · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year}))],
-    ['Troubled Times','Least points per dollar spent · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year})),true],
+    ['Revolutionary','Most points per dollar spent (FAAB + auction) · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year,...(x.year<=2019?{detail:'Starter points per auction dollar · full season · no FAAB'}:{})}))],
+    ['Troubled Times','Least points per dollar spent · full season',x=>x.ledger.map(r=>({value:r.pointsPerDollar,owner:r.owner,year:x.year,...(x.year<=2019?{detail:'Starter points per auction dollar · full season · no FAAB'}:{})})),true],
     ['Closest Matchup','Smallest margin of victory',x=>marginCandidates(x.games),true],
     ['Biggest Blowout','Largest margin of victory',x=>marginCandidates(x.games)],
     ['Highest Scoring Week','Highest single-team score',x=>x.weeks.map(r=>({value:r.score,owner:r.owner,year:x.year,detail:`Week ${r.week} · ${r.playoff?'Playoffs':'Regular season'}`}))],
@@ -191,7 +191,7 @@ function recordDefinitions(){
 }
 function unavailableReason(title,selection){
   const year=Number(selection);
-  if([2018,2019].includes(year)&&['Cheapskate','Revolutionary','Troubled Times'].includes(title))return 'The 2018–2019 Yahoo transaction export has no winning FAAB dollar amounts, so this dollar-based award cannot be verified.';
+  if([2018,2019].includes(year)&&title==='Cheapskate')return 'Not applicable: Dirty D did not use FAAB in 2018–2019.';
   if(title==='Cheapskate')return 'No positive-dollar winning FAAB claim with a recorded starter game is available for this selection.';
   if(year===2026)return 'Sleeper has no completed matchup or transaction data for this award yet.';
   return 'The captured source rows contain no qualifying value for this award.';

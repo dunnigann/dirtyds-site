@@ -1,7 +1,7 @@
 /* Retriable, timestamped data bridge. No playoff calculations. */
 (() => {
  'use strict';
- const LEAGUE_ID='1388389962587590656',API='https://api.sleeper.app/v1',DAY=86400000;
+ const LEAGUE_ID=LeagueRules.seasons[LeagueRules.current].key,API='https://api.sleeper.app/v1',DAY=86400000;
  const data={league:null,users:[],rosters:[],players:{},state:null,drafts:[],picks:[],weeks:{},transactions:{},stats:{},projections:{},rosProjections:{},snapshots:{},winnerBracket:[],nflGames:{},season:'2026',feeds:{},updatedAt:0};
  const clock={},pending=new Map();let readyPromise=null,refreshPromise=null,proxy=null,seedFinalWeek=null;
  const cacheKey=p=>'dirtyds-v6:'+p;
@@ -22,7 +22,24 @@
  function slimStats(raw){const keys=new Set([...Object.keys(data.league?.scoring_settings||{}),'gp','fgm_50p','fgmiss','fgmiss_0_19','fgmiss_20_29','fgmiss_30_39','fgmiss_40_49','fgmiss_50p']);return Object.fromEntries(Object.entries(normalizeMap(raw)).filter(([id])=>/^[A-Z]{2,3}$/.test(id)||['QB','RB','WR','TE','K'].includes(data.players[id]?.position)).map(([id,row])=>[id,Object.fromEntries(Object.entries(row.stats||row).filter(([k,v])=>keys.has(k)&&v!==null&&Number.isFinite(Number(v))))]).filter(([,row])=>Object.keys(row).some(k=>k!=='gp')));}
  function currentWeek(){return Math.max(1,Math.min(18,Number(data.state?.season===data.season?data.state?.week:data.league?.settings?.leg)||1));}
  const finalized=w=>Number(w)<=Number(data.league?.settings?.last_scored_leg||0);
- async function getWeek(w,force=false){w=Number(w);if(!Number.isInteger(w)||w<1||w>18)throw new Error('Invalid week');const ttl=finalized(w)?21600000:45000;if(!force&&data.weeks[w]&&Date.now()-(clock['w'+w]||0)<ttl)return data.weeks[w];data.weeks[w]=await json(`league/${LEAGUE_ID}/matchups/${w}`,ttl,force);clock['w'+w]=Date.now();captureSnapshot(w);return data.weeks[w];}
+ async function getWeek(w,force=false){w=Number(w);if(!Number.isInteger(w)||w<1||w>18)throw new Error('Invalid week');const ttl=finalized(w)?21600000:45000;if(!force&&data.weeks[w]&&Date.now()-(clock['w'+w]||0)<ttl)return data.weeks[w];const next=await json(`league/${LEAGUE_ID}/matchups/${w}`,ttl,force);
+ if(finalized(w)&&data.league?.league_id===LEAGUE_ID){
+  const {cents,check}=LeagueEngine,seen=new Set(),teams=new Set(),pairs=new Map();
+  for(const t of next){
+   if(!t.matchup_id)continue;
+   check(!teams.has(t.roster_id),'Repeated roster');teams.add(t.roster_id);
+   pairs.set(t.matchup_id,(pairs.get(t.matchup_id)||0)+1);
+   let points=0;
+   for(const [i,id] of t.starters.entries()){
+    if(!id||id==='0')continue;
+    const value=cents(t.starters_points?.[i]??t.players_points?.[id]);
+    check(!seen.has(id)&&value!=null,'Missing or duplicate start');seen.add(id);points+=value;
+   }
+   check(points===cents(t.points),'Incomplete starter totals: Week '+w);
+  }
+  check(pairs.size&&[...pairs.values()].every(n=>n===2)&&(w>=data.league.settings.playoff_week_start||teams.size===data.rosters.length),'Incomplete matchups');
+ }
+ data.weeks[w]=next;clock['w'+w]=Date.now();captureSnapshot(w);return data.weeks[w];}
  async function getProjections(w,force=false){w=Number(w);if(!force&&data.projections[w]&&Date.now()-(clock['p'+w]||0)<900000)return data.projections[w];try{data.projections[w]=await json(`projections/nfl/regular/${data.season}/${w}`,900000,force,slimStats);clock['p'+w]=Date.now();}catch{delete data.projections[w];}return data.projections[w]||{};}
  async function getROSProjections(force=false){try{data.rosProjections=await json(`projections/nfl/regular/${data.season}`,DAY,force,slimStats);}catch{}return data.rosProjections;}
  async function getTransactions(w,force=false){w=Number(w);if(w<0||w>18||!Number.isInteger(w))throw new Error('Invalid transaction week');const ttl=w<currentWeek()?21600000:60000;if(!force&&data.transactions[w]&&Date.now()-(clock['t'+w]||0)<ttl)return data.transactions[w];data.transactions[w]=await json(`league/${LEAGUE_ID}/transactions/${w}`,ttl,force);clock['t'+w]=Date.now();return data.transactions[w];}

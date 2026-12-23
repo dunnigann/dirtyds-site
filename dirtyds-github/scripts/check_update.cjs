@@ -15,8 +15,12 @@ const picks=[{player_id:'9509',roster_id:1,metadata:{amount:'75'},is_keeper:fals
 const weeks={1:[{roster_id:1,matchup_id:1,points:30,players:['9509'],starters:['9509'],players_points:{'9509':30}},{roster_id:2,matchup_id:1,points:20,players:['4984'],starters:['4984'],players_points:{'4984':20}}],2:[{roster_id:1,matchup_id:1,points:0,players:[],starters:[]},{roster_id:2,matchup_id:1,points:0,players:[],starters:[]}]};
 const SL={data:{users,rosters,league,picks,state:{week:2},players,weeks,transactions:{},projections:{},rosProjections:{},stats:{},snapshots:{},nflGames:{}},loadHistory:async()=>{},loadStats:async()=>{},currentWeek(){return 2},roster(id){return rosters.find(x=>x.roster_id==id)},rosterUser(r){return users.find(x=>x.user_id==r?.owner_id)},managerName(r){return this.rosterUser(r)?.display_name||''},teamName(r){let u=this.rosterUser(r);return u?.metadata?.team_name||u?.display_name||''},player(id){return players[id]||{full_name:`Player ${id}`,position:''}},fullName(id){return this.player(id).full_name},headshot(){return ''},pickPlayerId(p){return String(p.player_id)},pickCost(p){return p.metadata?.amount==null?null:Number(p.metadata.amount)},scoreDetails(){return {points:0,approximate:false}},projectionPoints(){return 0},statPoints(){return 0},ready:Promise.resolve()};
 context.window.DIRTY_DS_LIVE=SL;
-for(const file of ['football-model','core','home','season','rankings','playoffs','transactions','matchups','archive','history-statistics','history-pages','players','teams','draft','league','auction-ledger','auction-insights'])vm.runInContext(fs.readFileSync(path.join(root,'public/assets/js',file+'.js'),'utf8'),context);
+for(const file of ['rulebook','engine','records','bridge','history-lab','football-model','core','home','season','rankings','playoffs','transactions','matchups','archive','history-statistics','history-pages','players','teams','draft','league','auction-ledger','auction-insights'])vm.runInContext(fs.readFileSync(path.join(root,'public/assets/js',file+'.js'),'utf8'),context);
 const run=code=>vm.runInContext(code,context);
+const checked=context.LeagueBridge.years.map(y=>context.LeagueEngine.season(JSON.parse(fs.readFileSync(path.join(root,'public/data/league/'+y+'.json')))));
+context.LeagueBridge.get=async y=>checked.filter(s=>y==='all'||s.year==y);
+context.recordsFor=y=>context.LeagueRecords.defs.map(d=>context.LeagueRecords.board(checked.filter(s=>y==='all'||s.year==y),d,'regular',false).card);
+(async()=>{
 const {summarize,matchupMargin,combine}=require('../public/assets/js/history-statistics.js');
 const fixtureYear=2025;
 const game=(week,a,aScore,b,bScore)=>({year:fixtureYear,week,a:{id:a,owner:a,score:aScore},b:{id:b,owner:b,score:bScore}});
@@ -83,7 +87,7 @@ assert.equal(run("recordsFor('all').find(x=>x.title==='Largest Auction Purchase'
 assert.equal(run("recordsFor('all').find(x=>x.title==='Largest Auction Purchase').team"),'Bijan Robinson');
 assert.equal(run("recordsFor('all').find(x=>x.title==='Goat').year"),2021);
 run("currentPage='history';renderHistory()");assert.match(el('app').innerHTML,/Hall of Fame/);assert.equal(el('recordWall'),null);assert.match(el('app').innerHTML,/data-champion-year="2025"/);
-run("currentPage='superlatives';renderSuperlatives()");assert.match(el('recordWall').innerHTML,/Bijan Robinson/);assert.match(el('recordWall').innerHTML,/POSITION PRODUCTION/);
+run("currentPage='superlatives';renderSuperlatives()");await new Promise(resolve=>setImmediate(resolve));assert.match(el('recordWall').innerHTML,/Bijan Robinson/);assert.match(el('recordWall').innerHTML,/Position Records/);
 assert.equal(context.window.DIRTY_DS_LINEUPS.championships['2025'].score,217.54);
 assert.equal(context.window.DIRTY_DS_LINEUPS.championships['2025'].starters.find(p=>p.name==='Derrick Henry').points,45.6);
 const oldWeek2=weeks[2];
@@ -134,7 +138,7 @@ for(const [manager,clubs] of Object.entries(context.window.DD_LEDGER.starts)){
 assert.equal(run("AuctionInsights.facts(AuctionInsights.book().rows).length"),10);
 assert.equal(run("AuctionInsights.book().rows.filter(r=>r.name==='Lamar Jackson'&&r.college==='Louisville'&&r.owner==='James').length"),8);
 assert.match(el('modalContent').innerHTML,/Most started players/);assert.match(el('modalContent').innerHTML,/Final place: 1st/);assert.match(el('modalContent').innerHTML,/ PA/);
-assert.notEqual(run("recordsFor('all').find(x=>x.title==='COTY').value"),'Unavailable');assert.equal(run("recordsFor('2018').find(x=>x.title==='Cheapskate').value"),'Unavailable');assert.notEqual(run("recordsFor('2024').find(x=>x.title==='Least RB Points · Season').value"),'Unavailable');assert.equal(run("recordDefinitions().some(x=>['Daddy Warbucks','Storage Wars','Turtling'].includes(x[0]))"),false);
+assert.notEqual(run("recordsFor('all').find(x=>x.title==='COTY').value"),'Unavailable');assert.equal(run("recordsFor('2018').find(x=>x.title==='Cheapskate').value"),'N/A');assert.notEqual(run("recordsFor('2024').find(x=>x.title==='Least RB Points · Season').value"),'Unavailable');assert.equal(run("LeagueRecords.defs.map(d=>[d.title]).some(x=>['Daddy Warbucks','Storage Wars','Turtling'].includes(x[0]))"),false);
 for(const year of [2018,2019,2020,2021,2022,2023,2024,2025,2026])for(const title of ['Closest Matchup','Biggest Blowout','Highest Scoring Week','Lowest Scoring Week'])assert.notEqual(run(`recordsFor('${year}').find(x=>x.title==='${title}').value`),'Unavailable',`${year}: ${title}`);
 run("currentPage='season2026';liveWeek=1;drawSeason2026()");assert.doesNotMatch(el('app').innerHTML,/id="livePowerRankings"/);
 run("currentPage='power';app.innerHTML='<div id=livePowerContent></div>';powerView='jack';powerWeek=3;drawPowerRankings()");assert.match(el('livePowerContent').innerHTML,/Drake London/);
@@ -158,3 +162,5 @@ run("currentPage='transactions';transactionWeek=1;drawTransactionsPage()");asser
 run('transactionWeek=2;drawTransactionMoves(completedTransactions().filter(t=>t.type!==\'trade\'))');assert.match(el('txMoveResults').innerHTML,/Free agent/);
 dom.window.close();
 console.log('PASS: archive, season records, keeper precedence, transactions, teams and profiles');
+
+})().catch(e=>{console.error(e);process.exitCode=1});

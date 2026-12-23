@@ -13,21 +13,21 @@ function drawTeamsPage(hasLive=true){
   const card=owner=>{
     const x=byOwner[owner],profile=D.owners[owner],history=years.flatMap(y=>(H.standings?.[String(y)]||[]).filter(r=>r.owner===owner));
     const oldW=history.reduce((n,r)=>n+num(r.w),0),oldL=history.reduce((n,r)=>n+num(r.l),0);
-    const currentRecord=x?recordAt(x.r.roster_id,Math.max(...completedWeeks(),0)):{w:0,l:0};
+    const currentRecord=x?recordAt(x.r.roster_id,LeagueEngine.rule(LeagueRules.current).playoffStart-1):{w:0,l:0};
     return `<button class="team-card ${owner==='Hunter'?'alumni':''}" data-manager="${e(owner)}"><div class="team-photo">${franchiseLogo(owner)?`<img src="${franchiseLogo(owner)}" alt="" loading="lazy">`:`<div class="team-initials">${e(initials(owner))}</div>`}</div><div class="team-body"><div class="team-name">${e(owner)}</div><div class="team-franchise">${e(x?.team||profile.currentTeam)}</div><div class="team-record"><strong>${oldW+currentRecord.w}–${oldL+currentRecord.l}</strong><span>Reg. season</span></div></div></button>`;
   };
   app.innerHTML=`<div class="page">${pageHeading('Teams')}<section class="section"><div class="wrap">${heading('CURRENT MANAGERS','The franchises.')}<div class="team-grid">${(D.ownerOrder||[]).filter(owner=>owner!=='Hunter').map(card).join('')}</div></div></section><section class="section alt"><div class="wrap">${heading('HISTORICAL MANAGERS','Past members of the league.')}<div class="team-grid">${card('Hunter')}</div></div></section></div>`;
   document.querySelectorAll('[data-manager]').forEach(b=>b.onclick=()=>showManager(b.dataset.manager));wireImageFallback(app);
 }
 function managerFinalPlace(owner,year){
-  if(year===2026)return 'In progress';
+  if(year===LeagueRules.current)return 'In progress';
   const row=(H.standings?.[String(year)]||[]).find(r=>r.owner===owner),place=Number(row?.finalPlace);
   return place?`${place}${place===1?'st':place===2?'nd':place===3?'rd':'th'}`:'—';
 }
 function managerMostStarted(owner){
   const entries=new Map();
   for(const p of L?.managerLeaders?.[owner]||[])entries.set(norm(p.name),{...p});
-  for(const p of seasonPlayerRows(2026)){
+  for(const p of seasonPlayerRows(LeagueRules.current)){
     if(p.owner!==owner||['K','DEF'].includes(p.position))continue;
     const key=norm(p.player),value=entries.get(key)||{name:p.player,starts:0,points:0};
     value.starts+=p.starts;value.points+=p.points;entries.set(key,value);
@@ -45,8 +45,11 @@ function managerSeasonTotals(owner,year,fallback){
 }
 function showManager(owner){
   const p=D.owners[owner],r=liveTeams().find(x=>x.manager===owner),history=years.flatMap(y=>(H.standings?.[String(y)]||[]).filter(x=>x.owner===owner));
-  const current=r?recordAt(r.r.roster_id,Math.max(...completedWeeks(),0)):null;
-  const rows=[...(current?[{year:2026,team:r.team,...current}]:[]),...history.map(x=>({...x,...managerSeasonTotals(owner,x.year,x)}))];
+  const last=Math.max(...completedWeeks(),0);
+  const regular=r?recordAt(r.r.roster_id,Math.min(last,LeagueEngine.rule(LeagueRules.current).playoffStart-1)):null;
+  const totals=r?recordAt(r.r.roster_id,last):null;
+  const current=r?{...regular,pf:totals.pf,pa:totals.pa}:null;
+  const rows=[...(current?[{year:LeagueRules.current,team:r.team,...current}]:[]),...history.map(x=>({...x,...managerSeasonTotals(owner,x.year,x)}))];
   const leaders=managerMostStarted(owner);
   const finishes=history.map(row=>Number(row.finalPlace)).filter(n=>n>0);
   const averageFinish=finishes.length?(finishes.reduce((a,b)=>a+b,0)/finishes.length).toFixed(2):'—';

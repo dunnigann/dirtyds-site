@@ -7,12 +7,12 @@ const backdrop=document.getElementById('modalBackdrop'), modalContent=document.g
 let years=(H?.league||[]).map(x=>Number(x.year)).sort((a,b)=>b-a);
 let currentPage='home', liveWeek=1, matchMode='dirtyds', matchIndex=0, powerView='analyst', powerWeek=14, transactionWeek=0, transactionFetchErrors=0,routeGeneration=0;
 let archiveMatchYear=2025, archiveMatchWeek=17;
-let seasonYear=2026, playerSearch='', playerPos='ALL', playerOwner='ALL', playerSort='points', playerLimit=40, playerTopPos='QB';
-let draftYear=2026, draftPos='ALL', draftOwner='ALL', draftKind='ALL', h2hScope='all', recordYear='all', detailYear='all';
+let seasonYear=LeagueRules.current, playerSearch='', playerPos='ALL', playerOwner='ALL', playerSort='points', playerLimit=40, playerTopPos='QB';
+let draftYear=LeagueRules.current, draftPos='ALL', draftOwner='ALL', draftKind='ALL', h2hScope='all', recordYear='all', detailYear='all';
 const nflCache={};
-const optimalCache=new Map();
+
 const managerHandles={zwack12:'Ben',zwack:'Ben',mrwick:'James',bdunnigan:'Brent',jwosman1981:'Jeff',jdunnigan:'Jack',vincat:'Vinny',iamfritz:'Fritz',nickmo2699:'Nick',tymid02:'Tyler',rocknflow:'Jake',dcorello:'Dan',gryf6:'Bobby'};
-const managerIds={"466440358671151104": "James", "607004933086052352": "Jake", "729555035901534208": "Fritz", "1060045335881457664": "Jack", "1388342142245572608": "Dan", "1388389695032938496": "Vinny", "1388890524814966784": "Bobby", "1388895706860777472": "Nick", "1388907771327451136": "Tyler", "1389748221072384001": "Brent", "1389752255158177792": "Ben", "1393744257201750016": "Jeff"};
+const managerIds=LeagueEngine.rule(LeagueRules.current).owners;
 function canonicalUser(u){return managerIds[String(u?.user_id)]||managerHandles[String(u?.display_name||u?.username||'').toLowerCase()]||managerHandles[String(u?.username||'').toLowerCase()]||null;}
 function canonicalManager(roster){return canonicalUser(SL?.rosterUser(roster));}
 function identityAtWeek(rosterId,week=liveWeek){
@@ -32,10 +32,11 @@ function recordAt(rosterId,week){
     const pair=matchupGroups(w).find(g=>g.some(x=>num(x.roster_id)===num(rosterId)));
     if(!pair)continue;
     const a=pair.find(x=>num(x.roster_id)===num(rosterId)),b=pair.find(x=>x!==a);
-    record.pf+=num(a.points);record.pa+=num(b.points);
-    if(num(a.points)>num(b.points))record.w++;else if(num(a.points)<num(b.points))record.l++;else record.t++;
+    const left=LeagueEngine.cents(a.custom_points??a.points),right=LeagueEngine.cents(b.custom_points??b.points);
+    record.pf+=left;record.pa+=right;
+    if(left>right)record.w++;else if(left<right)record.l++;else record.t++;
   }
-  return record;
+  record.pf/=100;record.pa/=100;return record;
 }
 const weekRecord=x=>`${x.w}–${x.l}${x.t?`–${x.t}`:''}`;
 
@@ -196,7 +197,7 @@ function weeklyBenchSlots(row,week){
   const reserve=new Set([...(roster?.reserve||[]),...(roster?.taxi||[])].map(String));
   const starters=new Set((row.starters||[]).map(String));
   const nonStarters=[...new Set((row.players||[]).filter(Boolean).map(String))].filter(id=>id!=='0'&&!starters.has(id));
-  const confirmed=(String(data.season||2026)==='2026'?confirmedBench2026[week]?.[id]:null)||[];
+  const confirmed=(Number(data.season||2026)===2026&&week<=LeagueEngine.rule(2026).benchConfirmedThrough?confirmedBench2026[week]?.[id]:null)||[];
   return {
     benchKnown,
     benchIds:nonStarters.filter(p=>benchKnown?!reserve.has(p):confirmed.includes(p)),
@@ -238,7 +239,7 @@ function teamHeader(team,score,bottom=false,subtitle=''){
 }
 function liveWeekButtons(onClickName=''){
   const current=SL?.currentWeek?.()||liveWeek;
-  return `<div class="z-weekbar" aria-label="2026 week"><span>2026</span>${Array.from({length:current},(_,i)=>i+1).map(w=>`<button data-live-week="${w}" class="${w===liveWeek?'active':''}" aria-pressed="${w===liveWeek}">Week ${w}</button>`).join('')}</div>`;
+  return `<div class="z-weekbar" aria-label="${LeagueRules.current} week"><span>${LeagueRules.current}</span>${Array.from({length:current},(_,i)=>i+1).map(w=>`<button data-live-week="${w}" class="${w===liveWeek?'active':''}" aria-pressed="${w===liveWeek}">Week ${w}</button>`).join('')}</div>`;
 }
 function bindLiveWeekButtons(callback){
   document.querySelectorAll('[data-live-week]').forEach(b=>b.onclick=async()=>{liveWeek=Number(b.dataset.liveWeek);matchIndex=0;syncRoute();await SL.getWeek(liveWeek).catch(()=>[]);await SL.getProjections(liveWeek).catch(()=>({}));callback();});
@@ -267,11 +268,11 @@ function routeHash(){
 }
 function syncRoute(){updateNavActive();history.replaceState(null,'',routeHash());if(typeof lastHandledHash!=='undefined')lastHandledHash=location.hash;}
 function readRoute(){
- const [page,query]=(location.hash||'#home').slice(1).split('?'),q=new URLSearchParams(query||''),validYear=value=>Number(value)>=2018&&Number(value)<=2026?Number(value):2026;
+ const [page,query]=(location.hash||'#home').slice(1).split('?'),q=new URLSearchParams(query||''),validYear=value=>LeagueBridge.years.includes(Number(value))?Number(value):LeagueRules.current;
  if(q.has('week')){const week=Math.max(0,Math.min(18,Number(q.get('week'))||0));if(page==='transactions')transactionWeek=week;else liveWeek=Math.max(1,week);}
  if(q.has('game'))matchIndex=Math.max(0,Number(q.get('game'))||0);
  matchMode=q.get('mode')==='nfl'?'nfl':'dirtyds';
- if(page==='matchups'){if(q.has('archiveYear'))archiveMatchYear=Math.min(2025,validYear(q.get('archiveYear')));if(q.has('archiveWeek'))archiveMatchWeek=Math.max(1,Math.min(18,Number(q.get('archiveWeek'))||17));}
+ if(page==='matchups'){if(q.has('archiveYear'))archiveMatchYear=Math.min(LeagueBridge.years[1],validYear(q.get('archiveYear')));if(q.has('archiveWeek'))archiveMatchWeek=Math.max(1,Math.min(18,Number(q.get('archiveWeek'))||17));}
  if(page==='power'){powerView=q.get('author')==='jack'?'jack':'analyst';powerWeek=normalizePowerWeek(powerView,q.get('week'));}
  if(page==='seasons')seasonYear=q.has('year')?validYear(q.get('year')):2026;
  if(page==='history')h2hScope=['regular','playoffs'].includes(q.get('scope'))?q.get('scope'):'all';
@@ -282,7 +283,7 @@ function readRoute(){
  return page;
 }
 async function go(page,{restore=false}={}){
- const routes={home:renderHome,season2026:renderSeason2026,power:renderPowerPage,playoffs:renderPlayoffs,transactions:renderTransactions,matchups:renderMatchups,seasons:renderSeasons,history:renderHistory,superlatives:renderSuperlatives,'history-stats':renderDetailedStatistics,players:renderPlayers,teams:renderTeams,draft:renderDraft};
+ const routes={home:renderHome,season2026:renderSeason2026,power:renderPowerPage,playoffs:renderPlayoffs,transactions:renderTransactions,matchups:renderMatchups,seasons:renderSeasons,history:renderHistory,timeMachine:()=>LeagueLab.mount('timeMachine'),tradeTrees:()=>LeagueLab.mount('tradeTrees'),superlatives:renderSuperlatives,'history-stats':renderDetailedStatistics,players:renderPlayers,teams:renderTeams,draft:renderDraft};
  if(currentPage==='home')unmountHome();
  if(!routes[page])page='home';const generation=++routeGeneration,requestedPlayer=restore?new URLSearchParams(location.hash.split('?')[1]||'').get('player'):null;currentPage=page;app.dataset.route=page;if(!backdrop.hidden)closeModal({clearRoute:!restore});
  updateNavActive();setMobileMenu(false);
@@ -293,11 +294,11 @@ async function go(page,{restore=false}={}){
  }
  if(!restore&&page==='transactions')transactionWeek=SL?.data?.league?SL.currentWeek():null;
  if(!restore){history.pushState(null,'',routeHash());if(typeof lastHandledHash!=='undefined')lastHandledHash=location.hash;}
- const titles={home:'Dirty D’s',season2026:'Weekly Recap',power:'Power Rankings',playoffs:'Playoff Predictor',seasons:'All Seasons',draft:'Draft Central',history:'Hall of Fame',superlatives:'Superlatives','history-stats':'Detailed Statistics'};
+ const titles={home:'Dirty D’s',season2026:'Weekly Recap',power:'Power Rankings',playoffs:'Playoff Predictor',seasons:'All Seasons',draft:'Draft Central',history:'Hall of Fame',timeMachine:'Time Machine',tradeTrees:'Trade Trees',superlatives:'Superlatives','history-stats':'Detailed Statistics'};
  app.innerHTML=liveLoading(titles[page]||page[0].toUpperCase()+page.slice(1));
  try{
-  if(['matchups','seasons','history','superlatives','history-stats','players','teams','draft'].includes(page)){
-   const archiveYears=page==='matchups'?[archiveMatchYear]:['superlatives','teams'].includes(page)?[2018,2019,2020,2021,2022,2023,2024,2025]:page==='seasons'&&seasonYear!==2026?[seasonYear]:[];
+  if(['matchups','seasons','history','history-stats','players','teams','draft'].includes(page)){
+   const archiveYears=page==='matchups'?[archiveMatchYear]:page==='teams'?LeagueBridge.years.slice(1):page==='seasons'&&seasonYear!==2026?[seasonYear]:[];
    await ensureArchive({players:['superlatives','players','teams'].includes(page),years:archiveYears,historyStatistics:page==='history-stats'});
   }
   if(generation!==routeGeneration)return;

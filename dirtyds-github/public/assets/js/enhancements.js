@@ -21,12 +21,16 @@ async function refreshPage(manual=false){
    refreshPlayerHistory(playerHistory);
    return;
   }
-  if(currentPage!==page||!backdrop.hidden)return;
+  if(currentPage!==page||!backdrop.hidden||document.querySelector('#league-dialog[open]'))return;
+  if(['tradeTrees','timeMachine'].includes(page)){
+   if(manual)await LeagueLab.mount(page);
+   return;
+  }
   if(!location.hash.includes('week='))liveWeek=SL.currentWeek();else liveWeek=week;
   if(page==='matchups'){await SL.getWeek(liveWeek,manual);await SL.getNflGames(liveWeek,manual);if(currentPage===page)await drawLiveMatchups();}
   if(['history','superlatives','history-stats'].includes(page)){
    await SL.loadHistory();
-   if(page==='history-stats')await SL.loadWinnerBracket();
+   if(page==='history-stats'){await SL.loadWinnerBracket();await LeagueBridge.get(detailYear);}
    if(currentPage===page){if(page==='history'){drawH2H();await refreshTradeGrid();}else if(page==='superlatives')drawRecords();else{liveHistoryStatus='ready';drawDetailedStatistics();}}
   }
   if(page==='season2026'&&backdrop.hidden)drawSeason2026();

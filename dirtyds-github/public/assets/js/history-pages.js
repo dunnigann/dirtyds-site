@@ -2,7 +2,7 @@
 const historyStatistics=window.DIRTY_DS_HISTORY_STATS;
 const historyPoints=points=>fmt(points/100);
 const hallBanner=c=>`<button class="banner" type="button" data-champion-year="${Number(c.year)}" aria-label="Show ${e(c.year)} champion starting lineup"><span class="banner-year">${e(c.year)}</span><span class="banner-team">${e(c.team)}</span><span class="banner-owner">${e(c.owner)}</span><span class="banner-record">${e(c.record)}</span></button>`;
-const historyScopes=(attr,label,selected)=>`<div class="dd-season-bar record-year-bar history-scopes" role="group" aria-label="${label}">${['all',2026,...years].map(y=>`<button type="button" data-${attr}="${y}" class="${String(y)===selected?'active':''}" aria-pressed="${String(y)===selected}">${y==='all'?'All Time':y}</button>`).join('')}</div>`;
+const historyScopes=(attr,label,selected)=>`<div class="dd-season-bar record-year-bar history-scopes" role="group" aria-label="${label}">${['all',...LeagueBridge.years].map(y=>`<button type="button" data-${attr}="${y}" class="${String(y)===selected?'active':''}" aria-pressed="${String(y)===selected}">${y==='all'?'All Time':y}</button>`).join('')}</div>`;
 const historySlot=slot=>({'W/R/T':'FLEX','Q/WR/T':'SUPERFLEX','Q/W/R/T':'SUPERFLEX','SUPER_FLEX':'SUPERFLEX',BN:'Bench'})[slot]||slot;
 let liveHistoryStatus='loading';
 
@@ -64,13 +64,7 @@ function renderSuperlatives(){
  app.innerHTML=`<div class="page">${pageHeading('Superlatives')}<section class="section"><div class="wrap">${historyScopes('record-year','Superlatives season',recordYear)}${recordFilters.markup('dd-season-bar history-scopes')}<div id="recordWall"></div></div></section></div>`;
  document.querySelectorAll('[data-record-year]').forEach(b=>b.onclick=()=>{recordYear=b.dataset.recordYear;syncRoute();drawRecords();});
  recordFilters.bind(app,drawRecords);
- drawRecords();ensureLive().then(async()=>{
-  if(currentPage!=='superlatives')return;
-  drawRecords();
-  if(!SL.getTransactions)return;
-  await Promise.allSettled(Array.from({length:SL.currentWeek()+1},(_,i)=>SL.getTransactions(i)));
-  if(currentPage==='superlatives')drawRecords();
- }).catch(()=>{});
+ drawRecords();
 }
 
 function historyList(title,rows,{auction=false}={}){
@@ -98,7 +92,7 @@ function historyCoverage(stats){
  else if(archived.length)notes.push(`${archived[0].year}: ${archived[0].matchupWeeks} weeks of completed matchups and ${archived[0].lineupWeeks} weeks of verified lineups.`);
  if(detailYear==='all'||detailYear==='2026'){
   if(current?.lastWeek){
-   const complete=current.lastWeek>=17&&current.lineupGaps.length===0;
+   const complete=current.lastWeek>=LeagueEngine.rule(current.year).playoffStart+2&&current.lineupGaps.length===0;
    notes.push(`2026 through Week ${current.lastWeek}${complete?'.':' (season in progress).'}`);
    if(current.lineupGaps.length)notes.push(`Starter lineups missing for Week(s) ${current.lineupGaps.join(', ')}.`);
    const confirmed=Object.entries(current.benchConfirmations||{});
@@ -113,11 +107,16 @@ function historyCoverage(stats){
  }
  return notes.join(' ');
 }
-function drawDetailedStatistics(){
+async function drawDetailedStatistics(){
  const target=document.getElementById('historyDetails');if(!target)return;
+ const token=target.request={};
+ let verified=LeagueBridge.snapshot(detailYear);
+ if(!verified||detailYear==='all'||+detailYear===LeagueRules.current)try{verified=await LeagueBridge.get(detailYear)}catch{}
+ if(!target.isConnected||target.request!==token)return;
  const seasons={...window.DIRTY_DS_HISTORY_SUMMARY};
  if(detailYear==='all'||detailYear==='2026')seasons[2026]=currentHistoryStatistics();
  const stats=historyStatistics.combine(detailYear==='all'?Object.values(seasons):[seasons[detailYear]].filter(Boolean));
+ if(verified)LeagueLab.enrich(stats,verified);
  target.innerHTML=`
    <p class="history-coverage">${e(historyCoverage(stats))}</p>
    <div class="history-postseason-grid">${historyPlayoffList('Top-6 PF, Missed Playoffs',stats.missedTopPF,stats.coverage.some(c=>c.fieldReady))}${historyPlayoffList('Bottom-6 PF, Made Playoffs',stats.qualifiedBottomPF,stats.coverage.some(c=>c.fieldReady))}${historyAccolades(stats.accolades)}</div>

@@ -1,12 +1,15 @@
 import {DurableObject} from 'cloudflare:workers';
+import './public/assets/js/rulebook.js';
+import './public/assets/js/engine.js';
 import './public/assets/js/scoring.js';
 import './public/assets/js/football-model.js';
 import {parseCBS,expertURL} from './lib/expert-projections.mjs';
 import PUBLISHED_RANKINGS from './public/data/rankings-2026.json';
 const MODEL=globalThis.DIRTY_DS_MODEL;
 import {releasedArchive} from './lib/weekly.mjs';
-const MANAGERS={"466440358671151104":"James","607004933086052352":"Jake","729555035901534208":"Fritz","1060045335881457664":"Jack","1388342142245572608":"Dan","1388389695032938496":"Vinny","1388890524814966784":"Bobby","1388895706860777472":"Nick","1388907771327451136":"Tyler","1389748221072384001":"Brent","1389752255158177792":"Ben","1393744257201750016":"Jeff"};
-const LEAGUE='1388389962587590656';
+const {current:ACTIVE,seasons}=globalThis.LeagueRules;
+const {owners:MANAGERS,key:LEAGUE}=seasons[ACTIVE];
+
 function compactPlayers(raw){const fields=['player_id','full_name','first_name','last_name','position','fantasy_positions','team','espn_id','injury_status','depth_chart_order','depth_chart_position','status'];return Object.fromEntries(Object.entries(raw||{}).filter(([id,p])=>p&&(['QB','RB','WR','TE','K','DEF'].includes(p.position)||/^[A-Z]{2,3}$/.test(id))).map(([id,p])=>[id,Object.fromEntries(fields.filter(k=>p[k]!=null).map(k=>[k,p[k]]))]));}
 export function allowedPath(path){return path==='state/nfl'||path==='players/nfl?active=true'||new RegExp(`^league/${LEAGUE}(?:/(?:users|rosters|drafts|winners_bracket)|/(?:matchups|transactions)/(?:[0-9]|1[0-8]))?$`).test(path)||/^draft\/\d+\/picks$/.test(path)||/^(?:stats|projections)\/nfl\/regular\/20\d{2}(?:\/(?:[1-9]|1[0-8]))?$/.test(path);}
 export class LeagueStore extends DurableObject {
@@ -60,8 +63,8 @@ export class LeagueStore extends DurableObject {
   return {value,saved:Date.parse(value.publishedAt),stale:false};
  }
  async playoffForecast(){
-  return this.cachedSource('playoff-model:2026:v3-cutoff',300000,async()=>{
-   const [built,expertFeed]=await Promise.all([this.modelData(),this.experts('2026')]),{data,last,stale,dataAsOf}=built,input=MODEL.buildPlayoffInput(data,expertFeed.value,last),iterations=20000;
+  return this.cachedSource('playoff-model:'+ACTIVE+':v3-cutoff',300000,async()=>{
+   const [built,expertFeed]=await Promise.all([this.modelData(),this.experts(String(ACTIVE))]),{data,last,stale,dataAsOf}=built,input=MODEL.buildPlayoffInput(data,expertFeed.value,last),iterations=20000;
    const hashInput=JSON.stringify({teams:input.teams,schedule:input.schedule,spots:input.spots,divisions:input.divisions,median:input.median});let seed=2166136261;for(let i=0;i<hashInput.length;i++)seed=Math.imul(seed^hashInput.charCodeAt(i),16777619)>>>0;
    const forecast=MODEL.simulateForecast(input,iterations,seed),teams=forecast.teams.map(t=>({...t,...this.identity(data,t.roster_id),record:input.teams.find(x=>x.id===t.roster_id)}));
    return {season:data.season,through:input.through,end:input.end,spots:input.spots,cutoff:forecast.cutoff,iterations,seed,generatedAt:Date.now(),dataAsOf,expertAsOf:expertFeed.saved,stale:stale||expertFeed.stale,expertSource:'CBS Sports ROS counting-stat projections',expertLinks:['QB','RB','WR','TE'].map(pos=>expertURL(pos,data.season)),expertSlots:input.expertSlots,fallbackSlots:input.fallbackSlots,waiverSlots:input.waiverSlots,recentProjectionSlots:input.recentProjectionSlots,estimatedReplacementSlots:input.estimatedReplacementSlots,unavailableProjectionWeeks:data.unavailableProjectionWeeks,unsupportedScoring:input.unsupportedScoring,median:input.median,divisions:input.divisions,teams:teams.map(t=>({...t,record:{w:t.record.w,l:t.record.l,t:t.record.t,pf:t.record.pf,pa:t.record.pa}}))};

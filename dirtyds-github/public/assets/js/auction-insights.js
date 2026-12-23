@@ -14,7 +14,7 @@ const AuctionInsights=(()=>{
  };
  function book(){
    const rows=base.records.map(([year,name,owner,cost,pos,club,college,points,own,id,key])=>({year,name,owner,cost,pos,club,college,points,own,id,key}));
-   const picks=new Map(rows.filter(r=>r.id).map(r=>[r.id,r]));
+   const picks=new Map(rows.filter(r=>Number(r.year)===LeagueRules.current&&r.id).map(r=>[r.id,r]));
    const starts=JSON.parse(JSON.stringify(base.starts));
    const extra=[];
    let through=14;

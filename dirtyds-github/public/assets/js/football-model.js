@@ -1,27 +1,7 @@
 /* Shared, deterministic lineup, ranking and Monte Carlo math. */
 (()=>{
 'use strict';
-function assignLegalLineup(slots,players){
- const order=slots.map((slot,index)=>({slot,index})).sort((a,b)=>(['FLEX','REC_FLEX','WRRB_FLEX','SUPER_FLEX'].indexOf(a.slot)+1)-(['FLEX','REC_FLEX','WRRB_FLEX','SUPER_FLEX'].indexOf(b.slot)+1));
- const eligible=(p,slot)=>p.available!==false&&p.points!==null&&Number.isFinite(p.points)&&(slot==='SUPER_FLEX'?p.positions.some(x=>['QB','RB','WR','TE'].includes(x)):slot==='FLEX'?p.positions.some(x=>['RB','WR','TE'].includes(x)):slot==='REC_FLEX'?p.positions.some(x=>['WR','TE'].includes(x)):slot==='WRRB_FLEX'?p.positions.some(x=>['WR','RB'].includes(x)):p.positions.includes(slot==='DST'?'DEF':slot));
- // Rectangular assignment: maximize filled legal slots, then projected points.
- // Dummy columns allow genuinely unfillable slots without reusing a player.
- const n=order.length,m=players.length+n,bonus=1+2*players.reduce((sum,p)=>sum+Math.abs(p.points||0),0);
- const cost=(i,j)=>j>=players.length?0:eligible(players[j],order[i].slot)?-bonus-players[j].points:1e12;
- const u=Array(n+1).fill(0),v=Array(m+1).fill(0),assigned=Array(m+1).fill(0),way=Array(m+1).fill(0);
- for(let i=1;i<=n;i++){
-  assigned[0]=i;let j0=0;const min=Array(m+1).fill(Infinity),seen=Array(m+1).fill(false);
-  do{seen[j0]=true;const i0=assigned[j0];let delta=Infinity,j1=0;
-   for(let j=1;j<=m;j++)if(!seen[j]){const value=cost(i0-1,j-1)-u[i0]-v[j];if(value<min[j]){min[j]=value;way[j]=j0;}if(min[j]<delta){delta=min[j];j1=j;}}
-   for(let j=0;j<=m;j++)if(seen[j]){u[assigned[j]]+=delta;v[j]-=delta;}else min[j]-=delta;
-   j0=j1;
-  }while(assigned[j0]!==0);
-  do{const j1=way[j0];assigned[j0]=assigned[j1];j0=j1;}while(j0!==0);
- }
- const columns=Array(n).fill(-1);for(let j=1;j<=m;j++)if(assigned[j])columns[assigned[j]-1]=j-1;
- const lineup=order.map((s,i)=>columns[i]<players.length?{...players[columns[i]],slot:s.slot,index:s.index}:{id:null,pos:s.slot,slot:s.slot,index:s.index,points:0,source:'Unfilled slot'}).sort((a,b)=>a.index-b.index),used=new Set(lineup.map(p=>p.id));
- return {mean:lineup.reduce((sum,p)=>sum+p.points,0),lineup,backup:players.filter(p=>!used.has(p.id)&&p.available&&p.points!==null).sort((a,b)=>b.points-a.points)};
-}
+const {assignLegalLineup}=globalThis.LeagueEngine;
 const normalize=s=>String(s||'').toLowerCase().replace(/[’'.]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z0-9]/g,'');
 const number=x=>Number(x)||0;
 const activeSlots=league=>(league.roster_positions||[]).filter(s=>!['BN','IR','TAXI'].includes(s));

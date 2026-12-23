@@ -12,6 +12,7 @@ const scoreboard={events:[{competitions:[{competitors:[{team:{abbreviation:'ATL'
 const response=(value,status=200,stale=false)=>({ok:status===200,status,headers:{get:key=>key==='X-Data-Stale'?String(stale):null},json:async()=>structuredClone(value)});
 function fixtures(url){
  const u=new URL(url,'https://dirtyds.test'),p=u.pathname.replace(/^\/api\/sleeper\//,'').replace(/^\/v1\//,'')+u.search;
+ if(/^\/data\/league\/\d{4}\.json$/.test(u.pathname))return JSON.parse(fs.readFileSync(path.join(pub,u.pathname),'utf8'));
  if(u.pathname==='/data/home-highlights.json')return {src:null};
  if(u.pathname==='/api/snapshots')return {weeks:{}};
  if(u.pathname==='/api/rankings')return {editions:Object.fromEntries(Array.from({length:14},(_,i)=>i+1).map(week=>[week,{week,teams:rosters.map((r,i)=>({roster_id:r.roster_id,manager:i?'Ben':'Jack',team:'Test Team '+(i+1),rank:i+1,record:{w:i?0:1,l:i?1:0,t:0},blurb:"Individual fixture review.",powerScore:50,ros:100,vor:5,depth:.3,strength:{pos:'QB'},weakness:{pos:'RB'}}))}]))};
@@ -31,7 +32,7 @@ async function until(test,label){for(let i=0;i<400;i++){if(test())return;await t
 async function bridgeChecks(){
  const dom=new JSDOM('',{url:'https://dirtyds.test/',runScripts:'outside-only'}),w=dom.window,ctx=dom.getInternalVMContext();
  let offline=true,calls=[];w.fetch=async url=>{calls.push(url);if(offline)throw new Error('offline');return response(fixtures(url));};
- vm.runInContext(source('scoring'),ctx);vm.runInContext(source('sleeper-live'),ctx);
+ vm.runInContext(source('rulebook'),ctx);vm.runInContext(source('scoring'),ctx);vm.runInContext(source('sleeper-live'),ctx);
  const SL=w.DIRTY_DS_LIVE;
  await assert.rejects(SL.init(),/offline/);offline=false;await SL.init();assert.equal(SL.data.rosters.length,2,'initialization recovers after rejection');
  const before=calls.length;await Promise.all([SL.getWeek(2),SL.getWeek(2)]);assert.equal(calls.length,before,'fresh cache prevents duplicate requests');
@@ -88,7 +89,7 @@ async function pageChecks(mobile=false){
  if(mobile)d.getElementById('mobileMenu').click();
  const historyMenu=d.getElementById('historyMenu'),historySubmenu=d.getElementById('historySubmenu');
  historyMenu.click();assert.equal(historySubmenu.hidden,false);
- assert.deepEqual([...historySubmenu.querySelectorAll('a')].map(a=>a.textContent),['Hall of Fame','All Seasons','Superlatives','Detailed Statistics']);
+ assert.deepEqual([...historySubmenu.querySelectorAll('a')].map(a=>a.textContent),['Hall of Fame','All Seasons','Superlatives','Time Machine','Trade Trees','Detailed Statistics']);
  historySubmenu.querySelector('[data-page="history"]').click();
  await until(()=>d.querySelector('.history-hall h1')?.textContent==='Hall of Fame','Hall of Fame');
  assert.equal(d.querySelectorAll('.hall-banners .banner').length,8);
@@ -101,7 +102,7 @@ async function pageChecks(mobile=false){
  d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
  assert.equal(historySubmenu.hidden,true);assert.equal(d.activeElement,historyMenu);
  historyMenu.click();historySubmenu.querySelector('[data-page="superlatives"]').click();
- await until(()=>d.querySelectorAll('.record-category').length===3,'categorized records on Superlatives');
+ await until(()=>d.querySelectorAll('.record-category').length===4,'categorized records on Superlatives');
  assert.match(d.getElementById('recordWall').textContent,/Closest Matchup/);
  assert.match(d.getElementById('recordWall').textContent,/Biggest Blowout/);
  d.querySelector('[data-record-year="2024"]').click();

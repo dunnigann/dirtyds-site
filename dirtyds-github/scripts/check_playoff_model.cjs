@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),ctx={};ctx.globalThis=ctx;vm.createContext(ctx);
-for(const name of ['scoring','football-model'])vm.runInContext(fs.readFileSync(path.join(root,'public/assets/js',name+'.js'),'utf8'),ctx);
+for(const name of ['rulebook','engine','scoring','football-model'])vm.runInContext(fs.readFileSync(path.join(root,'public/assets/js',name+'.js'),'utf8'),ctx);
 const M=ctx.DIRTY_DS_MODEL,clone=x=>JSON.parse(JSON.stringify(x));
 const players={q1:{full_name:'Alpha QB',position:'QB',fantasy_positions:['QB'],team:'BUF'},q2:{full_name:'Beta QB',position:'QB',fantasy_positions:['QB'],team:'ATL'},backup:{full_name:'Backup QB',position:'QB',fantasy_positions:['QB'],team:'ATL'}};
 const rosters=[{roster_id:1,players:['q1','backup'],reserve:[],settings:{}},{roster_id:2,players:['q2'],reserve:[],settings:{}}];

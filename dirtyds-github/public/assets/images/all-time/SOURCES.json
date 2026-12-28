@@ -1,0 +1,1103 @@
+{
+  "def:mia": {
+    "club": "mia",
+    "logo": "assets/images/all-time/nfl-mia.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+  },
+  "def:hou": {
+    "club": "hou",
+    "logo": "assets/images/all-time/nfl-hou.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+  },
+  "bakermayfield:QB": {
+    "portrait": "assets/images/all-time/bakermayfield-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3052587.png",
+    "club": "tb",
+    "logo": "assets/images/all-time/nfl-tb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+  },
+  "austinekeler:RB": {
+    "portrait": "assets/images/all-time/austinekeler-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3068267.png",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+  },
+  "brettmaher:K": {
+    "portrait": "assets/images/all-time/brettmaher-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/16486.png",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+  },
+  "keenanallen:WR": {
+    "portrait": "assets/images/all-time/keenanallen-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/15818.png",
+    "club": "sf",
+    "logo": "assets/images/all-time/nfl-sf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "action": "assets/images/all-time/keenanallen-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/25-10-2022/719/keenan-allen-los-angeles-chargers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/719"
+  },
+  "jamarrchase:WR": {
+    "portrait": "assets/images/all-time/jamarrchase-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7564.jpg",
+    "club": "cin",
+    "logo": "assets/images/all-time/nfl-cin.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+  },
+  "jamesconner:RB": {
+    "portrait": "assets/images/all-time/jamesconner-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3045147.png",
+    "club": "ari",
+    "logo": "assets/images/all-time/nfl-ari.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+  },
+  "def:dal": {
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+  },
+  "jonathantaylor:RB": {
+    "portrait": "assets/images/all-time/jonathantaylor-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
+    "club": "ind",
+    "logo": "assets/images/all-time/nfl-ind.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+  },
+  "leonardfournette:RB": {
+    "portrait": "assets/images/all-time/leonardfournette-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3115364.png",
+    "club": "tb",
+    "logo": "assets/images/all-time/nfl-tb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+  },
+  "georgekittle:TE": {
+    "portrait": "assets/images/all-time/georgekittle-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3040151.png",
+    "club": "sf",
+    "logo": "assets/images/all-time/nfl-sf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "action": "assets/images/all-time/georgekittle-TE-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/11-4-2025/8285/george-kittle-san-francisco-49ers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/8285"
+  },
+  "patrickmahomes:QB": {
+    "portrait": "assets/images/all-time/patrickmahomes-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/patrickmahomes-QB-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/ythyji1580739169.png",
+    "sourcePage": "Patrick Mahomes - TheSportsDB.com (https://www.thesportsdb.com/player/34165220-patrick-mahomes)"
+  },
+  "jalenhurts:QB": {
+    "portrait": "assets/images/all-time/jalenhurts-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4040715.png",
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "action": "assets/images/all-time/jalenhurts-QB-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/6uok051676327694.png",
+    "sourcePage": "Jalen Hurts - Player Profile | TheSportsDB (https://www.thesportsdb.com/player/34201502-Jalen-Hurts)"
+  },
+  "deshaunwatson:QB": {
+    "portrait": "assets/images/all-time/deshaunwatson-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3122840.png",
+    "club": "cle",
+    "logo": "assets/images/all-time/nfl-cle.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "action": "assets/images/all-time/deshaunwatson-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/16-2-2025/7216/deshaun-watson-cleveland-browns-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/7216"
+  },
+  "jahmyrgibbs:RB": {
+    "portrait": "assets/images/all-time/jahmyrgibbs-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9221.jpg",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+  },
+  "jakeelliott:K": {
+    "portrait": "assets/images/all-time/jakeelliott-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3050478.png",
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+  },
+  "toddgurley:RB": {
+    "portrait": "assets/images/all-time/toddgurley-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2977644.png",
+    "club": "lar",
+    "logo": "assets/images/all-time/nfl-lar.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+  },
+  "jaylenwaddle:WR": {
+    "portrait": "assets/images/all-time/jaylenwaddle-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7526.jpg",
+    "club": "den",
+    "logo": "assets/images/all-time/nfl-den.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+    "action": "assets/images/all-time/jaylenwaddle-WR-action.webp",
+    "actionSource": "https://demo.deepar.ai/my-cause-my-cleats/images/player-cutout.png",
+    "sourcePage": "My Cause My Cleats Virtual Try-on | DeepAR (https://demo.deepar.ai/my-cause-my-cleats/)"
+  },
+  "kylermurray:QB": {
+    "portrait": "assets/images/all-time/kylermurray-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3917315.png",
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "action": "assets/images/all-time/kylermurray-QB-action.webp",
+    "actionSource": "https://wallpapers.com/images/hd/kyler-murray-dynamic-action-shot-png-06252024-wm9o76pemo5wqzjw.png",
+    "sourcePage": "Download Kyler Murray Dynamic Action Shot Png 06252024 | Wallpapers.com (https://wallpapers.com/png/kyler-murray-dynamic-action-shot-png-06252024-wm9o76pemo5wqzjw.html)"
+  },
+  "tyreekhill:WR": {
+    "portrait": "assets/images/all-time/tyreekhill-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116406.png",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/tyreekhill-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/5-10-2022/361/tyreek-hill-miami-dolphins-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/361"
+  },
+  "christianmccaffrey:RB": {
+    "portrait": "assets/images/all-time/christianmccaffrey-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+    "club": "sf",
+    "logo": "assets/images/all-time/nfl-sf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+  },
+  "saquonbarkley:RB": {
+    "portrait": "assets/images/all-time/saquonbarkley-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3929630.png",
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "action": "assets/images/all-time/saquonbarkley-RB-action.webp",
+    "actionSource": "https://wallpapers.com/images/hd/saquon-barkley-quick-agility-png-61-4liunf2j2eevwp2q.png",
+    "sourcePage": "[100+] Saquon Barkley PNG | Wallpapers.com (https://wallpapers.com/saquon-barkley-png)"
+  },
+  "evanmcpherson:K": {
+    "portrait": "assets/images/all-time/evanmcpherson-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7839.jpg",
+    "club": "cin",
+    "logo": "assets/images/all-time/nfl-cin.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+  },
+  "amonrastbrown:WR": {
+    "portrait": "assets/images/all-time/amonrastbrown-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7547.jpg",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+  },
+  "kennethwalker:RB": {
+    "portrait": "assets/images/all-time/kennethwalker-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8151.jpg",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+  },
+  "zachertz:TE": {
+    "portrait": "assets/images/all-time/zachertz-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/15835.png",
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+  },
+  "def:buf": {
+    "club": "buf",
+    "logo": "assets/images/all-time/nfl-buf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+  },
+  "drakemaye:QB": {
+    "portrait": "assets/images/all-time/drakemaye-QB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11564.jpg",
+    "club": "ne",
+    "logo": "assets/images/all-time/nfl-ne.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+  },
+  "jamescook:RB": {
+    "portrait": "assets/images/all-time/jamescook-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8138.jpg",
+    "club": "buf",
+    "logo": "assets/images/all-time/nfl-buf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+  },
+  "def:sea": {
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+  },
+  "russellwilson:QB": {
+    "portrait": "assets/images/all-time/russellwilson-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/14881.png",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/russellwilson-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/14-6-2023/2326/russell-wilson-denver-broncos-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/2326"
+  },
+  "ezekielelliott:RB": {
+    "portrait": "assets/images/all-time/ezekielelliott-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3051392.png",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+  },
+  "joemixon:RB": {
+    "portrait": "assets/images/all-time/joemixon-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116385.png",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+  },
+  "jasonmyers:K": {
+    "portrait": "assets/images/all-time/jasonmyers-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2473037.png",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+  },
+  "def:kc": {
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+  },
+  "brandonaiyuk:WR": {
+    "portrait": "assets/images/all-time/brandonaiyuk-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4360438.png",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+  },
+  "aaronjones:RB": {
+    "portrait": "assets/images/all-time/aaronjones-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3042519.png",
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+  },
+  "davanteadams:WR": {
+    "portrait": "assets/images/all-time/davanteadams-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/16800.png",
+    "club": "lar",
+    "logo": "assets/images/all-time/nfl-lar.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "action": "assets/images/all-time/davanteadams-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/8-4-2026/10207/davante-adams-los-angeles-rams-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/10207"
+  },
+  "jaredgoff:QB": {
+    "portrait": "assets/images/all-time/jaredgoff-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3046779.png",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/jaredgoff-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/3-7-2023/2413/jared-goff-detroit-lions-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/2413"
+  },
+  "ceedeelamb:WR": {
+    "portrait": "assets/images/all-time/ceedeelamb-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4241389.png",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/ceedeelamb-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/4-4-2025/8122/ceedee-lamb-dallas-cowboys-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/8122"
+  },
+  "antoniogibson:RB": {
+    "portrait": "assets/images/all-time/antoniogibson-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4360294.png",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+  },
+  "mikeevans:WR": {
+    "portrait": "assets/images/all-time/mikeevans-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/16737.png",
+    "club": "sf",
+    "logo": "assets/images/all-time/nfl-sf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "action": "assets/images/all-time/mikeevans-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/23-3-2025/8006/mike-evans-tampa-bay-buccaneers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/8006"
+  },
+  "brandonaubrey:K": {
+    "portrait": "assets/images/all-time/brandonaubrey-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11533.jpg",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+  },
+  "juliojones:WR": {
+    "portrait": "assets/images/all-time/juliojones-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/13982.png",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/juliojones-WR-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/fayu3z1635863367.png",
+    "sourcePage": "Julio Jones - TheSportsDB.com (https://www.thesportsdb.com/player/34164803-julio-jones)"
+  },
+  "markandrews:TE": {
+    "portrait": "assets/images/all-time/markandrews-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116365.png",
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "action": "assets/images/all-time/markandrews-TE-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/19-3-2025/7937/mark-andrews-baltimore-ravens-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/7937"
+  },
+  "def:bal": {
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+  },
+  "trevorlawrence:QB": {
+    "portrait": "assets/images/all-time/trevorlawrence-QB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7523.jpg",
+    "club": "jax",
+    "logo": "assets/images/all-time/nfl-jax.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
+    "action": "assets/images/all-time/trevorlawrence-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/31-8-2023/3001/trevor-lawrence-jacksonville-jaguars-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/3001"
+  },
+  "jordanlove:QB": {
+    "portrait": "assets/images/all-time/jordanlove-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
+    "club": "gb",
+    "logo": "assets/images/all-time/nfl-gb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "action": "assets/images/all-time/jordanlove-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/15-2-2025/7192/jordan-love-green-bay-packers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/7192"
+  },
+  "kennygolladay:WR": {
+    "portrait": "assets/images/all-time/kennygolladay-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2974858.png",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/kennygolladay-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/2-10-2022/279/kenny-golladay-new-york-giants-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/279"
+  },
+  "alvinkamara:RB": {
+    "portrait": "assets/images/all-time/alvinkamara-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3054850.png",
+    "club": "no",
+    "logo": "assets/images/all-time/nfl-no.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+  },
+  "drewbrees:QB": {
+    "portrait": "assets/images/all-time/drewbrees-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2580.png",
+    "club": "no",
+    "logo": "assets/images/all-time/nfl-no.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+  },
+  "joshallen:QB": {
+    "portrait": "assets/images/all-time/joshallen-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
+    "club": "buf",
+    "logo": "assets/images/all-time/nfl-buf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "action": "assets/images/all-time/joshallen-QB-action.webp",
+    "actionSource": "https://64.media.tumblr.com/8e2cb2d9af55fe3514e4a3c09f8de81d/4f82acfeb8d7ba25-8f/s2048x3072/1ff43b0c44433bae0a45255806aa46738b9599aa.pnj",
+    "sourcePage": "Tumblr: art-and-the-hockeys"
+  },
+  "tombrady:QB": {
+    "portrait": "assets/images/all-time/tombrady-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2330.png",
+    "club": "tb",
+    "logo": "assets/images/all-time/nfl-tb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "action": "assets/images/all-time/tombrady-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/24-8-2023/2925/tom-brady-tampa-bay-buccaneers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/2925"
+  },
+  "justintucker:K": {
+    "portrait": "assets/images/all-time/justintucker-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/15683.png",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/justintucker-K-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/rij1pp1662402615.png",
+    "sourcePage": "Justin Tucker - TheSportsDB.com (https://www.thesportsdb.com/player/34164822-justin-tucker)"
+  },
+  "jamesrobinson:RB": {
+    "portrait": "assets/images/all-time/jamesrobinson-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4052042.png",
+    "club": "jax",
+    "logo": "assets/images/all-time/nfl-jax.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+  },
+  "kareemhunt:RB": {
+    "portrait": "assets/images/all-time/kareemhunt-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3059915.png",
+    "club": "cle",
+    "logo": "assets/images/all-time/nfl-cle.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+  },
+  "dalvincook:RB": {
+    "portrait": "assets/images/all-time/dalvincook-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116593.png",
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+  },
+  "joshjacobs:RB": {
+    "portrait": "assets/images/all-time/joshjacobs-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4047365.png",
+    "club": "gb",
+    "logo": "assets/images/all-time/nfl-gb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+  },
+  "def:den": {
+    "club": "den",
+    "logo": "assets/images/all-time/nfl-den.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+  },
+  "traviskelce:TE": {
+    "portrait": "assets/images/all-time/traviskelce-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/15847.png",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/traviskelce-TE-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/9x31sx1602623775.png",
+    "sourcePage": "Travis Kelce - Player Profile | TheSportsDB (https://www.thesportsdb.com/player/34165212-Travis-Kelce)"
+  },
+  "cooperkupp:WR": {
+    "portrait": "assets/images/all-time/cooperkupp-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2977187.png",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/cooperkupp-WR-action.webp",
+    "actionSource": "https://wallpapers.com/images/hd/cooper-kupp-a-rozp91fbw1zzb9hv.png",
+    "sourcePage": "Download Cooper Kupp A | Wallpapers.com (https://wallpapers.com/png/cooper-kupp-a-rozp91fbw1zzb9hv.html)"
+  },
+  "justinjefferson:WR": {
+    "portrait": "assets/images/all-time/justinjefferson-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4262921.png",
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "action": "assets/images/all-time/justinjefferson-WR-action.webp",
+    "actionSource": "https://www.pngall.com/wp-content/uploads/15/Justin-Jefferson-PNG-File.png",
+    "sourcePage": "Justin Jefferson PNG File | PNG All (https://www.pngall.com/justin-jefferson-png/download/162721/)"
+  },
+  "def:pit": {
+    "club": "pit",
+    "logo": "assets/images/all-time/nfl-pit.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+  },
+  "danielcarlson:K": {
+    "portrait": "assets/images/all-time/danielcarlson-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3051909.png",
+    "club": "mia",
+    "logo": "assets/images/all-time/nfl-mia.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+  },
+  "dkmetcalf:WR": {
+    "portrait": "assets/images/all-time/dkmetcalf-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4047650.png",
+    "club": "pit",
+    "logo": "assets/images/all-time/nfl-pit.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "action": "assets/images/all-time/dkmetcalf-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/12-10-2022/382/dk-metcalf-seattle-seahawks-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/382"
+  },
+  "darrenwaller:TE": {
+    "portrait": "assets/images/all-time/darrenwaller-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2576925.png",
+    "club": "car",
+    "logo": "assets/images/all-time/nfl-car.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+  },
+  "andrewluck:QB": {
+    "portrait": "assets/images/all-time/andrewluck-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/14874.png",
+    "club": "ind",
+    "logo": "assets/images/all-time/nfl-ind.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+  },
+  "def:sf": {
+    "club": "sf",
+    "logo": "assets/images/all-time/nfl-sf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+  },
+  "julianedelman:WR": {
+    "portrait": "assets/images/all-time/julianedelman-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/12649.png",
+    "club": "ne",
+    "logo": "assets/images/all-time/nfl-ne.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+  },
+  "tylerlockett:WR": {
+    "portrait": "assets/images/all-time/tylerlockett-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2577327.png",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/tylerlockett-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/26-10-2022/851/tyler-lockett-seattle-seahawks-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/851"
+  },
+  "joeburrow:QB": {
+    "portrait": "assets/images/all-time/joeburrow-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+    "club": "cin",
+    "logo": "assets/images/all-time/nfl-cin.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "action": "assets/images/all-time/joeburrow-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/6-9-2023/3078/joe-burrow-cincinnati-bengals-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/3078"
+  },
+  "michaelthomas:WR": {
+    "portrait": "assets/images/all-time/michaelthomas-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2976316.png",
+    "club": "no",
+    "logo": "assets/images/all-time/nfl-no.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+    "action": "assets/images/all-time/michaelthomas-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/26-10-2022/831/michael-thomas-new-orleans-saints-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/831"
+  },
+  "dakprescott:QB": {
+    "portrait": "assets/images/all-time/dakprescott-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2577417.png",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/dakprescott-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/22-4-2025/8471/dak-prescott-dallas-cowboys-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/8471"
+  },
+  "robgronkowski:TE": {
+    "portrait": "assets/images/all-time/robgronkowski-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/13229.png",
+    "club": "tb",
+    "logo": "assets/images/all-time/nfl-tb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+  },
+  "jaxonsmithnjigba:WR": {
+    "portrait": "assets/images/all-time/jaxonsmithnjigba-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9488.jpg",
+    "club": "sea",
+    "logo": "assets/images/all-time/nfl-sea.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+  },
+  "derrickhenry:RB": {
+    "portrait": "assets/images/all-time/derrickhenry-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3043078.png",
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+  },
+  "stefondiggs:WR": {
+    "portrait": "assets/images/all-time/stefondiggs-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2976212.png",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/stefondiggs-WR-action.webp",
+    "actionSource": "https://wallpapers.com/images/hd/stefon-diggs-speed-run-png-epj84-yz2zzc8n5wqzvj6r.png",
+    "sourcePage": "Download Stefon Diggs Speed Run Png Epj84 | Wallpapers.com (https://wallpapers.com/png/stefon-diggs-speed-run-png-epj84-yz2zzc8n5wqzvj6r.html)"
+  },
+  "bijanrobinson:RB": {
+    "portrait": "assets/images/all-time/bijanrobinson-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9509.jpg",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+  },
+  "aaronrodgers:QB": {
+    "portrait": "assets/images/all-time/aaronrodgers-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png",
+    "club": "gb",
+    "logo": "assets/images/all-time/nfl-gb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "action": "assets/images/all-time/aaronrodgers-QB-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/mewea01663610087.png",
+    "sourcePage": "Aaron Rodgers - Player Profile | TheSportsDB (https://www.thesportsdb.com/player/34149903-Aaron-Rodgers)"
+  },
+  "def:min": {
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+  },
+  "harrisonbutker:K": {
+    "portrait": "assets/images/all-time/harrisonbutker-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3055899.png",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/harrisonbutker-K-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/n0u35w1602664939.png",
+    "sourcePage": "Harrison Butker - TheSportsDB.com (https://www.thesportsdb.com/player/34165200-harrison-butker)"
+  },
+  "devonachane:RB": {
+    "portrait": "assets/images/all-time/devonachane-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9226.jpg",
+    "club": "mia",
+    "logo": "assets/images/all-time/nfl-mia.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+  },
+  "jaylenwarren:RB": {
+    "portrait": "assets/images/all-time/jaylenwarren-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8228.jpg",
+    "club": "pit",
+    "logo": "assets/images/all-time/nfl-pit.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+  },
+  "def:phi": {
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+  },
+  "chubahubbard:RB": {
+    "portrait": "assets/images/all-time/chubahubbard-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7594.jpg",
+    "club": "car",
+    "logo": "assets/images/all-time/nfl-car.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+  },
+  "jaydendaniels:QB": {
+    "portrait": "assets/images/all-time/jaydendaniels-QB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11566.jpg",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+  },
+  "tylerloop:K": {
+    "portrait": "assets/images/all-time/tylerloop-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12711.jpg",
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+  },
+  "def:gb": {
+    "club": "gb",
+    "logo": "assets/images/all-time/nfl-gb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+  },
+  "cjstroud:QB": {
+    "portrait": "assets/images/all-time/cjstroud-QB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9758.jpg",
+    "club": "hou",
+    "logo": "assets/images/all-time/nfl-hou.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
+    "action": "assets/images/all-time/cjstroud-QB-action.webp",
+    "actionSource": "https://images.ht.houstontexans.com/EloquaImages/clients/HOUSTONNFLHOLDINGSLP/%7B0872a77e-6dc9-4250-b76a-b9bfdefb6809%7D_cj_cutout_01.png",
+    "sourcePage": "Official Site of the Houston Texans (https://www.houstontexans.com/htownlogeboxes)"
+  },
+  "georgepickens:WR": {
+    "portrait": "assets/images/all-time/georgepickens-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8137.jpg",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/georgepickens-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/2-12-2025/10111/george-pickens-dallas-cowboys-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/10111"
+  },
+  "treymcbride:TE": {
+    "portrait": "assets/images/all-time/treymcbride-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8130.jpg",
+    "club": "ari",
+    "logo": "assets/images/all-time/nfl-ari.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "action": "assets/images/all-time/treymcbride-TE-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/l4c3dv1726333491.png",
+    "sourcePage": "Trey McBride - Player Profile | TheSportsDB (https://www.thesportsdb.com/player/34201530-Trey-McBride)"
+  },
+  "nickchubb:RB": {
+    "portrait": "assets/images/all-time/nickchubb-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3128720.png",
+    "club": "cle",
+    "logo": "assets/images/all-time/nfl-cle.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+  },
+  "chrisboswell:K": {
+    "portrait": "assets/images/all-time/chrisboswell-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/17372.png",
+    "club": "pit",
+    "logo": "assets/images/all-time/nfl-pit.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+  },
+  "mikewilliams:WR": {
+    "portrait": "assets/images/all-time/mikewilliams-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3045138.png",
+    "club": "lac",
+    "logo": "assets/images/all-time/nfl-lac.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "action": "assets/images/all-time/mikewilliams-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/29-9-2022/159/mike-williams-los-angeles-chargers-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/159"
+  },
+  "brockbowers:TE": {
+    "portrait": "assets/images/all-time/brockbowers-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11604.jpg",
+    "club": "lv",
+    "logo": "assets/images/all-time/nfl-lv.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+  },
+  "davidnjoku:TE": {
+    "portrait": "assets/images/all-time/davidnjoku-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3123076.png",
+    "club": "lac",
+    "logo": "assets/images/all-time/nfl-lac.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+  },
+  "dandreswift:RB": {
+    "portrait": "assets/images/all-time/dandreswift-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4259545.png",
+    "club": "chi",
+    "logo": "assets/images/all-time/nfl-chi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+  },
+  "nickfolk:K": {
+    "portrait": "assets/images/all-time/nickfolk-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/10621.png",
+    "club": "ne",
+    "logo": "assets/images/all-time/nfl-ne.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+  },
+  "davidmontgomery:RB": {
+    "portrait": "assets/images/all-time/davidmontgomery-RB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4035538.png",
+    "club": "hou",
+    "logo": "assets/images/all-time/nfl-hou.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+  },
+  "def:jax": {
+    "club": "jax",
+    "logo": "assets/images/all-time/nfl-jax.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+  },
+  "terrymclaurin:WR": {
+    "portrait": "assets/images/all-time/terrymclaurin-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3121422.png",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/terrymclaurin-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/3-10-2022/314/terry-mclaurin-washington-commanders-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/314"
+  },
+  "lamarjackson:QB": {
+    "portrait": "assets/images/all-time/lamarjackson-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3916387.png",
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "action": "assets/images/all-time/lamarjackson-QB-action.webp",
+    "actionSource": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/ad2b0613-88ce-4a34-9886-81b80561c43b/ddou25b-33b650de-057e-4170-ab82-db5cb5437513.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9hZDJiMDYxMy04OGNlLTRhMzQtOTg4Ni04MWI4MDU2MWM0M2IvZGRvdTI1Yi0zM2I2NTBkZS0wNTdlLTQxNzAtYWI4Mi1kYjVjYjU0Mzc1MTMucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.H5U19zUfjnmraMFIlMILgBgn_pC7Z22E_Z0xvlVrWDw",
+    "sourcePage": "Lamar Jackson White Uniform png by NFLPNG on DeviantArt (https://www.deviantart.com/nflpng/art/Lamar-Jackson-White-Uniform-png-827773535)"
+  },
+  "younghoekoo:K": {
+    "portrait": "assets/images/all-time/younghoekoo-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3049899.png",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+  },
+  "garrettwilson:WR": {
+    "portrait": "assets/images/all-time/garrettwilson-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8146.jpg",
+    "club": "nyj",
+    "logo": "assets/images/all-time/nfl-nyj.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+  },
+  "haroldfannin:TE": {
+    "portrait": "assets/images/all-time/haroldfannin-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12506.jpg",
+    "club": "cle",
+    "logo": "assets/images/all-time/nfl-cle.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+  },
+  "rasheerice:WR": {
+    "portrait": "assets/images/all-time/rasheerice-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10229.jpg",
+    "club": "kc",
+    "logo": "assets/images/all-time/nfl-kc.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+  },
+  "def:chi": {
+    "club": "chi",
+    "logo": "assets/images/all-time/nfl-chi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+  },
+  "chasebrown:RB": {
+    "portrait": "assets/images/all-time/chasebrown-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9224.jpg",
+    "club": "cin",
+    "logo": "assets/images/all-time/nfl-cin.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+  },
+  "drakelondon:WR": {
+    "portrait": "assets/images/all-time/drakelondon-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8112.jpg",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+  },
+  "matthewgolden:WR": {
+    "portrait": "assets/images/all-time/matthewgolden-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12501.jpg",
+    "club": "gb",
+    "logo": "assets/images/all-time/nfl-gb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+  },
+  "camerondicker:K": {
+    "portrait": "assets/images/all-time/camerondicker-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8259.jpg",
+    "club": "lac",
+    "logo": "assets/images/all-time/nfl-lac.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+  },
+  "javontewilliams:RB": {
+    "portrait": "assets/images/all-time/javontewilliams-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7588.jpg",
+    "club": "dal",
+    "logo": "assets/images/all-time/nfl-dal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+  },
+  "kylepitts:TE": {
+    "portrait": "assets/images/all-time/kylepitts-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7553.jpg",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/kylepitts-TE-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/cwbwha1775375841.png",
+    "sourcePage": "Kyle Pitts Sr. - Player Profile | TheSportsDB (https://www.thesportsdb.com/player/34434887-kyle-pitts-sr.)"
+  },
+  "camlittle:K": {
+    "portrait": "assets/images/all-time/camlittle-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11786.jpg",
+    "club": "jax",
+    "logo": "assets/images/all-time/nfl-jax.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+  },
+  "kyrenwilliams:RB": {
+    "portrait": "assets/images/all-time/kyrenwilliams-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8150.jpg",
+    "club": "lar",
+    "logo": "assets/images/all-time/nfl-lar.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+  },
+  "ashtonjeanty:RB": {
+    "portrait": "assets/images/all-time/ashtonjeanty-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12527.jpg",
+    "club": "lv",
+    "logo": "assets/images/all-time/nfl-lv.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+  },
+  "chrisolave:WR": {
+    "portrait": "assets/images/all-time/chrisolave-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8144.jpg",
+    "club": "no",
+    "logo": "assets/images/all-time/nfl-no.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+  },
+  "zayflowers:WR": {
+    "portrait": "assets/images/all-time/zayflowers-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9997.jpg",
+    "club": "bal",
+    "logo": "assets/images/all-time/nfl-bal.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+  },
+  "pukanacua:WR": {
+    "portrait": "assets/images/all-time/pukanacua-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9493.jpg",
+    "club": "lar",
+    "logo": "assets/images/all-time/nfl-lar.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "action": "assets/images/all-time/pukanacua-WR-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/19-10-2025/9878/puka-nacua-los-angeles-rams-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/9878"
+  },
+  "maliknabers:WR": {
+    "portrait": "assets/images/all-time/maliknabers-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11632.jpg",
+    "club": "nyg",
+    "logo": "assets/images/all-time/nfl-nyg.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+  },
+  "def:ne": {
+    "club": "ne",
+    "logo": "assets/images/all-time/nfl-ne.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+  },
+  "isaiahlikely:TE": {
+    "portrait": "assets/images/all-time/isaiahlikely-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8131.jpg",
+    "club": "nyg",
+    "logo": "assets/images/all-time/nfl-nyg.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+  },
+  "ryantannehill:QB": {
+    "portrait": "assets/images/all-time/ryantannehill-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/14876.png",
+    "club": "ten",
+    "logo": "assets/images/all-time/nfl-ten.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png",
+    "action": "assets/images/all-time/ryantannehill-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/28-6-2023/2371/ryan-tannehill-tennessee-titans-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/2371"
+  },
+  "kaimifairbairn:K": {
+    "portrait": "assets/images/all-time/kaimifairbairn-K-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2971573.png",
+    "club": "hou",
+    "logo": "assets/images/all-time/nfl-hou.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+  },
+  "kirkcousins:QB": {
+    "portrait": "assets/images/all-time/kirkcousins-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/14880.png",
+    "club": "min",
+    "logo": "assets/images/all-time/nfl-min.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "action": "assets/images/all-time/kirkcousins-QB-action.webp",
+    "actionSource": "https://uniqrenders.com/Uploads/2-3-2023/2044/kirk-cousins-minnesota-vikings-nfl-usa-american-football-players-uniqrenders.com.png",
+    "sourcePage": "https://uniqrenders.com/download/transparent/2044"
+  },
+  "ajbrown:WR": {
+    "portrait": "assets/images/all-time/ajbrown-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4047646.png",
+    "club": "ne",
+    "logo": "assets/images/all-time/nfl-ne.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "action": "assets/images/all-time/ajbrown-WR-action.webp",
+    "actionSource": "https://r2.thesportsdb.com/images/media/player/render/qbcd3s1684487680.png",
+    "sourcePage": "A.J. Brown - TheSportsDB.com (https://www.thesportsdb.com/player/34201494-a.j.-brown)"
+  },
+  "justinherbert:QB": {
+    "portrait": "assets/images/all-time/justinherbert-QB-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
+    "club": "lac",
+    "logo": "assets/images/all-time/nfl-lac.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+  },
+  "courtlandsutton:WR": {
+    "portrait": "assets/images/all-time/courtlandsutton-WR-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3128429.png",
+    "club": "den",
+    "logo": "assets/images/all-time/nfl-den.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+  },
+  "dallasgoedert:TE": {
+    "portrait": "assets/images/all-time/dallasgoedert-TE-portrait.webp",
+    "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3121023.png",
+    "club": "phi",
+    "logo": "assets/images/all-time/nfl-phi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+  },
+  "najeeharris:RB": {
+    "portrait": "assets/images/all-time/najeeharris-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7528.jpg",
+    "club": "pit",
+    "logo": "assets/images/all-time/nfl-pit.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+  },
+  "jakebates:K": {
+    "portrait": "assets/images/all-time/jakebates-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11539.jpg",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+  },
+  "parkerwashington:WR": {
+    "portrait": "assets/images/all-time/parkerwashington-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9487.jpg",
+    "club": "jax",
+    "logo": "assets/images/all-time/nfl-jax.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+  },
+  "lutherburden:WR": {
+    "portrait": "assets/images/all-time/lutherburden-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12519.jpg",
+    "club": "chi",
+    "logo": "assets/images/all-time/nfl-chi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+  },
+  "samlaporta:TE": {
+    "portrait": "assets/images/all-time/samlaporta-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10859.jpg",
+    "club": "det",
+    "logo": "assets/images/all-time/nfl-det.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+  },
+  "buckyirving:RB": {
+    "portrait": "assets/images/all-time/buckyirving-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11584.jpg",
+    "club": "tb",
+    "logo": "assets/images/all-time/nfl-tb.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+  },
+  "breecehall:RB": {
+    "portrait": "assets/images/all-time/breecehall-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8155.jpg",
+    "club": "nyj",
+    "logo": "assets/images/all-time/nfl-nyj.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+  },
+  "daltonkincaid:TE": {
+    "portrait": "assets/images/all-time/daltonkincaid-TE-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10236.jpg",
+    "club": "buf",
+    "logo": "assets/images/all-time/nfl-buf.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+  },
+  "tetairoamcmillan:WR": {
+    "portrait": "assets/images/all-time/tetairoamcmillan-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12526.jpg",
+    "club": "car",
+    "logo": "assets/images/all-time/nfl-car.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+  },
+  "rachaadwhite:RB": {
+    "portrait": "assets/images/all-time/rachaadwhite-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8136.jpg",
+    "club": "wsh",
+    "logo": "assets/images/all-time/nfl-wsh.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+  },
+  "camskattebo:RB": {
+    "portrait": "assets/images/all-time/camskattebo-RB-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12481.jpg",
+    "club": "nyg",
+    "logo": "assets/images/all-time/nfl-nyg.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+  },
+  "jakemoody:K": {
+    "portrait": "assets/images/all-time/jakemoody-K-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10937.jpg",
+    "club": "atl",
+    "logo": "assets/images/all-time/nfl-atl.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+  },
+  "romeodunze:WR": {
+    "portrait": "assets/images/all-time/romeodunze-WR-portrait.webp",
+    "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11620.jpg",
+    "club": "chi",
+    "logo": "assets/images/all-time/nfl-chi.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+  }
+}

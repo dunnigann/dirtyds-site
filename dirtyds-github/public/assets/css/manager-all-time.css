@@ -84,3 +84,8 @@ body #app .page .team-card .team-body{flex:1;grid-template-rows:auto auto auto;a
 body #app .page .team-card .team-trophy-case{min-height:0;gap:4px;flex-wrap:wrap;margin:2px 0 0}
 body #app .page .team-card .team-trophy-case .trophy-unit{font-size:.7rem;padding:4px 7px}
 @media(max-width:420px){#modalContent .at-heading select{min-width:83px!important;font-size:.75rem!important}}
+
+
+/* Manager career trophies: compact, high-contrast badges match ZYNFL's profile shelf. */
+#modalContent .lv-hero .dd-manager-trophies{display:flex;align-items:center;flex-wrap:wrap;gap:5px;max-width:100%}
+#modalContent .lv-hero .dd-manager-trophies .trophy-unit{display:inline-flex;align-items:center;white-space:nowrap;color:#eaf0f7;background:#172b3de6;border:1px solid #ffffff38;border-radius:999px;padding:4px 8px;font:800 .74rem/1.25 var(--copy);font-variant-numeric:tabular-nums}

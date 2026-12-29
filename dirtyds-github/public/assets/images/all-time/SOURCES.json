@@ -203,18 +203,18 @@
     "club": "det",
     "logo": "assets/images/all-time/nfl-det.webp",
     "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
-    "action": "assets/images/all-time/jahmyrgibbs-RB-action.webp",
+    "action": "assets/images/all-time/jahmyrgibbs-RB-action-v2.webp",
     "bounds": [
-      700,
-      525,
-      257,
-      11,
-      429,
-      508
+      526,
+      610,
+      62,
+      18,
+      339,
+      561
     ],
-    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/196/01k83htf858xavrwcsg1.jpg",
-    "actionPage": "https://www.si.com/nfl/lions/",
-    "actionTreatment": "Background removed from original photograph; no generated player imagery."
+    "actionSource": "User-supplied photo",
+    "actionPage": "User-supplied screenshot (image(20261229-173249).webp)",
+    "actionTreatment": "Original photograph, background removed; no generated player imagery."
   },
   "jakeelliott:K": {
     "portrait": "assets/images/all-time/jakeelliott-K-portrait.webp",
@@ -1020,18 +1020,18 @@
     "club": "sea",
     "logo": "assets/images/all-time/nfl-sea.webp",
     "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-    "action": "assets/images/all-time/jaxonsmithnjigba-WR-action.webp",
+    "action": "assets/images/all-time/jaxonsmithnjigba-WR-action-v2.webp",
     "bounds": [
-      700,
-      394,
-      194,
-      6,
-      277,
-      388
+      900,
+      600,
+      235,
+      9,
+      361,
+      557
     ],
-    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cw_4317%2Ch_2428%2Cx_0%2Cy_91/images/ImagnImages/mmsport/all_seahawks/01kdytxzkzw8wb64g1rh",
-    "actionPage": "The impossibly brilliant versatility of Jaxon Smith-Njigba\u2019s 2025 season (https://www.si.com/nfl/seahawks/onsi/seahawks-news/the-impossibly-brilliant-versatility-of-jaxon-smith-njigba-s-2025-season-01kdytwaz6t2)",
-    "actionTreatment": "Background removed from original photograph; no generated player imagery."
+    "actionSource": "https://cloudfront-us-east-1.images.arcpublishing.com/bostonglobe/AKLX6D2SD253EWDJUZJXOQAXHM.jpg",
+    "actionPage": "Patriots CB Christian Gonzalez has elevated his play in playoffs (https://www.bostonglobe.com/2026/02/02/sports/patriots-christian-gonzalez-super-bowl-seattle/)",
+    "actionTreatment": "Original photograph, background removed; no generated player imagery."
   },
   "derrickhenry:RB": {
     "portrait": "assets/images/all-time/derrickhenry-RB-portrait.webp",

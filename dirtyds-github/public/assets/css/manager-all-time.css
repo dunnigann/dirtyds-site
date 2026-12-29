@@ -41,3 +41,46 @@
  #modalContent .at-decorated .modal-hero-grid{max-width:72%}
  #modalContent .at-hero-art{width:42%;mask-image:linear-gradient(90deg,transparent,#000 23%)}
 }
+
+/* Manager profiles: a readable season control and explicit ranked lists. */
+#modalContent .at-heading select{background:#f5f7fa!important;color:#142238!important;border:1px solid #8291a3!important;color-scheme:light;min-height:34px;font-weight:700}
+#modalContent .at-heading select option{background:#fff!important;color:#142238!important}
+#modalContent .at-heading select:focus-visible{outline:2px solid #8fa9e0;outline-offset:2px}
+#modalContent .manager-ranked-header,#modalContent .manager-ranked-starts>li{display:grid;grid-template-columns:39px minmax(0,1fr) 48px minmax(60px,auto);column-gap:9px;align-items:center}
+#modalContent .manager-ranked-header{border-bottom:1px solid currentColor;opacity:.65;padding:4px 0 7px;font-size:.68rem;text-transform:uppercase;letter-spacing:.035em;font-weight:750}
+#modalContent .manager-ranked-header>:nth-child(n+3),#modalContent .manager-ranked-starts>li>:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+#modalContent .manager-ranked-starts{list-style:none;padding:0;margin:0}
+#modalContent .manager-ranked-starts>li{padding:9px 0;border-bottom:1px solid #8191a333;font-size:.83rem;line-height:1.3}
+#modalContent .manager-ranked-starts>li:last-child{border-bottom:0}
+#modalContent .manager-ranked-starts .manager-rank{font-size:.74rem;font-weight:850;opacity:.72;font-variant-numeric:tabular-nums}
+#modalContent .manager-ranked-starts>li b{font-weight:850;font-size:.94rem}
+#modalContent .manager-ranked-starts>li strong{overflow-wrap:anywhere}
+#modalContent .manager-ranked-starts>li.manager-rank-empty{display:block}
+#modalContent .manager-waivers .at-heading{margin-bottom:12px}
+#modalContent .manager-waivers .manager-caption{margin-top:12px;line-height:1.5}
+@media(max-width:400px){#modalContent .manager-ranked-header,#modalContent .manager-ranked-starts>li{grid-template-columns:30px minmax(0,1fr) 37px 63px;column-gap:5px}}
+/* Photo-first manager cards. Keep the entire portrait visible above compact career information. */
+body #app .page .team-card .team-photo{height:auto;aspect-ratio:1/1;position:relative;background:#182639}
+body #app .page .team-card .team-photo img{width:100%;height:100%;object-fit:contain;object-position:center;max-width:none;max-height:none}
+body #app .page .team-card .team-photo:after{display:none}
+body[data-league=dirtyd] #app .page .team-card .team-photo img{width:84%;height:84%;max-width:84%;max-height:84%;object-fit:contain;border-radius:50%}
+body #app .page .team-card .team-body{padding:10px 11px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:4px;align-items:start;text-align:left}
+body #app .page .team-card .team-name{grid-column:1;grid-row:1;font-size:clamp(1.04rem,1.4vw,1.32rem);line-height:1.12;margin:0;white-space:normal;overflow-wrap:anywhere}
+body #app .page .team-card .team-franchise{grid-column:1/-1;margin:0;min-height:0;font-size:.73rem;line-height:1.28;overflow-wrap:anywhere}
+body #app .page .team-card .team-record{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;text-align:right;gap:0;border:0;padding:0;margin:0}
+body #app .page .team-card .team-record strong{font-size:1rem;line-height:1.15}
+body #app .page .team-card .team-record span{font-size:.55rem;line-height:1.2;letter-spacing:.025em;text-align:right}
+body #app .page .team-card .team-body>:not(.team-name):not(.team-franchise):not(.team-record){grid-column:1/-1;margin-top:1px}
+@media(max-width:420px){body #app .page .team-card .team-body{padding:8px;column-gap:6px}body #app .page .team-card .team-record strong{font-size:.9rem}body #app .page .team-card .team-name{font-size:1rem}}
+
+/* Fit the actual player silhouette, not the transparent margins around the photograph. */
+.at-photo.at-framed{container-type:size;overflow:hidden}
+.at-photo.at-framed img{--at-unit:min(calc(100cqw / var(--at-bw)),calc(100cqh / var(--at-bh)));position:absolute;max-width:none!important;max-height:none!important;width:calc(var(--at-unit)*var(--at-iw))!important;height:calc(var(--at-unit)*var(--at-ih))!important;left:calc(50% - var(--at-unit)*(var(--at-x) + var(--at-bw)/2));bottom:calc(-1 * var(--at-unit)*(var(--at-ih) - var(--at-y) - var(--at-bh)));object-fit:fill;clip-path:inset(calc(100%*var(--at-y)/var(--at-ih)) calc(100%*(var(--at-iw) - var(--at-x) - var(--at-bw))/var(--at-iw)) calc(100%*(var(--at-ih) - var(--at-y) - var(--at-bh))/var(--at-ih)) calc(100%*var(--at-x)/var(--at-iw)));transform:none!important}
+#modalContent .at-heading label{flex:0 0 auto;max-width:none}
+#modalContent .at-heading select{width:auto!important;min-width:88px!important;max-width:none!important}
+#modalContent .at-heading>div{min-width:0}
+body #app .page .team-card{height:auto;min-height:0}
+body #app .page .team-card .team-body{flex:1;grid-template-rows:auto auto auto;align-content:start}
+body #app .page .team-card .team-trophy-case{min-height:0;gap:4px;flex-wrap:wrap;margin:2px 0 0}
+body #app .page .team-card .team-trophy-case .trophy-unit{font-size:.7rem;padding:4px 7px}
+@media(max-width:420px){#modalContent .at-heading select{min-width:83px!important;font-size:.75rem!important}}

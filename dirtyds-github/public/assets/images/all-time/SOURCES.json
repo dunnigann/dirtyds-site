@@ -14,21 +14,57 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3052587.png",
     "club": "tb",
     "logo": "assets/images/all-time/nfl-tb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "action": "assets/images/all-time/bakermayfield-QB-action.webp",
+    "bounds": [
+      700,
+      467,
+      244,
+      25,
+      201,
+      427
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/2mAYbIT4HSxOAg74ErDI.g--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA-/https%3A/media.zenfs.com/en/usa_today_sports_articles_558/30889d5154b390d2849cc0615b04eafd",
+    "actionPage": "Baker Mayfield injury update: Buccaneers QB to get MRI on shoulder - AOL (https://www.aol.co.uk/articles/baker-mayfield-injury-buccaneers-qb-022826260.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "austinekeler:RB": {
     "portrait": "assets/images/all-time/austinekeler-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3068267.png",
     "club": "wsh",
     "logo": "assets/images/all-time/nfl-wsh.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/austinekeler-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      254,
+      14,
+      233,
+      446
+    ],
+    "actionSource": "https://s.yimg.com/os/en/athlon_sports_articles_610/ed6724b5154aa28f75bac72c1ae630b2",
+    "actionPage": "Austin Ekeler Opens Up About Ugly Departure from Chargers - Yahoo Sports (https://sports.yahoo.com/article/austin-ekeler-opens-ugly-departure-181932452.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "brettmaher:K": {
     "portrait": "assets/images/all-time/brettmaher-K-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/16486.png",
     "club": "dal",
     "logo": "assets/images/all-time/nfl-dal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/brettmaher-K-action.webp",
+    "bounds": [
+      700,
+      467,
+      268,
+      38,
+      323,
+      371
+    ],
+    "actionSource": "https://legacymedia.sportsplatform.io/image/upload/v1675282013/xnxlyzq0eqbsxof60k75.jpg",
+    "actionPage": "Jerry Jones Says Cowboys Will Look to Replace Brett Maher After Playoff Struggles (https://bleacherreport.com/articles/10063823-jerry-jones-says-cowboys-will-look-to-replace-brett-maher-after-playoff-struggles)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "keenanallen:WR": {
     "portrait": "assets/images/all-time/keenanallen-WR-portrait.webp",
@@ -45,14 +81,38 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7564.jpg",
     "club": "cin",
     "logo": "assets/images/all-time/nfl-cin.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "action": "assets/images/all-time/jamarrchase-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      251,
+      26,
+      204,
+      432
+    ],
+    "actionSource": "https://legacymedia.sportsplatform.io/image/upload/v1738531169/f2feksnb5zcwlmgn23lk.jpg?w=1200",
+    "actionPage": "NFL GM Compares Lakers' Luka-Anthony Davis Trade to Ja'Marr Chase for Mike Evans (https://bleacherreport.com/articles/10153244-nfl-gm-compares-lakers-luka-anthony-davis-trade-to-jamarr-chase-for-mike-evans)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jamesconner:RB": {
     "portrait": "assets/images/all-time/jamesconner-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3045147.png",
     "club": "ari",
     "logo": "assets/images/all-time/nfl-ari.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+    "action": "assets/images/all-time/jamesconner-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      123,
+      1,
+      341,
+      393
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/cardinals/zjkr3vwlg9afu3fwsjp8",
+    "actionPage": "https://www.azcardinals.com/news/cardinals-see-playoff-hopes-end-with-loss-in-carolina",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:dal": {
     "club": "dal",
@@ -64,14 +124,38 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4242335.png",
     "club": "ind",
     "logo": "assets/images/all-time/nfl-ind.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "action": "assets/images/all-time/jonathantaylor-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      53,
+      33,
+      386,
+      654
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/all_badgers/01k69wd7ytehh3p6783v.jpg",
+    "actionPage": "Jonathan Taylor on the verge of setting new Wisconsin Badgers record in the NFL (https://www.si.com/college/wisconsin/badgers-in-the-nfl/jonathan-taylor-on-the-verge-of-setting-new-record-melvin-gordon-rushing-yards)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "leonardfournette:RB": {
     "portrait": "assets/images/all-time/leonardfournette-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3115364.png",
     "club": "tb",
     "logo": "assets/images/all-time/nfl-tb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "action": "assets/images/all-time/leonardfournette-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      90,
+      0,
+      346,
+      394
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/jaguars/yftcblhrbqt9hz5jkynu",
+    "actionPage": "Leonard Fournette's toughest runs vs. the Bills | Week 12 (https://www.jaguars.com/video/leonard-fournette-s-toughest-runs-vs-the-bills-week-12)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "georgekittle:TE": {
     "portrait": "assets/images/all-time/georgekittle-TE-portrait.webp",
@@ -118,21 +202,57 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9221.jpg",
     "club": "det",
     "logo": "assets/images/all-time/nfl-det.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/jahmyrgibbs-RB-action.webp",
+    "bounds": [
+      700,
+      525,
+      257,
+      11,
+      429,
+      508
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/196/01k83htf858xavrwcsg1.jpg",
+    "actionPage": "https://www.si.com/nfl/lions/",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jakeelliott:K": {
     "portrait": "assets/images/all-time/jakeelliott-K-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3050478.png",
     "club": "phi",
     "logo": "assets/images/all-time/nfl-phi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "action": "assets/images/all-time/jakeelliott-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      236,
+      0,
+      321,
+      383
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/eagles/zzbbtbtx1geiv7dplktd",
+    "actionPage": "Jake Elliott named NFC Special Teams Player of the Week (https://www.philadelphiaeagles.com/news/jake-elliott-named-nfc-special-teams-player-of-the-week-1-patriots)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "toddgurley:RB": {
     "portrait": "assets/images/all-time/toddgurley-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2977644.png",
     "club": "lar",
     "logo": "assets/images/all-time/nfl-lar.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "action": "assets/images/all-time/toddgurley-RB-action.webp",
+    "bounds": [
+      700,
+      525,
+      270,
+      26,
+      349,
+      480
+    ],
+    "actionSource": "https://legacymedia.sportsplatform.io/image/upload/v1666380777/aojscfhbb0vmcjlp9dq3.jpg?w=2048",
+    "actionPage": "Todd Gurley Announces NFL Retirement; Former Rams, Falcons RB Named 2-Time All-Pro (https://bleacherreport.com/articles/10016708-todd-gurley-announces-nfl-retirement-former-rams-falcons-rb-named-2-time-all-pro)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jaylenwaddle:WR": {
     "portrait": "assets/images/all-time/jaylenwaddle-WR-portrait.webp",
@@ -169,7 +289,19 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
     "club": "sf",
     "logo": "assets/images/all-time/nfl-sf.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+    "action": "assets/images/all-time/christianmccaffrey-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      215,
+      9,
+      222,
+      448
+    ],
+    "actionSource": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/ap_images/557a423d3c994092a15a5ea4cc3c78bd/Seahawks_49ers_Football_48698_4247x2832_%28328%2C220%29.jpg",
+    "actionPage": "Christian McCaffrey 'as Healthy as Can Be' After Injury Rehab, 49ers HC Shanahan Says (https://bleacherreport.com/articles/25200461-christian-mccaffrey-healthy-can-be-after-injury-rehab-49ers-hc-shanahan-says)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "saquonbarkley:RB": {
     "portrait": "assets/images/all-time/saquonbarkley-RB-portrait.webp",
@@ -186,28 +318,76 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7839.jpg",
     "club": "cin",
     "logo": "assets/images/all-time/nfl-cin.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "action": "assets/images/all-time/evanmcpherson-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      236,
+      1,
+      384,
+      393
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/bengals/mhrmm2hvnop5dkqvdniy",
+    "actionPage": "Evan McPherson's 35-yard FG gives Bengals a walk-off win (https://www.bengals.com/video/evan-mcpherson-s-35-yard-fg-gives-bengals-a-walk-off-win)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "amonrastbrown:WR": {
     "portrait": "assets/images/all-time/amonrastbrown-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7547.jpg",
     "club": "det",
     "logo": "assets/images/all-time/nfl-det.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/amonrastbrown-WR-action.webp",
+    "bounds": [
+      700,
+      700,
+      59,
+      51,
+      488,
+      609
+    ],
+    "actionSource": "https://res.cloudinary.com/ybmedia/image/upload/c_crop%2Ch_1333%2Cw_2000%2Cx_0%2Cy_3/c_fill%2Cf_auto%2Ch_1200%2Cq_auto%2Cw_1200/v1/m/2/4/24f5e1135d0b2798d3d94f75175714faab64e965/lions-wr-amon-ra-st-brown-shares-warning-extension.jpg",
+    "actionPage": "Lions WR Amon-Ra St. Brown shares warning after extension | Yardbarker (https://www.yardbarker.com/nfl/articles/lions_wr_amon_ra_st_brown_shares_warning_after_contract_extension/s1_13132_40282152)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "kennethwalker:RB": {
     "portrait": "assets/images/all-time/kennethwalker-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8151.jpg",
     "club": "kc",
     "logo": "assets/images/all-time/nfl-kc.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/kennethwalker-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      162,
+      29,
+      442,
+      631
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/si/01kje9br7v4a2c92fh4t.jpg",
+    "actionPage": "Albert Breer\u2019s NFL Combine Notes: An Intriguing Suitor for Kenneth Walker III (https://www.si.com/nfl/albert-breer-nfl-combine-kenneth-walker-iii-suitors)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "zachertz:TE": {
     "portrait": "assets/images/all-time/zachertz-TE-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/15835.png",
     "club": "phi",
     "logo": "assets/images/all-time/nfl-phi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "action": "assets/images/all-time/zachertz-TE-action.webp",
+    "bounds": [
+      700,
+      559,
+      26,
+      32,
+      403,
+      527
+    ],
+    "actionSource": "https://www.si.com/.image/t_share/MTY4MTcyMDEzMTM0NTU0Mzg1/eagles-zach-ertz-contract-extensionjpg.jpg",
+    "actionPage": "Eagles sign TE Zach Ertz to five-year contract extension (https://www.si.com/nfl/2016/01/25/philadelphia-eagles-zach-ertz-contract-extension-0)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:buf": {
     "club": "buf",
@@ -219,14 +399,38 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11564.jpg",
     "club": "ne",
     "logo": "assets/images/all-time/nfl-ne.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "action": "assets/images/all-time/drakemaye-QB-action.webp",
+    "bounds": [
+      700,
+      467,
+      247,
+      40,
+      234,
+      408
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/dyJMpQBv661WMm1r1wn05g--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/sb_nation_articles_115/b7326f5573bf60a13f7b5ba539153b19",
+    "actionPage": "Patriots QB Drake Maye named 2025 PFWA Most Improved Player of the Year - Yahoo Sports (https://sports.yahoo.com/articles/patriots-qb-drake-maye-named-184927453.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jamescook:RB": {
     "portrait": "assets/images/all-time/jamescook-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8138.jpg",
     "club": "buf",
     "logo": "assets/images/all-time/nfl-buf.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "action": "assets/images/all-time/jamescook-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      200,
+      0,
+      363,
+      394
+    ],
+    "actionSource": "https://athlonsports.com/.image/MjY6MDAwMDAwMDAxNTg0ODk3/nfl-detroit-lions-at-buffalo-bills.jpg?ar=16-9&profile=w2560&x=52&y=21",
+    "actionPage": "Jeremy Fowler Predicts James Cook III's Contract Could Become an Issue for the Bills - Athlon (https://athlonsports.com/nfl/buffalo-bills/james-cook-bills-contract-status)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:sea": {
     "club": "sea",
@@ -248,21 +452,57 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3051392.png",
     "club": "dal",
     "logo": "assets/images/all-time/nfl-dal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/ezekielelliott-RB-action.webp",
+    "bounds": [
+      700,
+      466,
+      81,
+      30,
+      467,
+      436
+    ],
+    "actionSource": "https://dmn-dallas-news-prod.cdn.arcpublishing.com/resizer/v2/ZFSPV3OEVJA5LD2HABWDKQVAPI.jpg?auth=4994e08d50891a7049b27c293559575825650de120a46cdd3a0d9fae6a6b1e7f&focal=980%2C74&height=553&quality=80&width=830",
+    "actionPage": "5 issues facing the Cowboys\u2019 offense this offseason, not including QB Dak Prescott (https://www.dallasnews.com/sports/cowboys/2021/01/18/here-are-5-issues-facing-the-cowboys-offense-this-offseason-not-including-dak-prescott/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "joemixon:RB": {
     "portrait": "assets/images/all-time/joemixon-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116385.png",
     "club": "sea",
     "logo": "assets/images/all-time/nfl-sea.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/joemixon-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      141,
+      3,
+      372,
+      391
+    ],
+    "actionSource": "https://static.www.nfl.com/image/private/t_editorial_landscape_12_desktop/league/o75vzfjttrkhzko2xfzi",
+    "actionPage": "Joe Mixon says opponents aren't laughing at Bengals anymore: 'They know what's going on' | Latest NFL News, Analysis & Updates | NFL.com (https://www.nfl.com/news/joe-mixon-opponents-laughing-at-bengals-anymore-raiders-wild-card)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jasonmyers:K": {
     "portrait": "assets/images/all-time/jasonmyers-K-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2473037.png",
     "club": "sea",
     "logo": "assets/images/all-time/nfl-sea.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/jasonmyers-K-action.webp",
+    "bounds": [
+      700,
+      700,
+      88,
+      6,
+      505,
+      694
+    ],
+    "actionSource": "https://pbs.twimg.com/media/HArlsjWXsAAQnI5.jpg",
+    "actionPage": "Bovada (@BovadaOfficial) on X (https://x.com/BovadaOfficial/status/2020680039864385940)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:kc": {
     "club": "kc",
@@ -274,14 +514,38 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4360438.png",
     "club": "wsh",
     "logo": "assets/images/all-time/nfl-wsh.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/brandonaiyuk-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      279,
+      14,
+      300,
+      441
+    ],
+    "actionSource": "https://s.hdnux.com/photos/01/37/12/71/24948336/3/rawImage.jpg",
+    "actionPage": "Everything we know about the 49ers-Brandon Aiyuk drama (https://www.sfgate.com/49ers/article/49ers-brandon-aiyuk-drama-trade-19418521.php)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "aaronjones:RB": {
     "portrait": "assets/images/all-time/aaronjones-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3042519.png",
     "club": "min",
     "logo": "assets/images/all-time/nfl-min.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "action": "assets/images/all-time/aaronjones-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      0,
+      22,
+      565,
+      676
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/inside_the_vikings/01k9j5r8jw3emywyeffc.jpg",
+    "actionPage": "Aaron Jones expected to play Sunday against Ravens, report says (https://www.si.com/nfl/vikings/onsi/injuries/aaron-jones-expected-to-play-sunday-against-ravens-report-says)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "davanteadams:WR": {
     "portrait": "assets/images/all-time/davanteadams-WR-portrait.webp",
@@ -318,7 +582,19 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4360294.png",
     "club": "wsh",
     "logo": "assets/images/all-time/nfl-wsh.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/antoniogibson-RB-action.webp",
+    "bounds": [
+      700,
+      525,
+      98,
+      17,
+      400,
+      508
+    ],
+    "actionSource": "https://wallpapers.com/images/hd/antonio-gibson-washington-football-team-action-bzfwfoty233xq8bo.jpg",
+    "actionPage": "Download Antonio Gibson Washington Football Team Action Wallpaper | Wallpapers.com (https://wallpapers.com/wallpapers/antonio-gibson-washington-football-team-action-bzfwfoty233xq8bo.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "mikeevans:WR": {
     "portrait": "assets/images/all-time/mikeevans-WR-portrait.webp",
@@ -335,7 +611,19 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11533.jpg",
     "club": "dal",
     "logo": "assets/images/all-time/nfl-dal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/brandonaubrey-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      188,
+      4,
+      310,
+      389
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/cowboys/lhio9dxqwdzuaneefdkc",
+    "actionPage": "Cowboys y Brandon Aubrey llegan a un acuerdo por una extensi\u00f3n hist\u00f3rica (https://www.dallascowboys.com/news/cowboys-y-brandon-aubrey-llegan-a-un-acuerdo-por-una-extension-historica)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "juliojones:WR": {
     "portrait": "assets/images/all-time/juliojones-WR-portrait.webp",
@@ -397,14 +685,38 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3054850.png",
     "club": "no",
     "logo": "assets/images/all-time/nfl-no.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+    "action": "assets/images/all-time/alvinkamara-RB-action.webp",
+    "bounds": [
+      700,
+      525,
+      205,
+      72,
+      338,
+      407
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/buffs_beat/01jrvad6h3rq9bb24g1e.jpg",
+    "actionPage": "New Orleans Saints' Alvin Kamara Gives Tips To Colorado Buffaloes Backfield (https://www.si.com/college/colorado/football/new-orleans-saints-alvin-kamara-gives-tips-colorado-buffaloes-backfield-marshall-faulk-deion-sander-isaiah-augustave)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "drewbrees:QB": {
     "portrait": "assets/images/all-time/drewbrees-QB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2580.png",
     "club": "no",
     "logo": "assets/images/all-time/nfl-no.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+    "action": "assets/images/all-time/drewbrees-QB-action.webp",
+    "bounds": [
+      700,
+      551,
+      61,
+      22,
+      469,
+      529
+    ],
+    "actionSource": "https://a.espncdn.com/photo/2015/1221/r38272_2404x1891cc.jpg",
+    "actionPage": "Drew Brees - Photos: Lions vs. Saints - ESPN (https://www.espn.com/nfl/photos/gallery/_/id/14418670/image/16/lions-vs-saints)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "joshallen:QB": {
     "portrait": "assets/images/all-time/joshallen-QB-portrait.webp",
@@ -441,28 +753,76 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4052042.png",
     "club": "jax",
     "logo": "assets/images/all-time/nfl-jax.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
+    "action": "assets/images/all-time/jamesrobinson-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      66,
+      6,
+      377,
+      451
+    ],
+    "actionSource": "https://media.pff.com/2020/09/James-Robinson2.jpg",
+    "actionPage": "NFL Week 3 PFF ReFocused: Miami Dolphins 31, Jacksonville Jaguars 13 (https://www.pff.com/news/nfl-2020-week-2-pff-refocused-miami-dolphins-31-jacksonville-jaguars-13)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "kareemhunt:RB": {
     "portrait": "assets/images/all-time/kareemhunt-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3059915.png",
     "club": "cle",
     "logo": "assets/images/all-time/nfl-cle.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "action": "assets/images/all-time/kareemhunt-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      196,
+      19,
+      414,
+      647
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/arrowhead_report/01k63qj5qs3b8k0pje63.jpg",
+    "actionPage": "Kareem Hunt Talks Jump-Starting Chiefs Run Game (https://www.si.com/nfl/chiefs/onsi/kareem-hunt-kansas-city-andy-reid-isiah-pacheco-baltimore-ravens)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "dalvincook:RB": {
     "portrait": "assets/images/all-time/dalvincook-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3116593.png",
     "club": "min",
     "logo": "assets/images/all-time/nfl-min.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+    "action": "assets/images/all-time/dalvincook-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      95,
+      18,
+      538,
+      590
+    ],
+    "actionSource": "https://img.apmcdn.org/9c65a535dfc38b1c5fa22913bf8fe324b415c7ac/square/182dfb-20191117-vikings01.jpg",
+    "actionPage": "Vikings sign RB Dalvin Cook to 5-year, $63M extension | MPR News (https://www.mprnews.org/story/2020/09/12/vikings-sign-rb-dalvin-cook-to-5year-63m-extension)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "joshjacobs:RB": {
     "portrait": "assets/images/all-time/joshjacobs-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4047365.png",
     "club": "gb",
     "logo": "assets/images/all-time/nfl-gb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "action": "assets/images/all-time/joshjacobs-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      205,
+      40,
+      259,
+      384
+    ],
+    "actionSource": "https://statico.profootballnetwork.com/wp-content/uploads/2025/12/17051817/josh-jacobs-injury-update-12-17-25-3840x2560.jpg",
+    "actionPage": "Josh Jacobs Injury Update: Will the Packers Star Play in Week 16 vs. Bears? (https://www.profootballnetwork.com/josh-jacobs-injury-update-packers-bears/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:den": {
     "club": "den",
@@ -509,7 +869,19 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3051909.png",
     "club": "mia",
     "logo": "assets/images/all-time/nfl-mia.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "action": "assets/images/all-time/danielcarlson-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      369,
+      21,
+      212,
+      360
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cx_0%2Cy_261%2Cw_3523%2Ch_1981/c_fill%2Cw_1440%2Car_1440%3A810%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/raiders_today/01j53yv329ptaxhkvkgm.jpg",
+    "actionPage": "REPORT: Raiders' Daniel Carlson Receives Honor For Preseason Week 1 (https://www.si.com/nfl/raiders/onsi/news/report-raiders-daniel-carlson-receives-honor-for-preseason-week-1-01j53wxmgc40)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "dkmetcalf:WR": {
     "portrait": "assets/images/all-time/dkmetcalf-WR-portrait.webp",
@@ -526,14 +898,38 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2576925.png",
     "club": "car",
     "logo": "assets/images/all-time/nfl-car.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "action": "assets/images/all-time/darrenwaller-TE-action.webp",
+    "bounds": [
+      700,
+      394,
+      238,
+      7,
+      226,
+      387
+    ],
+    "actionSource": "https://static.www.nfl.com/image/private/t_editorial_landscape_12_desktop/league/ne6pfrrdrhl4coeviprt",
+    "actionPage": "Raiders' Darren Waller: Tight end position 'becoming more and more fit to carry a team's passing game' | Latest NFL News, Analysis & Updates | NFL.com (https://www.nfl.com/news/raiders-darren-waller-tight-end-position-becoming-more-and-more-fit-to-carry)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "andrewluck:QB": {
     "portrait": "assets/images/all-time/andrewluck-QB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/14874.png",
     "club": "ind",
     "logo": "assets/images/all-time/nfl-ind.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "action": "assets/images/all-time/andrewluck-QB-action.webp",
+    "bounds": [
+      585,
+      700,
+      161,
+      58,
+      235,
+      602
+    ],
+    "actionSource": "https://www.theringer.com/_next/image?dpl=1c20a626048dc0d827244be30b4eb6fb2f430db6&q=75&url=https%3A%2F%2Fwp.theringer.com%2Fwp-content%2Fuploads%2F2024%2F11%2FAndrew-Luck-scaled.jpg&w=3840",
+    "actionPage": "Andrew Luck Was a Generational Talent. His Legacy Lies in What Could Have Been. - The Ringer (https://www.theringer.com/2019/08/25/nfl/andrew-luck-retirement-indianapolis-colts-generational-qb-talent)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:sf": {
     "club": "sf",
@@ -545,7 +941,19 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/12649.png",
     "club": "ne",
     "logo": "assets/images/all-time/nfl-ne.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "action": "assets/images/all-time/julianedelman-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      280,
+      32,
+      367,
+      435
+    ],
+    "actionSource": "https://985thesportshub.com/uploads/2020/01/Julian-Edelman-Patriots-Browns-copy.jpg?format=auto&optimize=high&width=1440",
+    "actionPage": "Julian Edelman announces his retirement from the NFL - 98.5 The Sports Hub - Boston's Home For Sports (https://985thesportshub.com/2021/04/12/julian-edelman-announces-his-retirement-from-the-nfl/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "tylerlockett:WR": {
     "portrait": "assets/images/all-time/tylerlockett-WR-portrait.webp",
@@ -592,21 +1000,57 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/13229.png",
     "club": "tb",
     "logo": "assets/images/all-time/nfl-tb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "action": "assets/images/all-time/robgronkowski-TE-action.webp",
+    "bounds": [
+      700,
+      454,
+      159,
+      23,
+      389,
+      431
+    ],
+    "actionSource": "https://a.espncdn.com/photo/2016/0124/r47729_3501x2273cc.jpg",
+    "actionPage": "Gronkowski's Touchdown - Photos: Patriots vs. Broncos in AFC Championship - ESPN (https://www.espn.com/nfl/photos/gallery/_/id/14627351/image/30/patriots-vs-broncos-afc-championship)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jaxonsmithnjigba:WR": {
     "portrait": "assets/images/all-time/jaxonsmithnjigba-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9488.jpg",
     "club": "sea",
     "logo": "assets/images/all-time/nfl-sea.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+    "action": "assets/images/all-time/jaxonsmithnjigba-WR-action.webp",
+    "bounds": [
+      700,
+      394,
+      194,
+      6,
+      277,
+      388
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cw_4317%2Ch_2428%2Cx_0%2Cy_91/images/ImagnImages/mmsport/all_seahawks/01kdytxzkzw8wb64g1rh",
+    "actionPage": "The impossibly brilliant versatility of Jaxon Smith-Njigba\u2019s 2025 season (https://www.si.com/nfl/seahawks/onsi/seahawks-news/the-impossibly-brilliant-versatility-of-jaxon-smith-njigba-s-2025-season-01kdytwaz6t2)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "derrickhenry:RB": {
     "portrait": "assets/images/all-time/derrickhenry-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3043078.png",
     "club": "bal",
     "logo": "assets/images/all-time/nfl-bal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "action": "assets/images/all-time/derrickhenry-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      237,
+      123,
+      283,
+      512
+    ],
+    "actionSource": "https://static.wixstatic.com/media/065732_8379e76461c24681840b24faa47a14b9~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/065732_8379e76461c24681840b24faa47a14b9~mv2.jpg",
+    "actionPage": "Ranking the 25 Best Running Backs in NFL History (https://www.sidelineshuffle.com/post/ranking-the-25-best-running-backs-in-nfl-history)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "stefondiggs:WR": {
     "portrait": "assets/images/all-time/stefondiggs-WR-portrait.webp",
@@ -623,7 +1067,19 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9509.jpg",
     "club": "atl",
     "logo": "assets/images/all-time/nfl-atl.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/bijanrobinson-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      102,
+      32,
+      415,
+      654
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/si_collects/01kje1rxvqycthscaaht.jpg",
+    "actionPage": "2025 Panini Honors Football: Buyback Autographs, Parallels, and Rookie Chases (https://www.si.com/collectibles/2025-panini-honors-football-buyback-autographs-parallels-and-rookie-chases)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "aaronrodgers:QB": {
     "portrait": "assets/images/all-time/aaronrodgers-QB-portrait.webp",
@@ -655,14 +1111,38 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9226.jpg",
     "club": "mia",
     "logo": "assets/images/all-time/nfl-mia.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+    "action": "assets/images/all-time/devonachane-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      170,
+      15,
+      412,
+      428
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/Qf12DIQB4ss4MKTqX6ntaQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/sb_nation_articles_115/81c14c016ad565fd4547dce1d7a81061",
+    "actionPage": "Extension for Achane is a priority \u2013 The Splash Zone 4/1/26 ...Middle East (https://eng.pressbee.net/show4611290.html?title=extension-for-achane-is-a-priority-the-splash-zone-4-1-26)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jaylenwarren:RB": {
     "portrait": "assets/images/all-time/jaylenwarren-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8228.jpg",
     "club": "pit",
     "logo": "assets/images/all-time/nfl-pit.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "action": "assets/images/all-time/jaylenwarren-RB-action.webp",
+    "bounds": [
+      700,
+      478,
+      272,
+      20,
+      248,
+      458
+    ],
+    "actionSource": "https://www.rotoballer.com/wp-content/uploads/2024/12/Jaylen-Warren-Fantasy-Football-Rankings-Waiver-Wire-Pickups-Draft-Sleepers-icon-rotoballer-1220x833-1220x833.jpeg",
+    "actionPage": "Is Jaylen Warren or Kaleb Johnson the Starting RB for the Steelers? Who Should You Draft in Fantasy Football? (2025) | Fantasy News (https://www.rotoballer.com/is-jaylen-warren-or-kaleb-johnson-the-starting-rb-for-the-steelers-who-should-you-draft-in-fantasy-football-2025/1661315)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:phi": {
     "club": "phi",
@@ -674,21 +1154,57 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7594.jpg",
     "club": "car",
     "logo": "assets/images/all-time/nfl-car.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "action": "assets/images/all-time/chubahubbard-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      305,
+      5,
+      377,
+      389
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/panthers/kogwls1wi4lhhvb7yhsl",
+    "actionPage": "https://www.panthers.com/photos/photos-best-of-chuba-hubbard-2025",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jaydendaniels:QB": {
     "portrait": "assets/images/all-time/jaydendaniels-QB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11566.jpg",
     "club": "wsh",
     "logo": "assets/images/all-time/nfl-wsh.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/jaydendaniels-QB-action.webp",
+    "bounds": [
+      560,
+      700,
+      146,
+      71,
+      304,
+      629
+    ],
+    "actionSource": "https://pbs.twimg.com/media/G7a8cmTW4AE-Jh-.jpg",
+    "actionPage": "Washington Commanders (@Commanders) on X (https://x.com/Commanders/status/1996992816426447271)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "tylerloop:K": {
     "portrait": "assets/images/all-time/tylerloop-K-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12711.jpg",
     "club": "bal",
     "logo": "assets/images/all-time/nfl-bal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "action": "assets/images/all-time/tylerloop-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      208,
+      15,
+      418,
+      374
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/ravens/umsb7fjakrqqfap4gzca",
+    "actionPage": "Tyler Loop Gets His Footing at Rookie Minicamp (https://www.baltimoreravens.com/news/tyler-loop-rhythm-rookie-minicamp-john-harbaugh-justin-tucker)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:gb": {
     "club": "gb",
@@ -730,14 +1246,38 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3128720.png",
     "club": "cle",
     "logo": "assets/images/all-time/nfl-cle.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "action": "assets/images/all-time/nickchubb-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      77,
+      49,
+      503,
+      616
+    ],
+    "actionSource": "https://athlonsports.com/.image/t_share/MjA5NzA2MDYwMDQxMTY4MzM3/usatsi_21390845.jpg",
+    "actionPage": "Cleveland Browns 'Want to Hit Nick!' Chubb 'Feels Like A Dream' Practicing After Injury - Athlon (https://athlonsports.com/nfl/browns-digest/cleveland-browns-hit-nick-chubb-feels-like-dream-practicing-after-injury-washington-commanders-preview-news-jok)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "chrisboswell:K": {
     "portrait": "assets/images/all-time/chrisboswell-K-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/17372.png",
     "club": "pit",
     "logo": "assets/images/all-time/nfl-pit.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "action": "assets/images/all-time/chrisboswell-K-action.webp",
+    "bounds": [
+      700,
+      472,
+      242,
+      13,
+      361,
+      417
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/vHdR0mo8cxmfmEn.NriFAA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0NztjZj13ZWJw/https%3A/media.zenfs.com/en/steelers_now_articles_971/6b731bec98cb4041fcd46162103391a6",
+    "actionPage": "Chris Boswell Opens Up on Record-Breaking Contract Extension - Yahoo Sports (https://sports.yahoo.com/articles/chris-boswell-opens-record-breaking-183242036.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "mikewilliams:WR": {
     "portrait": "assets/images/all-time/mikewilliams-WR-portrait.webp",
@@ -754,35 +1294,95 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11604.jpg",
     "club": "lv",
     "logo": "assets/images/all-time/nfl-lv.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "action": "assets/images/all-time/brockbowers-TE-action.webp",
+    "bounds": [
+      700,
+      467,
+      264,
+      39,
+      260,
+      395
+    ],
+    "actionSource": "https://deweb-519a7.b-cdn.net/post-images/0fedba4b-1b57-4cc7-957a-19fd56d3e59c.jpeg",
+    "actionPage": "Brock Bowers Pro Bowl Nod Was A Reputation Vote, But He Deserved It (https://roundtable.io/sports/nfl/raiders/opinions/brock-bowers-pro-bowl-nod-was-a-reputation-vote-but-he-deserved-it)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "davidnjoku:TE": {
     "portrait": "assets/images/all-time/davidnjoku-TE-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3123076.png",
     "club": "lac",
     "logo": "assets/images/all-time/nfl-lac.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "action": "assets/images/all-time/davidnjoku-TE-action.webp",
+    "bounds": [
+      700,
+      700,
+      134,
+      73,
+      388,
+      559
+    ],
+    "actionSource": "https://fanatics.frgimages.com/cleveland-browns/david-njoku-cleveland-browns-unsigned-extends-for-a-catch-photograph_pi5265000_ff_5265723-73f99273eec59d61e754_full.jpg?_hv=2&w=1018",
+    "actionPage": "David Njoku Cleveland Browns Unsigned Extends for a Catch Photograph (https://shop.clevelandbrowns.com/david-njoku-cleveland-browns-unsigned-extends-for-a-catch-photograph/p-16791738303570%2Bz-860-2906713203)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "dandreswift:RB": {
     "portrait": "assets/images/all-time/dandreswift-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4259545.png",
     "club": "chi",
     "logo": "assets/images/all-time/nfl-chi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "action": "assets/images/all-time/dandreswift-RB-action.webp",
+    "bounds": [
+      700,
+      482,
+      34,
+      20,
+      568,
+      462
+    ],
+    "actionSource": "https://cloudfront-us-east-1.images.arcpublishing.com/pmn/NHRU5VYP55GDBEBNJKDLNNJUYQ.jpg",
+    "actionPage": "Eagles beat writers weigh in on new running back D'Andre Swift (https://www.inquirer.com/eagles/eagles-trade-grades-dandre-swift-lions-20230501.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "nickfolk:K": {
     "portrait": "assets/images/all-time/nickfolk-K-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/10621.png",
     "club": "ne",
     "logo": "assets/images/all-time/nfl-ne.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
+    "action": "assets/images/all-time/nickfolk-K-action.webp",
+    "bounds": [
+      700,
+      394,
+      257,
+      0,
+      378,
+      394
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/falcons/zzsa28ejnlgbhr4yw4eu",
+    "actionPage": "Nick Folk's 34-yard FG pushes Falcons' lead to 17-6 at the half (https://www.atlantafalcons.com/video/nick-folk-s-34-yard-fg-pushes-falcons-lead-to-17-6-at-the-half)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "davidmontgomery:RB": {
     "portrait": "assets/images/all-time/davidmontgomery-RB-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4035538.png",
     "club": "hou",
     "logo": "assets/images/all-time/nfl-hou.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
+    "action": "assets/images/all-time/davidmontgomery-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      150,
+      0,
+      431,
+      394
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/bears/snskjfvhxbeg47v7hauw",
+    "actionPage": "David Montgomery values victories over yards (https://www.chicagobears.com/news/montgomery-values-victories-over-yards)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:jax": {
     "club": "jax",
@@ -814,28 +1414,76 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3049899.png",
     "club": "atl",
     "logo": "assets/images/all-time/nfl-atl.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/younghoekoo-K-action.webp",
+    "bounds": [
+      700,
+      700,
+      138,
+      23,
+      562,
+      677
+    ],
+    "actionSource": "https://www.washingtonpost.com/wp-apps/imrs.php?h=1800&src=https%3A%2F%2Farc-anglerfish-washpost-prod-washpost.s3.amazonaws.com%2Fpublic%2FI24MXYM2USPAZKN6GTERZRTUPA.jpg&w=1800",
+    "actionPage": "NFL kickers are \u2018bigger, stronger, smarter\u2019 and have never been better - The Washington Post (https://www.washingtonpost.com/sports/2023/12/09/nfl-kickers/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "garrettwilson:WR": {
     "portrait": "assets/images/all-time/garrettwilson-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8146.jpg",
     "club": "nyj",
     "logo": "assets/images/all-time/nfl-nyj.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+    "action": "assets/images/all-time/garrettwilson-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      256,
+      38,
+      226,
+      424
+    ],
+    "actionSource": "https://legacymedia.sportsplatform.io/image/upload/v1704741219/sn22lhy743jryryo6c56.jpg",
+    "actionPage": "Jets' Garrett Wilson Calls 2023 NFL Season the 'Worst Year of My Life' (https://bleacherreport.com/articles/10104128-jets-garrett-wilson-calls-2023-nfl-season-the-worst-year-of-my-life)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "haroldfannin:TE": {
     "portrait": "assets/images/all-time/haroldfannin-TE-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12506.jpg",
     "club": "cle",
     "logo": "assets/images/all-time/nfl-cle.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+    "action": "assets/images/all-time/haroldfannin-TE-action.webp",
+    "bounds": [
+      700,
+      394,
+      180,
+      15,
+      384,
+      379
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/SRsJMMQ.SXjXyEBz8o.geQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/dawg_pound_daily_articles_269/d9a2832c6fb8f3df84687c52686b0bd6",
+    "actionPage": "One overlooked stat shows just how special Harold Fannin Jr.'s rookie season was - Yahoo Sports (https://sports.yahoo.com/articles/one-overlooked-stat-shows-just-090001846.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "rasheerice:WR": {
     "portrait": "assets/images/all-time/rasheerice-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10229.jpg",
     "club": "kc",
     "logo": "assets/images/all-time/nfl-kc.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+    "action": "assets/images/all-time/rasheerice-WR-action.webp",
+    "bounds": [
+      700,
+      525,
+      226,
+      36,
+      341,
+      464
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/si/01knam2kfd0bxp5zhbc4.jpg",
+    "actionPage": "NFL Won\u2019t Discipline Rashee Rice After Domestic Violence Allegations (https://www.si.com/nfl/chiefs/nfl-wont-discipline-rashee-rice-domestic-violence-allegations)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:chi": {
     "club": "chi",
@@ -847,35 +1495,95 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9224.jpg",
     "club": "cin",
     "logo": "assets/images/all-time/nfl-cin.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+    "action": "assets/images/all-time/chasebrown-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      189,
+      0,
+      359,
+      452
+    ],
+    "actionSource": "https://statico.profootballnetwork.com/wp-content/uploads/2025/11/02190951/jamarr-chase-chase-brown-get-11-03-25.jpg",
+    "actionPage": "Bengals RB Depth Behind Chase Brown Will Be Tested After Latest Injury (https://www.profootballnetwork.com/nfl-team-hq/cincinnati-bengals/bengals-rb-depth-to-be-tested/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "drakelondon:WR": {
     "portrait": "assets/images/all-time/drakelondon-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8112.jpg",
     "club": "atl",
     "logo": "assets/images/all-time/nfl-atl.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/drakelondon-WR-action.webp",
+    "bounds": [
+      700,
+      466,
+      189,
+      43,
+      284,
+      415
+    ],
+    "actionSource": "https://www.si.com/.image/t_share/MjAyODE4NzgyODIzOTgyMTQ4/usatsi_22077313.jpg",
+    "actionPage": "Atlanta Falcons WR Drake London Has Career Day in Loss vs. Tampa Bay Buccaneers (https://www.si.com/nfl/falcons/news/atlanta-falcons-breakout-game-wr-drake-london-loss-tampa-bay-buccaneers)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "matthewgolden:WR": {
     "portrait": "assets/images/all-time/matthewgolden-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12501.jpg",
     "club": "gb",
     "logo": "assets/images/all-time/nfl-gb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+    "action": "assets/images/all-time/matthewgolden-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      207,
+      14,
+      272,
+      437
+    ],
+    "actionSource": "https://cdn.thecoldwire.com/2025/10/matthew-golden-1-scaled.jpg",
+    "actionPage": "Matthew Golden Had Career Day Against Bengals (https://www.thecoldwire.com/matthew-golden-had-career-day-against-bengals/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "camerondicker:K": {
     "portrait": "assets/images/all-time/camerondicker-K-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8259.jpg",
     "club": "lac",
     "logo": "assets/images/all-time/nfl-lac.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "action": "assets/images/all-time/camerondicker-K-action.webp",
+    "bounds": [
+      700,
+      467,
+      208,
+      39,
+      443,
+      401
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/cLHFw8dapo8TYvTku47vPQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA-/https%3A/media.zenfs.com/en/usa_today_sports_articles_558/61967d51235bc6a7036e45e7b8970ab5",
+    "actionPage": "Watch Los Angeles Chargers kicker Cameron Dicker's viral Pro Bowl campaign video - Yahoo Sports (https://ca.sports.yahoo.com/news/watch-los-angeles-chargers-kicker-040411717.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "javontewilliams:RB": {
     "portrait": "assets/images/all-time/javontewilliams-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7588.jpg",
     "club": "dal",
     "logo": "assets/images/all-time/nfl-dal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+    "action": "assets/images/all-time/javontewilliams-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      263,
+      69,
+      365,
+      547
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/mile_high_huddle/01jp18fc85cgm72a0mep.jpg",
+    "actionPage": "Broncos RB Room Suffers a Hit After Javonte Williams Joins Cowboys (https://www.si.com/nfl/broncos/onsi/news/javonte-williams-joins-cowboys-free-agency-deal)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "kylepitts:TE": {
     "portrait": "assets/images/all-time/kylepitts-TE-portrait.webp",
@@ -892,35 +1600,95 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11786.jpg",
     "club": "jax",
     "logo": "assets/images/all-time/nfl-jax.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
+    "action": "assets/images/all-time/camlittle-K-action.webp",
+    "bounds": [
+      700,
+      700,
+      194,
+      59,
+      506,
+      595
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/si/01k2b3wfe4x1e7dc2as2.jpg",
+    "actionPage": "Jaguars Kicker Had Funny Line After Making Incredible 70-Yard Field Goal (https://www.si.com/nfl/jaguars-kicker-cam-little-funny-line-70-yard-field-goal-record)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "kyrenwilliams:RB": {
     "portrait": "assets/images/all-time/kyrenwilliams-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8150.jpg",
     "club": "lar",
     "logo": "assets/images/all-time/nfl-lar.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+    "action": "assets/images/all-time/kyrenwilliams-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      161,
+      67,
+      460,
+      594
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/ram_digest/01jeedzcj8rd9gzxt33g.jpg",
+    "actionPage": "Rams RB Williams Continues to Chase Huge Career Stat (https://www.si.com/nfl/rams/onsi/news/rams-rb-williams-continues-to-chase-huge-career-stat-01jeedsyh13c)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "ashtonjeanty:RB": {
     "portrait": "assets/images/all-time/ashtonjeanty-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12527.jpg",
     "club": "lv",
     "logo": "assets/images/all-time/nfl-lv.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+    "action": "assets/images/all-time/ashtonjeanty-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      159,
+      34,
+      460,
+      618
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/boise_state_broncos/01k2wg09agb823vr72tz.jpg",
+    "actionPage": "Ashton Jeanty bounces back against San Francisco 49ers (https://www.si.com/college/boise-state/football/ashton-jeanty-bounces-back-against-san-francisco-49ers)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "chrisolave:WR": {
     "portrait": "assets/images/all-time/chrisolave-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8144.jpg",
     "club": "no",
     "logo": "assets/images/all-time/nfl-no.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+    "action": "assets/images/all-time/chrisolave-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      237,
+      36,
+      271,
+      403
+    ],
+    "actionSource": "https://legacymedia.sportsplatform.io/image/upload/v1703101328/ei9r1gznvbq53wvfnlsy.jpg",
+    "actionPage": "Fantasy Alert: Saints' Chris Olave Will Return from Ankle Injury, Play vs. Rams (https://bleacherreport.com/articles/10101972-fantasy-alert-saints-chris-olave-will-return-from-ankle-injury-play-vs-rams)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "zayflowers:WR": {
     "portrait": "assets/images/all-time/zayflowers-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9997.jpg",
     "club": "bal",
     "logo": "assets/images/all-time/nfl-bal.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+    "action": "assets/images/all-time/zayflowers-WR-action.webp",
+    "bounds": [
+      700,
+      467,
+      42,
+      7,
+      452,
+      460
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/FmmQ5PFVaO68hClWN2MMmw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/baltimore_ravens_wire_usa_today_sports_articles_532/3b93b86d7795b7d1130a851c78c46725",
+    "actionPage": "Zay Flowers needs spacing, Ravens work best out of 12 & 13 personnel - Yahoo Sports (https://sports.yahoo.com/zay-flowers-needs-spacing-ravens-210507332.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "pukanacua:WR": {
     "portrait": "assets/images/all-time/pukanacua-WR-portrait.webp",
@@ -937,7 +1705,19 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11632.jpg",
     "club": "nyg",
     "logo": "assets/images/all-time/nfl-nyg.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "action": "assets/images/all-time/maliknabers-WR-action.webp",
+    "bounds": [
+      700,
+      394,
+      138,
+      0,
+      361,
+      394
+    ],
+    "actionSource": "https://athlonsports.com/.image/MjY6MDAwMDAwMDAxNTI3OTEx/nfl-dallas-cowboys-at-new-york-giants.jpg?ar=16-9&profile=w2560",
+    "actionPage": "Malik Nabers Makes Triumphant Return in Giants' Upset Win Over Cowboys - Athlon (https://athlonsports.com/nfl/new-york-giants/malik-nabers-return-giants-beat-cowboys)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "def:ne": {
     "club": "ne",
@@ -949,7 +1729,19 @@
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8131.jpg",
     "club": "nyg",
     "logo": "assets/images/all-time/nfl-nyg.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "action": "assets/images/all-time/isaiahlikely-TE-action.webp",
+    "bounds": [
+      700,
+      467,
+      242,
+      56,
+      214,
+      383
+    ],
+    "actionSource": "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/XQDZIOEX6ZO4NM2REWAZRS7LRQ.jpg",
+    "actionPage": "Ravens TE Isaiah Likely questionable to make debut vs. Chiefs | Reuters (https://www.reuters.com/sports/ravens-te-isaiah-likely-questionable-make-debut-vs-chiefs--flm-2025-09-26/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "ryantannehill:QB": {
     "portrait": "assets/images/all-time/ryantannehill-QB-portrait.webp",
@@ -966,7 +1758,19 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/2971573.png",
     "club": "hou",
     "logo": "assets/images/all-time/nfl-hou.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
+    "action": "assets/images/all-time/kaimifairbairn-K-action.webp",
+    "bounds": [
+      700,
+      699,
+      85,
+      103,
+      587,
+      571
+    ],
+    "actionSource": "https://www.letsengage.com/storage/talents/1597290916Screen_Shot_2020-08-12_at_9.54.47_PM.png",
+    "actionPage": "ENGAGE - Ka'imi Fairbairn (https://www.letsengage.com/talent/kaimi-fairbairn)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "kirkcousins:QB": {
     "portrait": "assets/images/all-time/kirkcousins-QB-portrait.webp",
@@ -993,111 +1797,320 @@
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/4038941.png",
     "club": "lac",
     "logo": "assets/images/all-time/nfl-lac.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+    "action": "assets/images/all-time/justinherbert-QB-action.webp",
+    "bounds": [
+      700,
+      467,
+      211,
+      9,
+      319,
+      442
+    ],
+    "actionSource": "https://statico.profootballnetwork.com/wp-content/uploads/2023/06/14141341/NFL-Predictions-Ranking-the-Los-Angeles-Chargers-Best-and-Worst-Case-Scenarios.jpg",
+    "actionPage": "NFL Predictions: Will Los Angeles Chargers Unlock (and Pay) Justin Herbert? (https://www.profootballnetwork.com/nfl-predictions-los-angeles-chargers-2023/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "courtlandsutton:WR": {
     "portrait": "assets/images/all-time/courtlandsutton-WR-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3128429.png",
     "club": "den",
     "logo": "assets/images/all-time/nfl-den.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+    "action": "assets/images/all-time/courtlandsutton-WR-action.webp",
+    "bounds": [
+      700,
+      394,
+      196,
+      7,
+      353,
+      387
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_12_desktop/broncos/kmkydewudcn90tvp4kvj",
+    "actionPage": "QB Bo Nix connects with WR Courtland Sutton for 18-yard gain | Broncos at Ravens (https://www.denverbroncos.com/video/qb-bo-nix-connects-with-wr-courtland-sutton-for-18-yard-gain-broncos-at-ravens)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "dallasgoedert:TE": {
     "portrait": "assets/images/all-time/dallasgoedert-TE-portrait.webp",
     "portraitSource": "https://a.espncdn.com/i/headshots/nfl/players/full/3121023.png",
     "club": "phi",
     "logo": "assets/images/all-time/nfl-phi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+    "action": "assets/images/all-time/dallasgoedert-TE-action.webp",
+    "bounds": [
+      700,
+      467,
+      312,
+      21,
+      179,
+      401
+    ],
+    "actionSource": "https://statico.profootballnetwork.com/wp-content/uploads/2023/11/05183551/Dallas-Goedert-Eagles-TE-scaled.jpg",
+    "actionPage": "Dallas Goedert Injury Update: Latest News on the Eagles TE (https://www.profootballnetwork.com/dallas-goedert-injury-update-latest-news-on-the-eagles-te/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "najeeharris:RB": {
     "portrait": "assets/images/all-time/najeeharris-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/7528.jpg",
     "club": "pit",
     "logo": "assets/images/all-time/nfl-pit.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+    "action": "assets/images/all-time/najeeharris-RB-action.webp",
+    "bounds": [
+      700,
+      700,
+      175,
+      32,
+      361,
+      640
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/bama_central/01k43jps1hywj8bgqsjy.jpg",
+    "actionPage": "Former Alabama RB Najee Harris Cleared for Contact: Just a Minute (https://www.si.com/college/alabama/all-things-bama/former-alabama-rb-najee-harris-cleared-contact-just-a-minute)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jakebates:K": {
     "portrait": "assets/images/all-time/jakebates-K-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11539.jpg",
     "club": "det",
     "logo": "assets/images/all-time/nfl-det.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/jakebates-K-action.webp",
+    "bounds": [
+      700,
+      700,
+      194,
+      41,
+      506,
+      611
+    ],
+    "actionSource": "https://static.independent.co.uk/2024/10/20/22/20-3ac6505702a44a52ac575cb3a845cbbc.jpg?fit=crop&height=1200&width=1200",
+    "actionPage": "Detroit Lions earn top spot in NFC North with last-gasp win over Minnesota Vikings | The Independent (https://www.independent.co.uk/sport/nfl/detroit-lions-deshaun-watson-indianapolis-colts-kansas-city-chiefs-minnesota-vikings-b2632487.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "parkerwashington:WR": {
     "portrait": "assets/images/all-time/parkerwashington-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/9487.jpg",
     "club": "jax",
     "logo": "assets/images/all-time/nfl-jax.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
+    "action": "assets/images/all-time/parkerwashington-WR-action.webp",
+    "bounds": [
+      640,
+      427,
+      249,
+      16,
+      250,
+      386
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/8jr6ox9bldYEnq7oiDtdLw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTQyNztjZj13ZWJw/https%3A/media.zenfs.com/en/jacksonville_jaguars_wire_usa_today_sports_articles_630/50d1c28766d65aeffe9539fdca0721d8",
+    "actionPage": "Parker Washington injury update: Will Jaguars' WR play vs. Colts? - Yahoo Sports (https://sports.yahoo.com/articles/parker-washington-injury-jaguars-wr-211936283.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "lutherburden:WR": {
     "portrait": "assets/images/all-time/lutherburden-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12519.jpg",
     "club": "chi",
     "logo": "assets/images/all-time/nfl-chi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "action": "assets/images/all-time/lutherburden-WR-action.webp",
+    "bounds": [
+      700,
+      700,
+      22,
+      21,
+      638,
+      679
+    ],
+    "actionSource": "https://static.clubs.nfl.com/image/upload/t_person_squared_mobile/f_auto/v1759864594/bears/bb2ne0ws3pzzm4v1qluq.jpg",
+    "actionPage": "Luther Burden III (https://www.chicagobears.com/team/players-roster/luther-burden-iii/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "samlaporta:TE": {
     "portrait": "assets/images/all-time/samlaporta-TE-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10859.jpg",
     "club": "det",
     "logo": "assets/images/all-time/nfl-det.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+    "action": "assets/images/all-time/samlaporta-TE-action.webp",
+    "bounds": [
+      700,
+      700,
+      411,
+      33,
+      289,
+      647
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/53/01jc3r5r2h2jhsqyrxa5.jpg",
+    "actionPage": "Lions tight end Sam LaPorta is impossible to trust as a fantasy starter (https://sidelionreport.com/lions-tight-end-sam-laporta-is-impossible-to-trust-as-a-fantasy-starter)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "buckyirving:RB": {
     "portrait": "assets/images/all-time/buckyirving-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11584.jpg",
     "club": "tb",
     "logo": "assets/images/all-time/nfl-tb.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
+    "action": "assets/images/all-time/buckyirving-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      151,
+      24,
+      337,
+      418
+    ],
+    "actionSource": "https://statico.profootballnetwork.com/wp-content/uploads/2025/08/13091459/bucky-irvings-historic-fantasy-trade-08-13-25-1920x1280.jpg",
+    "actionPage": "Is Buccaneers RB Bucky Irving Poised for a Breakout Sophomore Season? Fantasy Managers Think So (https://www.profootballnetwork.com/fantasy-football/bucky-irving-historic-fantasy-trade-volume-reveals-tampa-bay-buccaneers-star/)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "breecehall:RB": {
     "portrait": "assets/images/all-time/breecehall-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8155.jpg",
     "club": "nyj",
     "logo": "assets/images/all-time/nfl-nyj.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+    "action": "assets/images/all-time/breecehall-RB-action.webp",
+    "bounds": [
+      700,
+      467,
+      172,
+      15,
+      371,
+      436
+    ],
+    "actionSource": "https://s.yimg.com/lo/mysterio/api/7a5fb1df278e007a75ae4a3ec94de9f03a4477598fb6bdfb2de8bb70ce2f40c2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A/media.zenfs.com/en/ap.org/1327be540732e439e0377383a1076a09.jpg",
+    "actionPage": "Running back Breece Hall is trending toward playing in the Jets' opener against the Titans - Yahoo Sports (https://sports.yahoo.com/articles/running-back-breece-hall-trending-181147096.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "daltonkincaid:TE": {
     "portrait": "assets/images/all-time/daltonkincaid-TE-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10236.jpg",
     "club": "buf",
     "logo": "assets/images/all-time/nfl-buf.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "action": "assets/images/all-time/daltonkincaid-TE-action.webp",
+    "bounds": [
+      700,
+      467,
+      73,
+      40,
+      364,
+      402
+    ],
+    "actionSource": "https://s.yimg.com/ny/api/res/1.2/tAlvqJFwi1a1S4.wwMUfXg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/buffalo_bills_wire_usa_today_sports_articles_253/8c52768b7d4dd37d58a8a457ad6c1b51",
+    "actionPage": "WATCH: Bills' Dalton Kincaid scores first touchdown of 2025 vs. the Ravens - Yahoo Sports (https://sports.yahoo.com/article/watch-bills-dalton-kincaid-scores-003917269.html)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "tetairoamcmillan:WR": {
     "portrait": "assets/images/all-time/tetairoamcmillan-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12526.jpg",
     "club": "car",
     "logo": "assets/images/all-time/nfl-car.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png",
+    "action": "assets/images/all-time/tetairoamcmillan-WR-action.webp",
+    "bounds": [
+      700,
+      700,
+      97,
+      40,
+      358,
+      629
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/voltaxMediaLibrary/mmsport/all_panthers/01k5f3bjf10v60dwjdhe.jpg",
+    "actionPage": "Tetairoa McMillan rightfully named to NFL's All-Rookie team through 2 weeks (https://www.si.com/nfl/panthers/onsi/tetairoa-mcmillan-named-nfl-all-rookie-team-carolina-panthers)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "rachaadwhite:RB": {
     "portrait": "assets/images/all-time/rachaadwhite-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/8136.jpg",
     "club": "wsh",
     "logo": "assets/images/all-time/nfl-wsh.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+    "action": "assets/images/all-time/rachaadwhite-RB-action.webp",
+    "bounds": [
+      700,
+      525,
+      275,
+      76,
+      302,
+      431
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_4%3A3%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/220/01ke7pme4axn080f7qsv.jpg",
+    "actionPage": "Rachaad White Could Be Quietly Perfect Chiefs RB Signing in Offseason (https://kckingdom.com/rachaad-white-quietly-perfect-chiefs-rb-signing-offseason-01ke7mbx459y)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "camskattebo:RB": {
     "portrait": "assets/images/all-time/camskattebo-RB-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/12481.jpg",
     "club": "nyg",
     "logo": "assets/images/all-time/nfl-nyg.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+    "action": "assets/images/all-time/camskattebo-RB-action.webp",
+    "bounds": [
+      700,
+      394,
+      204,
+      4,
+      245,
+      390
+    ],
+    "actionSource": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/ap_images/a601c347352040799176561239e50a36/Eagles_Giants_Football_05467_4982x2803_%280%2C34%29.jpg",
+    "actionPage": "Cam Skattebo's Dad Asked Giants Execs if Son Has 'Been Late Again' amid NBA 2K Buzz (https://bleacherreport.com/articles/25259954-cam-skattebos-dad-asked-giants-execs-if-son-has-been-late-again-amid-nba-2k-buzz)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "jakemoody:K": {
     "portrait": "assets/images/all-time/jakemoody-K-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/10937.jpg",
     "club": "atl",
     "logo": "assets/images/all-time/nfl-atl.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+    "action": "assets/images/all-time/jakemoody-K-action.webp",
+    "bounds": [
+      700,
+      700,
+      0,
+      52,
+      520,
+      626
+    ],
+    "actionSource": "https://thespun.com/.image/t_share/MjAwMDU5NzEwMzI4NTQ2NDEy/san-francisco-49ers-v-las-vegas-raiders.jpg",
+    "actionPage": "49ers Player's Parents Are Die-Hard Detroit Lions Fans - The Spun (https://thespun.com/nfl/49ers-players-parents-are-die-hard-detroit-lions-fans)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   },
   "romeodunze:WR": {
     "portrait": "assets/images/all-time/romeodunze-WR-portrait.webp",
     "portraitSource": "https://sleepercdn.com/content/nfl/players/thumb/11620.jpg",
     "club": "chi",
     "logo": "assets/images/all-time/nfl-chi.webp",
-    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+    "action": "assets/images/all-time/romeodunze-WR-action.webp",
+    "bounds": [
+      700,
+      700,
+      167,
+      62,
+      399,
+      620
+    ],
+    "actionSource": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImagnImages/mmsport/bear_digest/01kbrkcvcbr82exrqa7d.jpg",
+    "actionPage": "Absence of Bears' WR Rome Odunze pushing odds way in Packers' favor (https://www.si.com/nfl/bears/onsi/news/absence-of-bears-wr-rome-odunze-pushing-odds-way-in-packers-favor)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
+  },
+  "tylerwarren:TE": {
+    "club": "ind",
+    "logo": "assets/images/all-time/nfl-ind.webp",
+    "logoSource": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+    "action": "assets/images/all-time/tylerwarren-TE-action.webp",
+    "bounds": [
+      700,
+      394,
+      288,
+      9,
+      242,
+      385
+    ],
+    "actionSource": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/ap_images/ff26ff95834c420dbaf4fe4f3b6445ab/Jaguars_Colts_Football_73851_6407x3604_%280%2C0%29.jpg",
+    "actionPage": "Every NFL Team's Strongest Building Block from Rookie Class (https://bleacherreport.com/articles/25344015-every-nfl-teams-strongest-building-block-rookie-class)",
+    "actionTreatment": "Background removed from original photograph; no generated player imagery."
   }
 }
